@@ -12,7 +12,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="text-[14px] font-medium leading-5">
-      <div className="mx-auto flex max-w-[1216px] flex-col gap-10 px-5 pt-14 md:flex-row md:justify-between md:px-8 min-[1216px]:pl-[41px] min-[1216px]:pr-[72px]">
+      <div className="mx-auto flex max-w-[1216px] flex-col gap-10 px-5 pt-14 md:flex-row md:justify-between md:px-9">
         <div>
           <h2 className={`text-[24px] leading-[1.1] md:text-[28px] ${heading}`}>
             Based in Toronto,{" "}

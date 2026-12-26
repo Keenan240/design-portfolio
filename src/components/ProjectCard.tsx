@@ -30,7 +30,7 @@ export default function ProjectCard({
     <>
       {/* Grey placeholder until each project's artwork is designed. */}
       <span
-        className={`block aspect-video border-[0.5px] ${
+        className={`block aspect-[430/275] border-[0.5px] ${
           isDark
             ? "border-white/10 bg-[#2A2A2A]"
             : "border-black/10 bg-[#D9D9D9]"
