@@ -8,7 +8,7 @@ import { useTheme } from "@/components/ThemeProvider";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
 const RESUME =
-  "https://drive.google.com/file/d/1iT9FR98j0llXF2S-UXUkM6wpao7c9wme/view?usp=sharing";
+  "https://drive.google.com/file/d/1foZbeitSEM_3QzmpG7i0Z_OADphXt_RO/view?usp=sharing";
 
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();

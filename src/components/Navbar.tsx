@@ -183,7 +183,7 @@ export default function Navbar() {
             </div>
 
             <a
-              href="https://drive.google.com/file/d/1iT9FR98j0llXF2S-UXUkM6wpao7c9wme/view?usp=sharing"
+              href="https://drive.google.com/file/d/1foZbeitSEM_3QzmpG7i0Z_OADphXt_RO/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
