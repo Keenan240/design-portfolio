@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type HTMLAttributes } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
@@ -53,8 +53,20 @@ function CardMedia({ media }: { media: HomeCardMedia }) {
   return <img src={media.src} alt="" className={cover} />;
 }
 
-export default function ProjectCard({ item }: { item: HomeProject }) {
-  const { project, name, status, media } = item;
+interface ProjectCardProps
+  extends Pick<
+    HTMLAttributes<HTMLElement>,
+    "onPointerEnter" | "onPointerMove" | "onPointerLeave" | "onClick"
+  > {
+  item: HomeProject;
+}
+
+export default function ProjectCard({
+  item,
+  onClick,
+  ...pointerHandlers
+}: ProjectCardProps) {
+  const { project, name, status, media, pill } = item;
   const { isDark } = useTheme();
   const router = useRouter();
   const [passcodeOpen, setPasscodeOpen] = useState(false);
@@ -78,6 +90,7 @@ export default function ProjectCard({ item }: { item: HomeProject }) {
         <span className={isDark ? "text-[#8A8A8A]" : "text-[#B4B3B3]"}>
           {status}
         </span>
+        <span className="sr-only">. {pill.text}</span>
       </span>
     </>
   );
@@ -94,7 +107,9 @@ export default function ProjectCard({ item }: { item: HomeProject }) {
         <button
           type="button"
           className={interactive}
-          onClick={() => {
+          {...pointerHandlers}
+          onClick={(event) => {
+            onClick?.(event);
             if (readPasscodeUnlock(project.id)) {
               router.push(project.link);
               return;
@@ -119,7 +134,11 @@ export default function ProjectCard({ item }: { item: HomeProject }) {
   }
 
   if (isCaseStudyLocked(project)) {
-    return <div className="group">{body}</div>;
+    return (
+      <div className="group" {...pointerHandlers}>
+        {body}
+      </div>
+    );
   }
 
   if (project.link.startsWith("http")) {
@@ -129,6 +148,8 @@ export default function ProjectCard({ item }: { item: HomeProject }) {
         target="_blank"
         rel="noopener noreferrer"
         className={interactive}
+        {...pointerHandlers}
+        onClick={onClick}
       >
         {body}
       </a>
@@ -136,7 +157,12 @@ export default function ProjectCard({ item }: { item: HomeProject }) {
   }
 
   return (
-    <Link href={project.link} className={interactive}>
+    <Link
+      href={project.link}
+      className={interactive}
+      {...pointerHandlers}
+      onClick={onClick}
+    >
       {body}
     </Link>
   );
