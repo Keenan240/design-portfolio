@@ -1,18 +1,11 @@
 import { projects, type Project } from "@/data/projects";
 
-export type HomeCardMedia =
-  | { type: "image"; src: string }
-  | { type: "video"; src: string; poster: string }
-  /** Logo over a background, crossfading to a second image on hover. */
-  | { type: "logo"; background: string; logo: string; hover: string };
-
 export interface HomeProject {
   project: Project;
   name: string;
   status: string;
   /** One-liner and colours for the pill that replaces the cursor on hover. */
   pill: { text: string; background: string; color: string };
-  media: HomeCardMedia;
 }
 
 function findProject(id: string): Project {
@@ -32,12 +25,6 @@ export const homeProjects: HomeProject[] = [
       background: "#ED111B",
       color: "#FFFFFF",
     },
-    media: {
-      type: "logo",
-      background: "/home/scotia-background.jpg",
-      logo: "/home/flying-s.svg",
-      hover: "/home/scotia-popup.jpg",
-    },
   },
   {
     project: findProject("trax"),
@@ -48,7 +35,6 @@ export const homeProjects: HomeProject[] = [
       background: "#CBE271",
       color: "#1E1E1E",
     },
-    media: { type: "image", src: "/projects/trax-home.png" },
   },
   {
     project: findProject("trevo"),
@@ -58,11 +44,6 @@ export const homeProjects: HomeProject[] = [
       text: "Group travel made simple",
       background: "#3B7DB5",
       color: "#FFFFFF",
-    },
-    media: {
-      type: "video",
-      src: "/projects/trevo-card.mp4",
-      poster: "/projects/trevo-card.jpg",
     },
   },
   {
@@ -74,7 +55,6 @@ export const homeProjects: HomeProject[] = [
       background: "#2563EB",
       color: "#FFFFFF",
     },
-    media: { type: "image", src: "/projects/badgein-home.png" },
   },
   {
     project: findProject("nucleus"),
@@ -84,11 +64,6 @@ export const homeProjects: HomeProject[] = [
       text: "Less organizing, more studying",
       background: "#8338EC",
       color: "#FFFFFF",
-    },
-    media: {
-      type: "video",
-      src: "/projects/nucleus-card.mp4",
-      poster: "/projects/nucleus-card.jpg",
     },
   },
 ];

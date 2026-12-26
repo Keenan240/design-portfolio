@@ -50,8 +50,8 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
   };
 
   const pageSurface = isDark ? "bg-[#161616]" : "bg-[#F4F4F6]";
-  const primaryText = isDark ? "text-white" : "text-[#303030]";
-  const mutedText = isDark ? "text-[#6F6F6F]" : "text-[#CFCECE]";
+  const primaryText = isDark ? "text-white" : "text-[#1A1A1A]";
+  const mutedText = isDark ? "text-[#7A7A7A]" : "text-[#A0A0A0]";
   const mutedHover = isDark ? "hover:text-white" : "hover:text-[#303030]";
   const focusRing = `rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
     isDark
@@ -70,28 +70,30 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
         className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
       >
         <div
-          className={`mx-auto max-w-[1304px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-8 md:px-[35px] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-x-12 min-[1304px]:grid-cols-[260px_minmax(0,1fr)] min-[1304px]:gap-x-[85px] min-[1304px]:border-x ${
+          className={`mx-auto max-w-[1304px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-8 md:px-8 lg:gap-x-12 min-[1304px]:gap-x-[61px] min-[1304px]:border-x min-[1304px]:pl-[40px] min-[1304px]:pr-[67px] ${
             isDark
-              ? "border-white/10 bg-[#1E1E1E]"
-              : "border-[#E9E9E9] bg-[#FCFCFC]"
+              ? "border-white/[0.04] bg-[#1E1E1E]"
+              : "border-black/[0.03] bg-[#FCFCFC]"
           }`}
         >
           <motion.aside
-            className="flex flex-col pb-10 pt-12 font-medium tracking-[-0.07em] md:sticky md:top-0 md:h-screen md:pb-[72px] md:pt-[73px]"
+            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 tracking-[-0.02em] md:sticky md:top-0 md:h-screen md:pb-10 md:pt-14"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
           >
-            <h1 className={`text-[32px] leading-[39px] ${primaryText}`}>
+            <h1
+              className={`text-[24px] leading-[30px] tracking-[-0.03em] ${primaryText}`}
+            >
               Keenan Yang
             </h1>
-            <p className={`mt-2 text-[16px] leading-[19px] ${mutedText}`}>
+            <p className={`mt-1 min-[1304px]:whitespace-nowrap ${mutedText}`}>
               Product designer that builds from zero
             </p>
 
             <nav
               aria-label="Main"
-              className="mt-8 flex gap-5 text-[16px] leading-[19px] md:mt-[clamp(32px,20vh,176px)] md:flex-col md:gap-3"
+              className="mt-6 flex gap-5 md:mt-[51px] md:flex-col md:gap-[3.5px]"
             >
               {PAGES.map((page) => {
                 const isActive = pathname === page.href;
@@ -108,24 +110,24 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
                   </Link>
                 );
               })}
-            <a
-              href={RESUME}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`w-fit transition-colors md:hidden ${focusRing} ${mutedText} ${mutedHover}`}
-            >
-              Resume
-            </a>
+              <a
+                href={RESUME}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-fit transition-colors md:hidden ${focusRing} ${mutedText} ${mutedHover}`}
+              >
+                Resume
+              </a>
             </nav>
 
-            <ul className="mt-auto hidden flex-col gap-3 text-[16px] leading-[19px] md:flex">
+            <ul className="mt-auto hidden flex-col gap-[10px] md:flex">
               {CONTACT_LINKS.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    className={`flex w-fit items-center gap-[10px] transition-opacity hover:opacity-60 ${focusRing} ${primaryText}`}
+                    className={`flex w-fit items-center gap-[6px] transition-opacity hover:opacity-60 ${focusRing} ${primaryText}`}
                   >
                     <Icon />
                     {label}
@@ -135,7 +137,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             </ul>
           </motion.aside>
 
-          <div className="min-w-0 pb-16 md:pb-[110px] md:pt-[73px]">
+          <div className="min-w-0 pb-16 md:pb-[110px] md:pt-14">
             <AnimatePresence mode="wait">
               <motion.div
                 key={pathname}

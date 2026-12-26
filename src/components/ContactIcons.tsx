@@ -7,8 +7,8 @@ const stroke = {
 } as const;
 
 const svg = {
-  width: 18,
-  height: 18,
+  width: 15,
+  height: 15,
   viewBox: "0 0 18 18",
   fill: "none",
   "aria-hidden": true,

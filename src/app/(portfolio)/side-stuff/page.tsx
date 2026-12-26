@@ -8,17 +8,17 @@ export default function SideStuffPage() {
   const { isDark } = useTheme();
 
   return (
-    <section className="font-medium tracking-[-0.07em]">
+    <section className="font-medium tracking-[-0.02em]">
       <h2
-        className={`text-[32px] leading-[39px] ${
-          isDark ? "text-white" : "text-[#303030]"
+        className={`text-[24px] leading-[30px] tracking-[-0.03em] ${
+          isDark ? "text-white" : "text-[#1A1A1A]"
         }`}
       >
         Captured by me
       </h2>
       <p
-        className={`mt-2 text-[16px] leading-[19px] ${
-          isDark ? "text-[#8A8A8A]" : "text-[#B4B3B3]"
+        className={`mt-1 text-[14px] leading-5 ${
+          isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]"
         }`}
       >
         My full time side hobby since I was 8
