@@ -53,6 +53,7 @@ export default function Navbar() {
   if (
     pathname === "/" ||
     pathname === "/about" ||
+    pathname === "/side-stuff" ||
     pathname.startsWith("/case-study/")
   ) {
     return null;
@@ -83,8 +84,8 @@ export default function Navbar() {
               About
             </Link>
 
-            <Link href="/fun" className={linkClass}>
-              Fun
+            <Link href="/side-stuff" className={linkClass}>
+              Side Stuff
             </Link>
 
             <div ref={contactRef} className="relative">

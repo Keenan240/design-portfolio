@@ -1,38 +1,32 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  FileIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from "@/components/ContactIcons";
+import SiteFooter from "@/components/SiteFooter";
 import { useTheme } from "@/components/ThemeProvider";
+import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
-const RESUME =
-  "https://drive.google.com/file/d/1foZbeitSEM_3QzmpG7i0Z_OADphXt_RO/view?usp=sharing";
+
+const CONTACT_LINKS = [
+  { label: EMAIL, href: `mailto:${EMAIL}`, Icon: MailIcon },
+  { label: "Resume", href: RESUME, Icon: FileIcon },
+  { label: "LinkedIn", href: LINKEDIN, Icon: LinkedInIcon },
+  { label: "GitHub", href: GITHUB, Icon: GitHubIcon },
+];
 
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const { isDark } = useTheme();
-  const isWork = pathname === "/";
-  const isAbout = pathname === "/about";
-  const panelKey = isAbout ? "about" : "work";
-
-  const ctaClass = isDark
-    ? "inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#2F2F2F] px-4 py-2.5 text-[15px] font-medium tracking-[-0.07em] text-white transition-colors hover:bg-[#3A3A3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:rounded-2xl md:bg-transparent md:px-3.5 md:py-1.5 md:text-[18px] md:hover:bg-white/10 lg:text-[20px]"
-    : "inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#F0F0F0] px-4 py-2.5 text-[15px] font-medium tracking-[-0.07em] text-[#2A2A2A] transition-colors hover:bg-[#E6E6E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 md:rounded-2xl md:bg-transparent md:px-3.5 md:py-1.5 md:text-[18px] md:hover:bg-black/5 lg:text-[20px]";
-
-  const ctaActiveClass = isDark
-    ? `${ctaClass} md:bg-white/10`
-    : `${ctaClass} md:bg-black/5`;
-
-  const desktopCtaClass = isDark
-    ? "inline-flex w-fit cursor-pointer items-center justify-start rounded-2xl bg-transparent px-3.5 py-1.5 text-[18px] font-medium tracking-[-0.07em] text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:text-[20px]"
-    : "inline-flex w-fit cursor-pointer items-center justify-start rounded-2xl bg-transparent px-3.5 py-1.5 text-[18px] font-medium tracking-[-0.07em] text-[#2A2A2A] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 lg:text-[20px]";
-
-  const desktopCtaActiveClass = isDark
-    ? `${desktopCtaClass} bg-white/10`
-    : `${desktopCtaClass} bg-black/5`;
 
   useEffect(() => {
     if ("scrollRestoration" in history) {
@@ -46,238 +40,127 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
       cancelAnimationFrame(raf);
       window.clearTimeout(t);
     };
-  }, [panelKey]);
+  }, [pathname]);
 
-  const railContainer = {
-    hidden: {},
-    visible: {
-      transition: reduceMotion
-        ? { staggerChildren: 0, delayChildren: 0 }
-        : { staggerChildren: 0.08, delayChildren: 0.04 },
-    },
+  /** Keyboard focus can land on footer links while they are still covered. */
+  const revealFooter = (event: FocusEvent<HTMLElement>) => {
+    // Skip mouse focus: scrolling mid-click would move the link away.
+    if (!event.target.matches(":focus-visible")) return;
+    window.scrollTo({ top: document.documentElement.scrollHeight });
   };
 
-  const railItem = {
-    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduceMotion ? 0 : 0.7,
-        ease: smoothEase,
-      },
-    },
-  };
-
-  const primaryText = isDark ? "text-white" : "text-[#2A2A2A]";
-  const mutedText = isDark ? "text-[#ACACAC]" : "text-[#757575]";
-
-  const identityBlock = (
-    <>
-      <motion.h1
-        variants={railItem}
-        className={`text-[28px] font-semibold leading-tight tracking-[-0.07em] md:text-[32px] ${primaryText}`}
-      >
-        Keenan Yang
-      </motion.h1>
-      <motion.p
-        variants={railItem}
-        className={`mt-3 max-w-[18rem] text-[18px] font-medium leading-snug tracking-[-0.07em] md:text-left md:text-[20px] ${mutedText}`}
-      >
-        Product designer that builds from zero
-      </motion.p>
-    </>
-  );
-
-  const mobilePrimaryCtas = (
-    <motion.div
-      variants={railItem}
-      className="mt-6 flex w-full flex-row flex-wrap items-center justify-center gap-2"
-    >
-      {isWork ? (
-        <span className={ctaActiveClass} aria-current="page">
-          Work
-        </span>
-      ) : (
-        <Link href="/" className={ctaClass}>
-          Work
-        </Link>
-      )}
-      {isAbout ? (
-        <span className={ctaActiveClass} aria-current="page">
-          About
-        </span>
-      ) : (
-        <Link href="/about" className={ctaClass}>
-          About
-        </Link>
-      )}
-      <a
-        href={RESUME}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={ctaClass}
-      >
-        Resume
-      </a>
-    </motion.div>
-  );
-
-  const desktopPrimaryCtas = (
-    <motion.div
-      variants={railItem}
-      className="mt-10 flex w-full flex-col items-start gap-1"
-    >
-      {isWork ? (
-        <span className={desktopCtaActiveClass} aria-current="page">
-          Work
-        </span>
-      ) : (
-        <Link href="/" className={desktopCtaClass}>
-          Work
-        </Link>
-      )}
-      {isAbout ? (
-        <span className={desktopCtaActiveClass} aria-current="page">
-          About
-        </span>
-      ) : (
-        <Link href="/about" className={desktopCtaClass}>
-          About
-        </Link>
-      )}
-      <a
-        href={RESUME}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={desktopCtaClass}
-      >
-        Resume
-      </a>
-    </motion.div>
-  );
-
-  const desktopContactCtas = (
-    <motion.div
-      variants={railItem}
-      className="mt-auto flex w-full flex-col items-start gap-1 pb-2"
-    >
-      <DesktopContactLinks isDark={isDark} />
-    </motion.div>
-  );
-
-  const panelTransition = {
-    duration: reduceMotion ? 0 : 0.42,
-    ease: smoothEase,
-  };
+  const pageSurface = isDark ? "bg-[#161616]" : "bg-[#F4F4F6]";
+  const primaryText = isDark ? "text-white" : "text-[#303030]";
+  const mutedText = isDark ? "text-[#6F6F6F]" : "text-[#CFCECE]";
+  const mutedHover = isDark ? "hover:text-white" : "hover:text-[#303030]";
+  const focusRing = `rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
+    isDark
+      ? "focus-visible:ring-white/40 focus-visible:ring-offset-[#1E1E1E]"
+      : "focus-visible:ring-black/20 focus-visible:ring-offset-[#FCFCFC]"
+  }`;
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
-        isDark ? "bg-[#1E1E1E] text-white" : "bg-white text-[#2A2A2A]"
+      className={`min-h-screen transition-colors duration-300 ${pageSurface} ${
+        isDark ? "text-white" : "text-[#303030]"
       }`}
     >
-      {/* Mobile: compact identity + primary nav row */}
-      <motion.section
-        className="flex w-full flex-col items-center px-6 pb-6 pt-14 text-center md:hidden"
-        variants={railContainer}
-        initial="hidden"
-        animate="visible"
-        aria-label="Profile"
+      {/* Opaque layer: slides up at the end of the page to uncover the footer. */}
+      <div
+        className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
       >
-        {identityBlock}
-        {mobilePrimaryCtas}
-      </motion.section>
-
-      <div className="mx-auto w-full md:flex md:min-h-screen md:flex-row md:gap-8 md:px-6 md:py-8 lg:gap-10 lg:px-7 lg:py-8">
-        <motion.aside
-          className="hidden w-full shrink-0 flex-col md:sticky md:top-8 md:flex md:h-[calc(100vh-4rem)] md:w-[220px] lg:w-[260px]"
-          variants={railContainer}
-          initial="hidden"
-          animate="visible"
+        <div
+          className={`mx-auto max-w-[1304px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-8 md:px-[35px] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-x-12 min-[1304px]:grid-cols-[260px_minmax(0,1fr)] min-[1304px]:gap-x-[85px] min-[1304px]:border-x ${
+            isDark
+              ? "border-white/10 bg-[#1E1E1E]"
+              : "border-[#E9E9E9] bg-[#FCFCFC]"
+          }`}
         >
-          <div>
-            {identityBlock}
-            {desktopPrimaryCtas}
-          </div>
-          {desktopContactCtas}
-        </motion.aside>
+          <motion.aside
+            className="flex flex-col pb-10 pt-12 font-medium tracking-[-0.07em] md:sticky md:top-0 md:h-screen md:pb-[72px] md:pt-[73px]"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: smoothEase }}
+          >
+            <h1 className={`text-[32px] leading-[39px] ${primaryText}`}>
+              Keenan Yang
+            </h1>
+            <p className={`mt-2 text-[16px] leading-[19px] ${mutedText}`}>
+              Product designer that builds from zero
+            </p>
 
-        <div className="relative min-w-0 flex-1">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={panelKey}
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
-              transition={panelTransition}
+            <nav
+              aria-label="Main"
+              className="mt-8 flex gap-5 text-[16px] leading-[19px] md:mt-[clamp(32px,20vh,176px)] md:flex-col md:gap-3"
             >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+              {PAGES.map((page) => {
+                const isActive = pathname === page.href;
+                return (
+                  <Link
+                    key={page.href}
+                    href={page.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`w-fit transition-colors ${focusRing} ${
+                      isActive ? primaryText : `${mutedText} ${mutedHover}`
+                    }`}
+                  >
+                    {page.label}
+                  </Link>
+                );
+              })}
+            <a
+              href={RESUME}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`w-fit transition-colors md:hidden ${focusRing} ${mutedText} ${mutedHover}`}
+            >
+              Resume
+            </a>
+            </nav>
+
+            <ul className="mt-auto hidden flex-col gap-3 text-[16px] leading-[19px] md:flex">
+              {CONTACT_LINKS.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    className={`flex w-fit items-center gap-[10px] transition-opacity hover:opacity-60 ${focusRing} ${primaryText}`}
+                  >
+                    <Icon />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.aside>
+
+          <div className="min-w-0 pb-16 md:pb-[110px] md:pt-[73px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={pathname}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.42,
+                  ease: smoothEase,
+                }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
+
+      {/* Pinned behind the content when the viewport is tall enough to fit it. */}
+      <div
+        className="lg:[@media(min-height:640px)]:sticky lg:[@media(min-height:640px)]:bottom-0"
+        onFocus={revealFooter}
+      >
+        <SiteFooter />
+      </div>
     </div>
-  );
-}
-
-function DesktopContactLinks({ isDark }: { isDark: boolean }) {
-  const [showCopiedToast, setShowCopiedToast] = useState(false);
-  const EMAIL = "keenan.yang1027@gmail.com";
-  const LINKEDIN = "https://www.linkedin.com/in/keenanyang1027";
-  const GITHUB = "https://github.com/Keenan240";
-
-  const desktopCtaClass = isDark
-    ? "inline-flex w-fit cursor-pointer items-center justify-start rounded-2xl bg-transparent px-3.5 py-1.5 text-[18px] font-medium tracking-[-0.07em] text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:text-[20px]"
-    : "inline-flex w-fit cursor-pointer items-center justify-start rounded-2xl bg-transparent px-3.5 py-1.5 text-[18px] font-medium tracking-[-0.07em] text-[#2A2A2A] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 lg:text-[20px]";
-
-  useEffect(() => {
-    if (!showCopiedToast) return;
-    const t = setTimeout(() => setShowCopiedToast(false), 2000);
-    return () => clearTimeout(t);
-  }, [showCopiedToast]);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setShowCopiedToast(true);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  }
-
-  return (
-    <>
-      <button type="button" onClick={copyEmail} className={desktopCtaClass}>
-        Email
-      </button>
-      <a
-        href={LINKEDIN}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={desktopCtaClass}
-      >
-        LinkedIn
-      </a>
-      <a
-        href={GITHUB}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={desktopCtaClass}
-      >
-        GitHub
-      </a>
-      {showCopiedToast && (
-        <div
-          className={`fixed bottom-8 left-1/2 z-[100] -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg ${
-            isDark ? "bg-white text-[#2A2A2A]" : "bg-[#1E1E1E] text-white"
-          }`}
-          role="status"
-          aria-live="polite"
-        >
-          Copied Email
-        </div>
-      )}
-    </>
   );
 }
