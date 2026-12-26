@@ -18,7 +18,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { homeProjects, type HomeProject } from "@/data/home-projects";
 
 const EDGE_GAP = 8;
-const PILL_PADDING = 20;
+const PILL_PADDING = 16;
 const spring = { stiffness: 700, damping: 45, mass: 0.5 };
 
 // useLayoutEffect warns during server rendering.
@@ -76,7 +76,7 @@ export default function ProjectGrid() {
     <>
       <section
         aria-label="Projects"
-        className="grid gap-x-[25px] gap-y-[25px] lg:grid-cols-2"
+        className="grid gap-x-4 gap-y-8 lg:grid-cols-2"
       >
         {homeProjects.map((item) => (
           <div
@@ -108,7 +108,7 @@ export default function ProjectGrid() {
             <div
               className={`grid w-max -translate-x-1/2 -translate-y-1/2 items-center overflow-hidden rounded-full ring-1 ring-white/40 duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
                 open
-                  ? "h-11 grid-cols-[1fr] px-5 opacity-95"
+                  ? "h-9 grid-cols-[1fr] px-4 opacity-95"
                   : "h-3 grid-cols-[0fr] px-1.5 opacity-0"
               }`}
               style={{
@@ -121,14 +121,14 @@ export default function ProjectGrid() {
               <span className="flex min-w-0 justify-center overflow-hidden">
                 <span
                   ref={labelRef}
-                  className="shrink-0 whitespace-nowrap text-[18px] font-medium leading-none tracking-[-0.05em]"
+                  className="shrink-0 whitespace-nowrap text-[14px] font-medium leading-5 tracking-[-0.02em]"
                 >
                   {pill.text}
                 </span>
               </span>
             </div>
           </motion.div>,
-          document.body
+          document.body,
         )}
     </>
   );

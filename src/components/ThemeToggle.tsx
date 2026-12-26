@@ -71,11 +71,11 @@ export default function ThemeToggle() {
 
   const fabSurface = isDark
     ? "border-white/10 bg-[#252525]/95 text-white shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:bg-[#2e2e2e] focus-visible:ring-white/40"
-    : "border-black/10 bg-white/95 text-[#2A2A2A] shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5] focus-visible:ring-black/20";
+    : "border-black/10 bg-white/95 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5] focus-visible:ring-black/20";
 
   const pillSurface = isDark
     ? "border-white/10 bg-[#252525]/95 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
-    : "border-black/10 bg-white/95 text-[#2A2A2A] shadow-[0_8px_24px_rgba(0,0,0,0.12)]";
+    : "border-black/10 bg-white/95 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.12)]";
 
   return (
     <>
@@ -83,7 +83,7 @@ export default function ThemeToggle() {
       <button
         type="button"
         onClick={toggleTheme}
-        className={`fixed bottom-8 right-8 z-[110] hidden h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 md:flex ${fabSurface}`}
+        className={`fixed bottom-8 right-8 z-[110] hidden h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 md:flex ${fabSurface}`}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       >
         {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -100,7 +100,7 @@ export default function ThemeToggle() {
               menuItems.map((item, index) => {
                 const offset = arcOffsets[index] ?? arcOffsets[0];
                 const content = (
-                  <span className="px-4 py-2.5 text-[15px] font-semibold tracking-[-0.07em]">
+                  <span className="px-4 py-2.5 text-[15px] font-semibold tracking-[-0.02em]">
                     {item.label}
                   </span>
                 );
@@ -174,7 +174,7 @@ export default function ThemeToggle() {
       {showCopiedToast && (
         <div
           className={`fixed bottom-36 left-1/2 z-[120] -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg md:bottom-8 ${
-            isDark ? "bg-white text-[#2A2A2A]" : "bg-[#1E1E1E] text-white"
+            isDark ? "bg-white text-ink" : "bg-[#1E1E1E] text-white"
           }`}
           role="status"
           aria-live="polite"

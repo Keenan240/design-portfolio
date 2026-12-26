@@ -6,17 +6,15 @@ import { EMAIL, LINKEDIN, PAGES } from "@/lib/links";
 
 export default function SiteFooter() {
   const { isDark } = useTheme();
-  const heading = isDark ? "text-white" : "text-[#1A1A1A]";
+  const heading = isDark ? "text-white" : "text-ink";
   const label = isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]";
   const link = `w-fit whitespace-nowrap transition-opacity hover:opacity-60 ${heading}`;
 
   return (
-    <footer className="text-[14px] font-medium leading-5 tracking-[-0.02em]">
-      <div className="mx-auto flex max-w-[1304px] flex-col gap-10 px-5 pt-14 md:flex-row md:justify-between md:px-8 min-[1304px]:pl-[41px] min-[1304px]:pr-[68px]">
+    <footer className="text-[14px] font-medium leading-5">
+      <div className="mx-auto flex max-w-[1216px] flex-col gap-10 px-5 pt-14 md:flex-row md:justify-between md:px-8 min-[1216px]:pl-[41px] min-[1216px]:pr-[72px]">
         <div>
-          <h2
-            className={`text-[28px] leading-[1.1] tracking-[-0.03em] md:text-[34px] ${heading}`}
-          >
+          <h2 className={`text-[24px] leading-[1.1] md:text-[28px] ${heading}`}>
             Based in Toronto,{" "}
             <span className="whitespace-nowrap">
               Canada{" "}
@@ -58,14 +56,15 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* The border is the ground line, so it spans any screen width. */}
+      {/* A mask, so the skyline takes the same black as the text. */}
       <div
         role="img"
         aria-label="Pixel silhouette of the Toronto skyline"
-        className={`mt-20 h-[172px] border-b-4 border-black bg-[url(/home/toronto-silhouette.svg)] bg-bottom bg-no-repeat ${
-          isDark ? "invert" : ""
+        className={`mt-20 h-[168px] [mask:url(/home/toronto-silhouette.svg)_repeat-x_bottom] ${
+          isDark ? "bg-white" : "bg-ink"
         }`}
       />
+      <div className={`h-1 ${isDark ? "bg-white" : "bg-ink"}`} />
     </footer>
   );
 }

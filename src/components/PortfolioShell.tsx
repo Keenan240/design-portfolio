@@ -50,9 +50,9 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
   };
 
   const pageSurface = isDark ? "bg-[#161616]" : "bg-[#F4F4F6]";
-  const primaryText = isDark ? "text-white" : "text-[#1A1A1A]";
+  const primaryText = isDark ? "text-white" : "text-ink";
   const mutedText = isDark ? "text-[#7A7A7A]" : "text-[#A0A0A0]";
-  const mutedHover = isDark ? "hover:text-white" : "hover:text-[#303030]";
+  const mutedHover = isDark ? "hover:text-white" : "hover:text-ink";
   const focusRing = `rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 ${
     isDark
       ? "focus-visible:ring-white/40 focus-visible:ring-offset-[#1E1E1E]"
@@ -60,9 +60,10 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
   }`;
 
   return (
+    // Set on every element: an inherited em value would keep the root's pixels.
     <div
-      className={`min-h-screen transition-colors duration-300 ${pageSurface} ${
-        isDark ? "text-white" : "text-[#303030]"
+      className={`min-h-screen tracking-[-0.02em] [&_*]:tracking-[-0.02em] transition-colors duration-300 ${pageSurface} ${
+        isDark ? "text-white" : "text-ink"
       }`}
     >
       {/* Opaque layer: slides up at the end of the page to uncover the footer. */}
@@ -70,30 +71,28 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
         className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
       >
         <div
-          className={`mx-auto max-w-[1304px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-8 md:px-8 lg:gap-x-12 min-[1304px]:gap-x-[61px] min-[1304px]:border-x min-[1304px]:pl-[40px] min-[1304px]:pr-[67px] ${
+          className={`mx-auto max-w-[1216px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-8 md:px-8 lg:gap-x-12 min-[1216px]:gap-x-[61px] min-[1216px]:border-x min-[1216px]:pl-[40px] min-[1216px]:pr-[71px] ${
             isDark
               ? "border-white/[0.04] bg-[#1E1E1E]"
               : "border-black/[0.03] bg-[#FCFCFC]"
           }`}
         >
           <motion.aside
-            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 tracking-[-0.02em] md:sticky md:top-0 md:h-screen md:pb-10 md:pt-14"
+            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-10 md:pt-14"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
           >
-            <h1
-              className={`text-[24px] leading-[30px] tracking-[-0.03em] ${primaryText}`}
-            >
+            <h1 className={`text-[20px] leading-[26px] ${primaryText}`}>
               Keenan Yang
             </h1>
-            <p className={`mt-1 min-[1304px]:whitespace-nowrap ${mutedText}`}>
+            <p className={`mt-1 min-[1216px]:whitespace-nowrap ${mutedText}`}>
               Product designer that builds from zero
             </p>
 
             <nav
               aria-label="Main"
-              className="mt-6 flex gap-5 md:mt-[51px] md:flex-col md:gap-[3.5px]"
+              className="mt-6 flex gap-5 md:mt-[55px] md:flex-col md:gap-[3.5px]"
             >
               {PAGES.map((page) => {
                 const isActive = pathname === page.href;

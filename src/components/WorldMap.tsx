@@ -16,14 +16,14 @@ export default function WorldMap({ theme = "light" }: WorldMapProps) {
     <div className="mt-24 flex w-full flex-col items-center gap-10 md:mt-32">
       <div className="flex flex-col items-center gap-2">
         <h2
-          className={`text-center text-[28px] font-medium tracking-[-0.07em] md:text-[32px] ${
-            isDark ? "text-white" : "text-[#2A2A2A]"
+          className={`text-center text-[20px] font-medium leading-[26px] ${
+            isDark ? "text-white" : "text-ink"
           }`}
         >
           world domination ( ˘▽˘)っ♨
         </h2>
         <p
-          className={`text-[14px] uppercase tracking-widest ${
+          className={`text-[14px] leading-5 ${
             isDark ? "text-[#ACACAC]" : "text-[#757575]"
           }`}
         >
@@ -66,14 +66,14 @@ export default function WorldMap({ theme = "light" }: WorldMapProps) {
                   ease: "easeOut",
                 }}
                 className={`absolute h-4 w-4 rounded-full ${
-                  isDark ? "bg-white" : "bg-[#2A2A2A]"
+                  isDark ? "bg-white" : "bg-ink"
                 }`}
               />
 
               <motion.div
                 whileHover={{ scale: 1.5 }}
                 className={`relative z-10 h-2 w-2 cursor-pointer rounded-full ${
-                  isDark ? "bg-white" : "bg-[#2A2A2A]"
+                  isDark ? "bg-white" : "bg-ink"
                 }`}
               />
 
@@ -89,17 +89,17 @@ export default function WorldMap({ theme = "light" }: WorldMapProps) {
                       className={`min-w-[150px] rounded-lg px-4 py-2 shadow-xl ${
                         isDark
                           ? "border border-white/15 bg-[#252525]"
-                          : "border border-black bg-white"
+                          : "border border-ink bg-white"
                       }`}
                     >
                       <p
                         className={`text-sm font-semibold ${
-                          isDark ? "text-white" : "text-[#2A2A2A]"
+                          isDark ? "text-white" : "text-ink"
                         }`}
                       >
                         {pin.city}
                       </p>
-                      <p className="mb-1 text-[10px] uppercase tracking-widest text-[#ACACAC]">
+                      <p className="mb-1 text-[11px] text-[#ACACAC]">
                         {pin.country}
                       </p>
                       {pin.story && (
@@ -118,7 +118,7 @@ export default function WorldMap({ theme = "light" }: WorldMapProps) {
                       className={`mx-auto -mt-1 h-2 w-2 rotate-45 border-r border-b ${
                         isDark
                           ? "border-white/15 bg-[#252525]"
-                          : "border-black bg-white"
+                          : "border-ink bg-white"
                       }`}
                     />
                   </motion.div>

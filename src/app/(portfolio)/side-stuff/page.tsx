@@ -8,10 +8,10 @@ export default function SideStuffPage() {
   const { isDark } = useTheme();
 
   return (
-    <section className="font-medium tracking-[-0.02em]">
+    <section className="font-medium">
       <h2
-        className={`text-[24px] leading-[30px] tracking-[-0.03em] ${
-          isDark ? "text-white" : "text-[#1A1A1A]"
+        className={`text-[20px] leading-[26px] ${
+          isDark ? "text-white" : "text-ink"
         }`}
       >
         Captured by me
@@ -24,13 +24,13 @@ export default function SideStuffPage() {
         My full time side hobby since I was 8
       </p>
 
-      <FadeIn className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-[25px]">
+      <FadeIn className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-4">
         {funPhotos.map((photo) => (
           <img
             key={photo.id}
             src={photo.src}
             alt={photo.alt}
-            className={`mb-3 block h-auto w-full break-inside-avoid border lg:mb-[25px] ${
+            className={`mb-3 block h-auto w-full break-inside-avoid border lg:mb-4 ${
               isDark ? "border-white/20" : "border-black/20"
             }`}
           />

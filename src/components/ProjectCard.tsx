@@ -30,15 +30,15 @@ export default function ProjectCard({
     <>
       {/* Grey placeholder until each project's artwork is designed. */}
       <span
-        className={`block aspect-[430/275] border-[0.5px] ${
+        className={`block aspect-video border-[0.5px] ${
           isDark
             ? "border-white/10 bg-[#2A2A2A]"
             : "border-black/10 bg-[#D9D9D9]"
         }`}
       />
       <span
-        className={`mt-[10px] block text-[14px] font-medium leading-5 tracking-[-0.02em] ${
-          isDark ? "text-white" : "text-[#1A1A1A]"
+        className={`mt-[10px] block text-[14px] font-medium leading-5 ${
+          isDark ? "text-white" : "text-ink"
         }`}
       >
         {name}{" "}

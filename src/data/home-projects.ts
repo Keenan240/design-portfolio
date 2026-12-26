@@ -33,7 +33,7 @@ export const homeProjects: HomeProject[] = [
     pill: {
       text: "Faster building code search",
       background: "#CBE271",
-      color: "#1E1E1E",
+      color: "#1A1A1A",
     },
   },
   {
