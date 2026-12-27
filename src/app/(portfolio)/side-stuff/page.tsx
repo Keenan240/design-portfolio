@@ -1,8 +1,11 @@
 "use client";
 
-import FadeIn from "@/components/FadeIn";
 import { useTheme } from "@/lib/theme";
 import { sideStuffItems } from "@/data/side-stuff";
+import { blurInStep, CONTENT_STEP } from "@/lib/blur-in";
+
+/** Roughly one column, so the columns come in side by side from the top. */
+const ITEMS_PER_COLUMN = Math.ceil(sideStuffItems.length / 3);
 
 export default function SideStuffPage() {
   const { isDark } = useTheme();
@@ -10,22 +13,24 @@ export default function SideStuffPage() {
   return (
     <section className="font-medium">
       <h2
-        className={`text-[20px] leading-[26px] ${
+        className={`blur-in text-[20px] leading-[26px] ${
           isDark ? "text-white" : "text-ink"
         }`}
+        style={blurInStep(CONTENT_STEP)}
       >
         Designed and captured by me
       </h2>
       <p
-        className={`mt-1 text-balance text-[14px] leading-5 ${
+        className={`blur-in mt-1 text-balance text-[14px] leading-5 ${
           isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]"
         }`}
+        style={blurInStep(CONTENT_STEP + 1)}
       >
         Photos have been my full time side hobby since I was 8
       </p>
 
-      <FadeIn className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-4">
-        {sideStuffItems.map((item) => (
+      <div className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-4">
+        {sideStuffItems.map((item, index) => (
           <img
             key={item.src}
             src={item.src}
@@ -33,12 +38,13 @@ export default function SideStuffPage() {
             width={item.width}
             height={item.height}
             loading="lazy"
-            className={`mb-3 block h-auto w-full break-inside-avoid border lg:mb-4 ${
+            className={`blur-in mb-3 block h-auto w-full break-inside-avoid border lg:mb-4 ${
               isDark ? "border-white/20" : "border-black/20"
             }`}
+            style={blurInStep(CONTENT_STEP + 2 + (index % ITEMS_PER_COLUMN))}
           />
         ))}
-      </FadeIn>
+      </div>
     </section>
   );
 }

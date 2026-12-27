@@ -57,7 +57,7 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={`${open ? "Close" : "Open"} menu, current page: ${current}`}
-        className={`pointer-events-auto flex h-10 items-center gap-2 rounded-full border px-4 text-[12px] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-colors ${focusRing} ${
+        className={`blur-in pointer-events-auto flex h-10 items-center gap-2 rounded-full border px-4 text-[12px] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-colors ${focusRing} ${
           open ? "border-black/20 bg-[#F4F4F6]" : "border-black/10 bg-white"
         }`}
       >

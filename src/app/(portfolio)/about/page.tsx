@@ -1,10 +1,10 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import ExperienceList from "@/components/ExperienceList";
 import WorldMap from "@/components/WorldMap";
 import FadeIn from "@/components/FadeIn";
 import { experience, sideStuff } from "@/data/experience";
+import { blurInStep, CONTENT_STEP } from "@/lib/blur-in";
 import { useTheme } from "@/lib/theme";
 
 /** `focus` is the part of the photo kept in view when it is cropped. */
@@ -20,25 +20,26 @@ const ABOUT_PHOTOS = [
 ];
 
 export default function About() {
-  const reduceMotion = useReducedMotion();
   const { theme } = useTheme();
 
   return (
     <section className="flex min-w-0 flex-col gap-16 md:pb-16 lg:gap-20">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
         {ABOUT_PHOTOS.map((photo, index) => (
-          <FadeIn key={photo.src} delay={reduceMotion ? 0 : index * 0.04}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F5F5]">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                className="h-full w-full object-cover"
-                style={{ objectPosition: photo.focus }}
-              />
-              {/* Over the photo, so the stroke darkens the photo's own edge. */}
-              <span className="pointer-events-none absolute inset-0 border-[0.5px] border-black/10" />
-            </div>
-          </FadeIn>
+          <div
+            key={photo.src}
+            className="blur-in relative aspect-[4/3] overflow-hidden bg-[#F5F5F5]"
+            style={blurInStep(CONTENT_STEP + index)}
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: photo.focus }}
+            />
+            {/* Over the photo, so the stroke darkens the photo's own edge. */}
+            <span className="pointer-events-none absolute inset-0 border-[0.5px] border-black/10" />
+          </div>
         ))}
       </div>
 

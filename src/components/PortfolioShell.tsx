@@ -3,20 +3,17 @@
 import { useEffect, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CONTACT_LINKS } from "@/components/ContactIcons";
 import MobileMenu from "@/components/MobileMenu";
 import SiteFooter from "@/components/SiteFooter";
 import NavNote from "@/components/NavNote";
+import { blurInStep } from "@/lib/blur-in";
 import { handwriting } from "@/lib/fonts";
 import { useTheme } from "@/lib/theme";
 import { PAGES } from "@/lib/links";
 
-const smoothEase = [0.16, 1, 0.3, 1] as const;
-
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
   const { isDark } = useTheme();
   const [notedPage, setNotedPage] = useState<string | null>(null);
 
@@ -71,24 +68,23 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
               : "border-black/[0.03] bg-[#FCFCFC]"
           }`}
         >
-          <motion.aside
-            className="relative z-[1] flex flex-col pb-14 pt-[120px] text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-          >
+          <aside className="relative z-[1] flex flex-col pb-14 pt-[120px] text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14">
             <h1
-              className={`${handwriting.className} text-[40px] leading-[32px] ${primaryText}`}
+              className={`blur-in ${handwriting.className} text-[40px] leading-[32px] ${primaryText}`}
             >
               Keenan Yang
             </h1>
-            <p className={`mt-1 min-[1216px]:whitespace-nowrap ${mutedText}`}>
+            <p
+              className={`blur-in mt-1 min-[1216px]:whitespace-nowrap ${mutedText}`}
+              style={blurInStep(1)}
+            >
               Product designer that builds from zero
             </p>
 
             <nav
               aria-label="Main"
-              className="mt-[55px] hidden flex-col gap-[3.5px] md:flex"
+              className="blur-in mt-[55px] hidden flex-col gap-[3.5px] md:flex"
+              style={blurInStep(2)}
             >
               {PAGES.map((page) => {
                 const isActive = pathname === page.href;
@@ -117,7 +113,10 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
               })}
             </nav>
 
-            <ul className="mt-auto hidden flex-col gap-[10px] md:flex">
+            <ul
+              className="blur-in mt-auto hidden flex-col gap-[10px] md:flex"
+              style={blurInStep(3)}
+            >
               {CONTACT_LINKS.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -132,23 +131,10 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
                 </li>
               ))}
             </ul>
-          </motion.aside>
+          </aside>
 
           <div className="relative z-[1] min-w-0 pb-20 md:pb-[110px] md:pt-14">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={pathname}
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.42,
-                  ease: smoothEase,
-                }}
-              >
-                {children}
-              </motion.div>
-            </AnimatePresence>
+            {children}
           </div>
         </div>
 
