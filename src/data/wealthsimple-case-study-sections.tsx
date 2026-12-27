@@ -1,4 +1,14 @@
 import type { ReactNode } from "react";
+import {
+  Compass,
+  Gauge,
+  Layers,
+  Lightbulb,
+  Star,
+  Telescope,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 import type { CaseStudySection } from "@/data/projects";
 import CascadeItem from "@/components/case-study/CascadeItem";
 import CaseStudyCallout from "@/components/case-study/CaseStudyCallout";
@@ -54,14 +64,17 @@ const hypeImages = [
 
 const solutionSteps = [
   {
+    icon: Layers,
     title: "Aggregate information",
     body: "Specifically relevant to the stocks investors are monitoring or invested in.",
   },
   {
+    icon: Lightbulb,
     title: "Present insights",
     body: "In a way that reduces reliance on short-form content and hype-driven sources.",
   },
   {
+    icon: Compass,
     title: "Guide investors",
     body: "With actionable steps to respond effectively to market news.",
   },
@@ -83,11 +96,22 @@ const reportFindings = [
 ];
 
 const keyMetrics = [
-  "Revenue and bookings growth",
-  "Forward guidance",
-  "Analyst ratings",
-  "Key operating metrics",
+  { icon: TrendingUp, title: "Revenue and bookings growth" },
+  { icon: Telescope, title: "Forward guidance" },
+  { icon: Star, title: "Analyst ratings" },
+  { icon: Gauge, title: "Key operating metrics" },
 ];
+
+/** Line icon at the top left of a card, as in the Scotia case study. */
+function CardIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <Icon
+      className="scotia-tint-icon-slate mb-5 h-6 w-6"
+      strokeWidth={1.75}
+      aria-hidden
+    />
+  );
+}
 
 const alertPoints = [
   {
@@ -234,8 +258,9 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
           portfolios. It should:
         </p>
         <div className="flex flex-col gap-5 py-5 md:flex-row">
-          {solutionSteps.map(({ title, body }) => (
+          {solutionSteps.map(({ icon, title, body }) => (
             <div key={title} className="flex-1 bg-[#f5f5f5] px-6 py-6">
+              <CardIcon icon={icon} />
               <h3 className="text-[17px] font-semibold text-ink">{title}</h3>
               <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
                 {body}
@@ -290,24 +315,19 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
 
           <CascadeItem>
             <PhoneScreens names={["what-happened", "why", "bottom-line"]} />
-            <p className="mt-8">
+            <CaseStudyCallout className="mt-6">
               Each section is short and digestible, and he can expand the parts
-              he wants to know more about.
-            </p>
-          </CascadeItem>
-
-          <CascadeItem>
-            <p>
-              He&apos;s also given a summary of changes in Duolingo&apos;s key
-              metrics:
-            </p>
+              he wants to know more about. He&apos;s also given a summary of
+              changes in Duolingo&apos;s key metrics:
+            </CaseStudyCallout>
             <ul className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
-              {keyMetrics.map((metric) => (
+              {keyMetrics.map(({ icon, title }) => (
                 <li
-                  key={metric}
+                  key={title}
                   className="bg-[#f5f5f5] px-5 py-6 text-[17px] font-semibold leading-snug text-ink"
                 >
-                  {metric}
+                  <CardIcon icon={icon} />
+                  {title}
                 </li>
               ))}
             </ul>
