@@ -33,9 +33,10 @@ export interface Project {
   /** Case study hero image. Omit = use project.image. null = show placeholder. */
   caseStudyImage?: string | null;
   link: string;
-  role: string;
-  timeline: string;
-  team: string[];
+  /** Role, timeline and team column in the hero. Omit role to leave it out. */
+  role?: string;
+  timeline?: string;
+  team?: string[];
   skills: string[];
   overview: string;
   /** Optional case-study hero headline. Falls back to title when omitted. */
@@ -250,13 +251,11 @@ export const projects: Project[] = [
   {
     id: "wealthsimple-live-reports",
     title: "Wealthsimple Live Reports",
+    heroTitle: "Take action when news hits",
     hoverAccent: "#C08A2E",
     portfolioCategory: "side",
     image: "/home/wealthsimple.jpg",
     link: "/case-study/wealthsimple-live-reports",
-    role: "Product Designer",
-    timeline: "2026",
-    team: ["Solo concept project"],
     skills: ["Product Design", "UI/UX", "Prototyping"],
     overview:
       "A concept for Wealthsimple's AI Builders challenge. Live Reports turns market news about the stocks you own into a short, trustworthy report, so you can decide whether to rebalance your portfolio.",

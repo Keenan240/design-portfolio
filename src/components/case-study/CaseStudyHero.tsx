@@ -55,33 +55,35 @@ export default function CaseStudyHero({
             </motion.p>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="w-full shrink-0 px-0 py-0 md:w-auto md:max-w-[280px] md:text-right"
-          >
-            <div className="space-y-4 text-left md:text-right">
-              <div>
-                <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Role</p>
-                <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.role}</p>
-              </div>
-              <div>
-                <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Timeline</p>
-                <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.timeline}</p>
-              </div>
-              <div>
-                <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Team</p>
-                <div className="mt-1 space-y-1">
-                  {project.team.map((member) => (
-                    <p key={member} className={`text-[16px] font-medium ${valueClass}`}>
-                      {member}
-                    </p>
-                  ))}
+          {project.role && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="w-full shrink-0 px-0 py-0 md:w-auto md:max-w-[280px] md:text-right"
+            >
+              <div className="space-y-4 text-left md:text-right">
+                <div>
+                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Role</p>
+                  <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.role}</p>
+                </div>
+                <div>
+                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Timeline</p>
+                  <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.timeline}</p>
+                </div>
+                <div>
+                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Team</p>
+                  <div className="mt-1 space-y-1">
+                    {project.team?.map((member) => (
+                      <p key={member} className={`text-[16px] font-medium ${valueClass}`}>
+                        {member}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-[25px]">
