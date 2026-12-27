@@ -61,6 +61,8 @@ export interface Project {
   /** Override the circular action icon on home cards. Defaults to arrow (or lock when cardLocked). */
   cardIcon?: "arrow" | "lock" | "clock";
   overviewVideo?: string;
+  /** Cover artwork that fills the case study's main hero block. */
+  heroCover?: { src: string; width: number; height: number };
   sections: CaseStudySection[];
 }
 
@@ -243,6 +245,26 @@ export const projects: Project[] = [
     team: [],
     skills: ["Product Design"],
     overview: "An app for building NBA parlays.",
+    sections: [],
+  },
+  {
+    id: "wealthsimple-live-reports",
+    title: "Wealthsimple Live Reports",
+    hoverAccent: "#C08A2E",
+    portfolioCategory: "side",
+    image: "/home/wealthsimple.jpg",
+    link: "/case-study/wealthsimple-live-reports",
+    role: "Product Designer",
+    timeline: "2026",
+    team: ["Solo concept project"],
+    skills: ["Product Design", "UI/UX", "Prototyping"],
+    overview:
+      "A concept for Wealthsimple's AI Builders challenge. Live Reports turns market news about the stocks you own into a short, trustworthy report, so you can decide whether to rebalance your portfolio.",
+    heroCover: {
+      src: "/case-study/wealthsimple-cover.jpg",
+      width: 2150,
+      height: 1375,
+    },
     sections: [],
   },
   {

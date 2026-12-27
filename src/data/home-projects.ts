@@ -141,4 +141,21 @@ export const homeProjects: HomeProject[] = [
       height: 550,
     },
   },
+  {
+    project: findProject("wealthsimple-live-reports"),
+    name: "Wealthsimple Live Reports",
+    status: "Concept 2026",
+    column: "left",
+    pill: {
+      text: "Stock research without the hype",
+      background: "#C08A2E",
+      color: "#FFFFFF",
+    },
+    media: {
+      type: "image",
+      src: "/home/wealthsimple.jpg",
+      width: 860,
+      height: 550,
+    },
+  },
 ];
