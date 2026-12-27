@@ -17,34 +17,30 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
   {
     id: "challenge",
     title: "Challenge",
-    hasPlaceholder: false,
     content: (
       <p>
         Design and prototype an AI system that reimagines a legacy workflow or
         business process from scratch, enabling humans to do more, faster, and
         at higher quality than before, while clearly defining where human
-        judgment is essential.
+        judgment is essential. Wealthsimple&apos;s mission of making investing
+        more accessible has changed the fintech industry, which now focuses on
+        usability and simple processes. Today, investing is something everyone
+        can start, no matter their age, occupation, or nationality, and
+        it&apos;s time to see how we can take this goal to the next stage. Now
+        that investing has been made simple, it&apos;s time to dig deeper and
+        make other branches of wealth simple as well.
       </p>
     ),
-  },
-  {
-    id: "mission",
-    title: "Mission",
-    hasPlaceholder: false,
-    content: (
-      <>
-        <p>
-          Wealthsimple&apos;s mission of making investing more accessible has
-          changed the fintech industry, which now focuses on usability and
-          simple processes. Today, investing is something everyone can start, no
-          matter their age, occupation, or nationality, and it&apos;s time to
-          see how we can take this goal to the next stage.
-        </p>
-        <p>
-          Now that investing has been made simple, it&apos;s time to dig deeper
-          and make other branches of wealth simple as well.
-        </p>
-      </>
+    customMedia: (
+      <div className="flex w-full justify-center bg-[#F5F5F5] px-5 py-8 md:px-[60px] md:py-[64px]">
+        <img
+          src="/case-study/wealthsimple-ai-builders-post.png"
+          width={1094}
+          height={1098}
+          alt="LinkedIn post by Diana McLachlan, Chief People Officer at Wealthsimple, launching AI Builders: a hiring process with no resumes, where applicants build and demo a working AI system."
+          className="block h-auto w-full max-w-[560px] rounded-[12px] border border-[#EDEDED]"
+        />
+      </div>
     ),
   },
   {
