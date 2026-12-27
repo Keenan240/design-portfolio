@@ -33,7 +33,7 @@ export default function CaseStudySection({
   const ref = useRef<HTMLDivElement>(null);
   const id = sectionId ?? title.toLowerCase().replace(/\s+/g, "-");
   const isDark = theme === "dark";
-  const titleClass = isDark ? "text-white" : "text-[#2A2A2A]";
+  const titleClass = isDark ? "text-white" : "text-ink";
   const bodyClass = isDark ? "text-[#B0B0B0]" : "text-[#9A9A9A]";
   const surfaceClass = isDark ? "bg-[#252525]" : "bg-[#F5F5F5]";
   const borderClass = isDark ? "border-white/10" : "border-[#DDDDDD]";
@@ -51,13 +51,13 @@ export default function CaseStudySection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className={`mb-8 text-[32px] font-semibold leading-tight tracking-[-0.07em] md:mb-10 md:text-[36px] ${titleClass}`}
+          className={`mb-8 text-[32px] font-semibold leading-tight md:mb-10 md:text-[36px] ${titleClass}`}
         >
           {title}
         </motion.h2>
       )}
       <div
-        className={`space-y-5 text-[18px] leading-[1.7] tracking-[-0.02em] md:text-[19px] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
+        className={`space-y-5 text-[18px] leading-[1.7] md:text-[19px] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
       >
         {children}
       </div>

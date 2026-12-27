@@ -2,6 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One letter spacing for all text. Set on every element because an em value
+   inherits as the parent's computed pixels, not relative to each font size.
+   Form controls are named because Tailwind's reset makes them inherit. */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Entrance on load. Plain CSS, so it starts with the first paint instead of
+   waiting for JavaScript. Nothing is left on the element afterwards: a lasting
+   filter would trap the fixed dialogs inside cards. */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blur-in {
+    animation: blur-in 1150ms cubic-bezier(0.25, 1, 0.5, 1)
+      var(--blur-in-delay, 0ms) backwards;
+  }
+}
+
 @keyframes contact-dropdown-appear {
   from {
     opacity: 0;
@@ -38,7 +71,7 @@
 }
 
 /* Dark theme overrides for nested case-study content (Nucleus/Trax JSX) */
-.case-study-dark .text-black {
+.case-study-dark .text-ink {
   color: #ffffff !important;
 }
 .case-study-dark .text-\[\#4a4a4a\],
@@ -60,7 +93,7 @@
 .case-study-dark .border-\[\#d4d4d4\] {
   border-color: rgba(255, 255, 255, 0.12) !important;
 }
-.case-study-dark .hover\:text-black:hover {
+.case-study-dark .hover\:text-ink:hover {
   color: #ffffff !important;
 }
 
@@ -75,20 +108,14 @@
   color: #8ec0e8 !important;
 }
 
-/* Hardcoded matte headers used in some case-study JSX */
-.case-study-dark .text-\[\#2A2A2A\],
-.case-study-dark .text-\[\#2a2a2a\] {
-  color: #ffffff !important;
-}
-
 /* Light theme: remap dark-authored greys to readable light-mode contrast */
 .case-study-theme:not(.case-study-dark) .text-\[\#ACACAC\],
 .case-study-theme:not(.case-study-dark) .text-\[\#acacac\] {
   color: #757575 !important;
 }
 .case-study-theme:not(.case-study-dark) .text-white,
-.case-study-theme:not(.case-study-dark) .text-black {
-  color: #2a2a2a !important;
+.case-study-theme:not(.case-study-dark) .text-ink {
+  color: theme("colors.ink") !important;
 }
 .case-study-theme:not(.case-study-dark) .bg-\[\#252525\],
 .case-study-theme:not(.case-study-dark) .bg-\[\#1E1E1E\],
@@ -101,7 +128,7 @@
   border-color: #dddddd !important;
 }
 .case-study-theme:not(.case-study-dark) .hover\:text-white:hover {
-  color: #2a2a2a !important;
+  color: theme("colors.ink") !important;
 }
 
 /* Pull-quote callouts in dark case studies */

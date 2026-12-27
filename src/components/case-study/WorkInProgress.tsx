@@ -23,7 +23,7 @@ export default function WorkInProgress() {
         >
           <Construction className="w-8 h-8 text-[#757575]" />
         </motion.div>
-        <h2 className="text-[24px] md:text-[28px] font-semibold text-black mb-3">
+        <h2 className="text-[24px] md:text-[28px] font-semibold text-ink mb-3">
           Work in progress
         </h2>
         <p className="text-[16px] md:text-[18px] text-[#4a4a4a] max-w-md mx-auto">

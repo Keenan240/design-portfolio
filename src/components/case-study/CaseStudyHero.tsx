@@ -15,9 +15,9 @@ export default function CaseStudyHero({
   compact = false,
 }: CaseStudyHeroProps) {
   const isDark = theme === "dark";
-  const titleClass = isDark ? "text-white" : "text-[#2A2A2A]";
+  const titleClass = isDark ? "text-white" : "text-ink";
   const bodyClass = isDark ? "text-[#B0B0B0]" : "text-[#9A9A9A]";
-  const valueClass = isDark ? "text-white" : "text-[#2A2A2A]";
+  const valueClass = isDark ? "text-white" : "text-ink";
   const surfaceClass = isDark ? "bg-[#252525]" : "bg-[#F5F5F5]";
   const mutedClass = isDark ? "text-[#ACACAC]" : "text-[#A3A3A3]";
   const headline = project.heroTitle ?? project.title;

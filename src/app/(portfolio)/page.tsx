@@ -1,5 +1,5 @@
-import HomePageWithIntro from "@/components/HomePageWithIntro";
+import ProjectGrid from "@/components/ProjectGrid";
 
 export default function Home() {
-  return <HomePageWithIntro />;
+  return <ProjectGrid />;
 }

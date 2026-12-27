@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useTheme } from "@/components/ThemeProvider";
+import { usePathname } from "next/navigation";
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/links";
 
-const EMAIL = "keenan.yang1027@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/keenanyang1027";
-const GITHUB = "https://github.com/Keenan240";
 
 const menuItems = [
   { id: "email", label: "Email", href: null as string | null },
@@ -15,15 +13,16 @@ const menuItems = [
   { id: "github", label: "GitHub", href: GITHUB },
 ] as const;
 
-/** Arc positions to the left of the menu FAB (mobile). */
+/** Arc positions above and to the left of the menu button. */
 const arcOffsets = [
-  { x: -118, y: -78 },
-  { x: -138, y: 0 },
-  { x: -118, y: 78 },
+  { x: 0, y: -136 },
+  { x: -52, y: -72 },
+  { x: -72, y: 0 },
 ] as const;
 
-export default function ThemeToggle() {
-  const { isDark, toggleTheme } = useTheme();
+/** Case studies only: the portfolio pages have their own MobileMenu. */
+export default function MobileContactMenu() {
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
@@ -69,30 +68,19 @@ export default function ThemeToggle() {
     }
   }
 
-  const fabSurface = isDark
-    ? "border-white/10 bg-[#252525]/95 text-white shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:bg-[#2e2e2e] focus-visible:ring-white/40"
-    : "border-black/10 bg-white/95 text-[#2A2A2A] shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5] focus-visible:ring-black/20";
+  if (!pathname.startsWith("/case-study/")) return null;
 
-  const pillSurface = isDark
-    ? "border-white/10 bg-[#252525]/95 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
-    : "border-black/10 bg-white/95 text-[#2A2A2A] shadow-[0_8px_24px_rgba(0,0,0,0.12)]";
+  const fabSurface =
+    "border-black/10 bg-white/95 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5] focus-visible:ring-black/20";
+
+  const pillSurface =
+    "border-black/10 bg-white/95 text-ink shadow-[0_8px_24px_rgba(0,0,0,0.12)]";
 
   return (
     <>
-      {/* Desktop / tablet: theme only */}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        className={`fixed bottom-8 right-8 z-[110] hidden h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 md:flex ${fabSurface}`}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      >
-        {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-      </button>
-
-      {/* Mobile: menu FAB + larger theme toggle */}
       <div
         ref={clusterRef}
-        className="fixed bottom-6 right-5 z-[110] flex flex-col items-end gap-3 md:hidden"
+        className="fixed bottom-6 right-5 z-[110] md:hidden"
       >
         <div className="relative flex h-14 w-14 items-center justify-center">
           <AnimatePresence>
@@ -100,7 +88,9 @@ export default function ThemeToggle() {
               menuItems.map((item, index) => {
                 const offset = arcOffsets[index] ?? arcOffsets[0];
                 const content = (
-                  <span className="px-4 py-2.5 text-[15px] font-semibold tracking-[-0.07em]">
+                  <span
+                    className="px-4 py-2.5 text-[15px] font-semibold"
+                  >
                     {item.label}
                   </span>
                 );
@@ -160,22 +150,11 @@ export default function ThemeToggle() {
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className={`flex h-14 w-14 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 ${fabSurface}`}
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        >
-          {isDark ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
-        </button>
       </div>
 
       {showCopiedToast && (
         <div
-          className={`fixed bottom-36 left-1/2 z-[120] -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg md:bottom-8 ${
-            isDark ? "bg-white text-[#2A2A2A]" : "bg-[#1E1E1E] text-white"
-          }`}
+          className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg md:bottom-8 bg-[#1E1E1E] text-white"
           role="status"
           aria-live="polite"
         >

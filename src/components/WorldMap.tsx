@@ -1,132 +1,74 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import DitheredWorld from "@/components/DitheredWorld";
 import { travels } from "@/data/travels";
+import { handwriting } from "@/lib/fonts";
+import { projectToMap } from "@/lib/world-projection";
 
-interface WorldMapProps {
-  theme?: "light" | "dark";
-}
-
-export default function WorldMap({ theme = "light" }: WorldMapProps) {
-  const [hoveredPin, setHoveredPin] = useState<string | null>(null);
-  const isDark = theme === "dark";
+export default function WorldMap() {
+  const [openPin, setOpenPin] = useState<string | null>(null);
 
   return (
-    <div className="mt-24 flex w-full flex-col items-center gap-10 md:mt-32">
+    <div className="mt-8 flex w-full flex-col items-center gap-10 md:mt-32">
       <div className="flex flex-col items-center gap-2">
         <h2
-          className={`text-center text-[28px] font-medium tracking-[-0.07em] md:text-[32px] ${
-            isDark ? "text-white" : "text-[#2A2A2A]"
-          }`}
+          className={`${handwriting.className} text-center text-[34px] leading-8 text-ink`}
         >
-          world domination ( ˘▽˘)っ♨
+          world domination
         </h2>
-        <p
-          className={`text-[14px] uppercase tracking-widest ${
-            isDark ? "text-[#ACACAC]" : "text-[#757575]"
-          }`}
-        >
+        <p className="text-[14px] leading-5 text-[#757575]">
           travel passport with {travels.length} locations
         </p>
       </div>
 
-      <div
-        className={`relative aspect-[1094/650] w-full max-w-[1094px] overflow-visible ${
-          isDark ? "bg-[#1E1E1E]" : "bg-transparent"
-        }`}
-      >
-        <img
-          src="/world-map.png"
-          alt="World Map"
-          className={`h-full w-full object-contain grayscale ${
-            isDark
-              ? "opacity-45 invert mix-blend-screen"
-              : "opacity-20"
-          }`}
-        />
+      <div className="relative w-full">
+        <DitheredWorld />
 
-        {travels.map((pin) => (
-          <div
-            key={pin.id}
-            className="absolute"
-            style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-            onMouseEnter={() => setHoveredPin(pin.id)}
-            onMouseLeave={() => setHoveredPin(null)}
-          >
-            <div className="relative flex items-center justify-center">
-              <motion.div
-                animate={{
-                  scale: [1, 2],
-                  opacity: [0.5, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeOut",
-                }}
-                className={`absolute h-4 w-4 rounded-full ${
-                  isDark ? "bg-white" : "bg-[#2A2A2A]"
+        {travels.map((pin) => {
+          const { x, y } = projectToMap(pin.lat, pin.lng);
+          const open = openPin === pin.id;
+          return (
+            <div
+              key={pin.id}
+              className={`absolute ${open ? "z-20" : ""}`}
+              style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+            >
+              <button
+                type="button"
+                aria-label={`${pin.city}, ${pin.country}${
+                  pin.story ? `. ${pin.story}` : ""
                 }`}
+                className="absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-default rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+                onMouseEnter={() => setOpenPin(pin.id)}
+                onMouseLeave={() => setOpenPin(null)}
+                onFocus={() => setOpenPin(pin.id)}
+                onBlur={() => setOpenPin(null)}
               />
-
-              <motion.div
-                whileHover={{ scale: 1.5 }}
-                className={`relative z-10 h-2 w-2 cursor-pointer rounded-full ${
-                  isDark ? "bg-white" : "bg-[#2A2A2A]"
-                }`}
-              />
-
               <AnimatePresence>
-                {hoveredPin === pin.id && (
+                {open && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 5, scale: 0.95 }}
-                    className="pointer-events-none absolute bottom-full z-20 mb-4"
+                    aria-hidden
+                    initial={{ opacity: 0, y: 6, x: "-50%" }}
+                    animate={{ opacity: 1, y: 0, x: "-50%" }}
+                    exit={{ opacity: 0, y: 4, x: "-50%" }}
+                    transition={{ duration: 0.2 }}
+                    className="pointer-events-none absolute bottom-5 left-0 w-max max-w-[200px] rounded-lg border border-ink bg-white px-4 py-2 shadow-xl"
                   >
-                    <div
-                      className={`min-w-[150px] rounded-lg px-4 py-2 shadow-xl ${
-                        isDark
-                          ? "border border-white/15 bg-[#252525]"
-                          : "border border-black bg-white"
-                      }`}
-                    >
-                      <p
-                        className={`text-sm font-semibold ${
-                          isDark ? "text-white" : "text-[#2A2A2A]"
-                        }`}
-                      >
-                        {pin.city}
+                    <p className="text-sm font-semibold text-ink">{pin.city}</p>
+                    <p className="text-[11px] text-[#757575]">{pin.country}</p>
+                    {pin.story && (
+                      <p className="mt-1 border-t border-gray-100 pt-1 text-[11px] italic text-gray-700">
+                        {pin.story}
                       </p>
-                      <p className="mb-1 text-[10px] uppercase tracking-widest text-[#ACACAC]">
-                        {pin.country}
-                      </p>
-                      {pin.story && (
-                        <p
-                          className={`mt-1 border-t pt-1 text-[11px] italic ${
-                            isDark
-                              ? "border-white/10 text-[#ACACAC]"
-                              : "border-gray-100 text-gray-700"
-                          }`}
-                        >
-                          {pin.story}
-                        </p>
-                      )}
-                    </div>
-                    <div
-                      className={`mx-auto -mt-1 h-2 w-2 rotate-45 border-r border-b ${
-                        isDark
-                          ? "border-white/15 bg-[#252525]"
-                          : "border-black bg-white"
-                      }`}
-                    />
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

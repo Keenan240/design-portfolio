@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 
 /** Full-page case study loading skeleton used during route transitions and unlock. */
 export default function CaseStudySkeleton() {

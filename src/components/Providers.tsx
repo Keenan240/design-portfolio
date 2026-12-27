@@ -1,14 +1,11 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ThemeToggle from "@/components/ThemeToggle";
+import MobileContactMenu from "@/components/MobileContactMenu";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
+    <>
       {children}
-      <ThemeToggle />
-    </ThemeProvider>
+      <MobileContactMenu />
+    </>
   );
 }

@@ -62,13 +62,13 @@ export default function TellKeenanPopup() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="absolute right-4 top-4 p-1 rounded-lg text-[#757575] hover:text-black hover:bg-[#f5f5f5] transition-colors"
+              className="absolute right-4 top-4 p-1 rounded-lg text-[#757575] hover:text-ink hover:bg-[#f5f5f5] transition-colors"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <p className="text-[20px] md:text-[22px] font-semibold text-black text-center pr-8">
+            <p className="text-[20px] md:text-[22px] font-semibold text-ink text-center pr-8">
               Keenan is still working on the case study 😅
             </p>
 
@@ -93,7 +93,7 @@ export default function TellKeenanPopup() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Name"
-                      className="w-full px-4 py-3 rounded-xl border border-[#ededed] bg-[#fafafa] text-black placeholder:text-[#acacac] focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-[#757575]"
+                      className="w-full px-4 py-3 rounded-xl border border-[#ededed] bg-[#fafafa] text-ink placeholder:text-[#acacac] focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-[#757575]"
                       disabled={status === "sending"}
                     />
                   </div>
@@ -107,7 +107,7 @@ export default function TellKeenanPopup() {
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Leave a note..."
                       rows={3}
-                      className="w-full px-4 py-3 rounded-xl border border-[#ededed] bg-[#fafafa] text-black placeholder:text-[#acacac] focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-[#757575] resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-[#ededed] bg-[#fafafa] text-ink placeholder:text-[#acacac] focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-[#757575] resize-none"
                       disabled={status === "sending"}
                     />
                   </div>
@@ -119,7 +119,7 @@ export default function TellKeenanPopup() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="w-full py-3.5 rounded-full bg-black text-white text-[15px] font-semibold hover:bg-[#1a1a1a] disabled:opacity-60 disabled:cursor-not-allowed transition-opacity"
+                    className="w-full py-3.5 rounded-full bg-ink text-white text-[15px] font-semibold hover:bg-black disabled:opacity-60 disabled:cursor-not-allowed transition-opacity"
                   >
                     {status === "sending" ? "Sending…" : "Tell Keenan"}
                   </button>

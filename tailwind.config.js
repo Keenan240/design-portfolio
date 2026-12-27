@@ -11,6 +11,8 @@ module.exports = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        /** The one black used for text and artwork across the site. */
+        ink: "#2A2A2A",
       },
     },
   },

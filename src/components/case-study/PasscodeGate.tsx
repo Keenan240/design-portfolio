@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 import {
   isPasscodeCorrect,
   writePasscodeUnlock,
@@ -153,15 +153,15 @@ export default function PasscodeGate({
 
   const panelClass = isDark
     ? "border border-white/10 bg-[#252525] text-white shadow-xl"
-    : "border border-[#ededed] bg-white text-[#2A2A2A] shadow-xl";
+    : "border border-[#ededed] bg-white text-ink shadow-xl";
 
   const digitClass = isDark
-    ? `h-14 w-12 rounded-xl border bg-[#1E1E1E] text-center text-[22px] font-semibold tracking-[-0.07em] text-white outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
+    ? `h-14 w-12 rounded-xl border bg-[#1E1E1E] text-center text-[22px] font-semibold text-white outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
         error
           ? "border-red-400/80"
           : "border-white/15 focus:border-white/40"
       }`
-    : `h-14 w-12 rounded-xl border bg-[#fafafa] text-center text-[22px] font-semibold tracking-[-0.07em] text-[#2A2A2A] outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
+    : `h-14 w-12 rounded-xl border bg-[#fafafa] text-center text-[22px] font-semibold text-ink outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
         error
           ? "border-red-400"
           : "border-[#ededed] focus:border-[#757575] focus:ring-2 focus:ring-black/10"
@@ -169,7 +169,7 @@ export default function PasscodeGate({
 
   const fieldClass = isDark
     ? "w-full rounded-xl border border-white/15 bg-[#1E1E1E] px-4 py-3 text-[15px] text-white placeholder:text-[#757575] outline-none focus:border-white/35"
-    : "w-full rounded-xl border border-[#ededed] bg-[#fafafa] px-4 py-3 text-[15px] text-[#2A2A2A] placeholder:text-[#acacac] outline-none focus:border-[#757575] focus:ring-2 focus:ring-black/10";
+    : "w-full rounded-xl border border-[#ededed] bg-[#fafafa] px-4 py-3 text-[15px] text-ink placeholder:text-[#acacac] outline-none focus:border-[#757575] focus:ring-2 focus:ring-black/10";
 
   const muted = isDark ? "text-[#ACACAC]" : "text-[#757575]";
 
@@ -208,7 +208,7 @@ export default function PasscodeGate({
                 className={`absolute right-4 top-4 rounded-lg p-1 transition-colors ${
                   isDark
                     ? "text-[#ACACAC] hover:bg-white/10 hover:text-white"
-                    : "text-[#757575] hover:bg-[#f5f5f5] hover:text-black"
+                    : "text-[#757575] hover:bg-[#f5f5f5] hover:text-ink"
                 }`}
                 aria-label="Close"
               >
@@ -217,7 +217,7 @@ export default function PasscodeGate({
 
               <h2
                 id="passcode-gate-title"
-                className="pr-8 text-center text-[20px] font-semibold tracking-[-0.07em] md:text-[22px]"
+                className="pr-8 text-center text-[20px] font-semibold md:text-[22px]"
               >
                 Enter passcode
               </h2>
@@ -260,7 +260,7 @@ export default function PasscodeGate({
                 className={`mt-6 w-full rounded-full py-3 text-[14px] font-medium transition-colors ${
                   isDark
                     ? "bg-[#1E1E1E] text-[#ACACAC] hover:bg-[#2a2a2a] hover:text-white"
-                    : "bg-[#EFEFEF] text-[#757575] hover:bg-[#E6E6E6] hover:text-[#2A2A2A]"
+                    : "bg-[#EFEFEF] text-[#757575] hover:bg-[#E6E6E6] hover:text-ink"
                 }`}
                 aria-expanded={showRequest}
               >
@@ -349,7 +349,7 @@ export default function PasscodeGate({
                             className={`w-full rounded-full py-3.5 text-[15px] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-60 ${
                               isDark
                                 ? "bg-white text-[#1E1E1E] hover:bg-[#f0f0f0]"
-                                : "bg-black text-white hover:bg-[#1a1a1a]"
+                                : "bg-ink text-white hover:bg-black"
                             }`}
                           >
                             {reqStatus === "sending" ? "Sending…" : "Send request"}
