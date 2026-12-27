@@ -78,7 +78,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
           }`}
         >
           <motion.aside
-            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-10 md:pt-14"
+            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
