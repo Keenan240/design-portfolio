@@ -60,13 +60,17 @@ export default function ProjectCard({
   const body = (
     <>
       <span
-        className={`relative block aspect-[430/275] overflow-hidden border-[0.5px] ${
-          isDark
-            ? "border-white/10 bg-[#2A2A2A]"
-            : "border-black/10 bg-[#D9D9D9]"
+        className={`relative block aspect-[430/275] overflow-hidden ${
+          isDark ? "bg-[#2A2A2A]" : "bg-[#D9D9D9]"
         }`}
       >
         {media && <CardMedia media={media} />}
+        {/* Over the artwork, so the stroke darkens the artwork's own edge. */}
+        <span
+          className={`pointer-events-none absolute inset-0 border-[0.5px] ${
+            isDark ? "border-white/10" : "border-black/40"
+          }`}
+        />
       </span>
       <span
         className={`mt-[10px] block text-[14px] font-medium leading-5 ${

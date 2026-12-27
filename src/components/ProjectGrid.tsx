@@ -95,7 +95,7 @@ export default function ProjectGrid() {
             <div
               className={`grid w-max -translate-x-1/2 -translate-y-1/2 items-center overflow-hidden rounded-full duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
                 open
-                  ? "h-9 grid-cols-[1fr] px-4 opacity-95"
+                  ? "h-9 grid-cols-[1fr] px-4 opacity-100"
                   : "h-3 grid-cols-[0fr] px-1.5 opacity-0"
               }`}
               style={{

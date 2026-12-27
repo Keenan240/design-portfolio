@@ -75,7 +75,7 @@ export const homeProjects: HomeProject[] = [
     status: "Launched 2025",
     pill: {
       text: "Less organizing, more studying",
-      background: "#7A4BD6",
+      background: "#4A1696",
       color: "#FFFFFF",
     },
     media: {
