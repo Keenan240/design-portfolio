@@ -68,7 +68,7 @@ export default function ProjectCard({
         {/* Over the artwork, so the stroke darkens the artwork's own edge. */}
         <span
           className={`pointer-events-none absolute inset-0 border-[0.5px] ${
-            isDark ? "border-white/10" : "border-black/40"
+            isDark ? "border-white/10" : "border-black/10"
           }`}
         />
       </span>
