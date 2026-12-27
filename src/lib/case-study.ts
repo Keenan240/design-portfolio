@@ -6,6 +6,7 @@ import {
 import { traxCaseStudySections } from "@/data/trax-case-study-sections";
 import { trevoCaseStudySections } from "@/data/trevo-case-study-sections";
 import { scotiaCaseStudySections } from "@/data/scotia-case-study-sections";
+import { wealthsimpleCaseStudySections } from "@/data/wealthsimple-case-study-sections";
 import { SCOTIA_PASSCODE_PROJECT_ID } from "@/lib/passcode";
 
 const defaultPlaceholderSections: CaseStudySection[] = [
@@ -81,6 +82,9 @@ export function getOpenableCaseStudy(id: string): Project | undefined {
 export function resolveCaseStudySections(project: Project): CaseStudySection[] {
   if (project.id === "trax") return traxCaseStudySections;
   if (project.id === "trevo") return trevoCaseStudySections;
+  if (project.id === "wealthsimple-live-reports") {
+    return wealthsimpleCaseStudySections;
+  }
   if (project.id === SCOTIA_PASSCODE_PROJECT_ID) return scotiaCaseStudySections;
   if (project.id === "scotia-itrade-coming-soon") return defaultPlaceholderSections;
   return project.sections;

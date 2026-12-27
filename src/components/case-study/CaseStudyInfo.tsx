@@ -24,7 +24,7 @@ export default function CaseStudyInfo({ project }: CaseStudyInfoProps) {
           <div className="bg-[#f5f5f5] rounded-[25px] p-8 border border-[#ededed]">
             <h4 className="text-[14px] font-semibold text-[#acacac] uppercase mb-4">Team</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-              {project.team.map((member) => (
+              {project.team?.map((member) => (
                 <p key={member} className="text-[16px] text-[#4a4a4a] font-medium">
                   {member}
                 </p>

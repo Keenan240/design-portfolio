@@ -43,14 +43,14 @@ export default function NextCaseStudyFooter({
     >
       <h2
         id="next-case-study-heading"
-        className={`text-[28px] font-semibold md:text-[32px] ${
+        className={`text-[24px] md:text-[26px] font-semibold ${
           isDark ? "text-white" : "text-ink"
         }`}
       >
         But wait there&apos;s more!
       </h2>
       <p
-        className={`mt-2 text-[15px] md:text-[16px] ${
+        className={`mt-2 text-[16px] ${
           isDark ? "text-[#ACACAC]" : "text-[#757575]"
         }`}
       >

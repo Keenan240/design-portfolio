@@ -48,7 +48,7 @@ function MediaFrame({
         <div className={`w-full ${emptyHeight}`} aria-hidden />
       )}
       {label ? (
-        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[14px] font-semibold text-[#ACACAC]">
+        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[13px] font-semibold text-[#ACACAC]">
           {label}
         </span>
       ) : null}
@@ -89,10 +89,10 @@ function ConceptRow({
           <MediaFrame label={mediaLabel} emptyHeight="h-[340px]" />
         )}
         <div className="min-w-0 pt-1">
-          <h3 className="text-[22px] font-semibold leading-snug text-ink md:text-[24px]">
+          <h3 className="text-[21px] font-semibold leading-snug text-ink">
             {title}
           </h3>
-          <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-[#9A9A9A] md:text-[18px]">
+          <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-[#9A9A9A]">
             {children}
           </div>
         </div>
@@ -117,10 +117,10 @@ export function KeyScreenAnalysis({
       index={index}
       className="!mt-48 first:!mt-0 md:!mt-56"
     >
-      <h3 className="text-[28px] font-semibold leading-tight text-ink md:text-[36px]">
+      <h3 className="text-[23px] md:text-[26px] font-semibold leading-tight text-ink">
         {title}
       </h3>
-      <div className="mt-10 grid grid-cols-1 items-start gap-8 md:mt-12 md:grid-cols-2 md:gap-10">
+      <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
         <div className="min-w-0">
           {media ?? <MediaFrame emptyHeight="h-[520px] md:h-[640px]" />}
         </div>
@@ -128,10 +128,10 @@ export function KeyScreenAnalysis({
           {findings.map((finding, i) => (
             <CascadeItem key={finding.headline} index={i}>
               <div>
-                <h4 className="text-[20px] font-semibold leading-snug text-ink md:text-[22px]">
+                <h4 className="text-[19px] font-semibold leading-snug text-ink">
                   {finding.headline}
                 </h4>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-4 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   {finding.body}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
             >
               <MapPin className="h-7 w-7" strokeWidth={2.25} />
             </div>
-            <p className="max-w-[720px] text-center text-[26px] font-semibold leading-snug text-ink md:text-[32px]">
+            <p className="max-w-[900px] text-center text-[24px] md:text-[26px] font-semibold leading-snug text-ink">
               A trusted location is a place that is designated as safe to bank
               in.
             </p>
@@ -241,10 +241,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           ].map((card, i) => (
             <CascadeItem key={card.title} index={i + 1} className="flex flex-1">
               <div className="flex h-full w-full flex-col bg-[#f5f5f5] px-6 py-7 md:px-7">
-                <p className="min-h-[3.6em] text-[21px] font-semibold leading-snug text-ink md:text-[22px]">
+                <p className="min-h-[3.6em] text-[19px] font-semibold leading-snug text-ink">
                   {card.title}
                 </p>
-                <p className="mt-5 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-5 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {card.body}
                 </p>
               </div>
@@ -305,10 +305,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   alt={`${competitor.name} logo`}
                   className="mb-6 h-14 w-14 rounded-xl object-cover"
                 />
-                <p className="text-[20px] font-semibold text-ink">
+                <p className="text-[18px] font-semibold text-ink">
                   {competitor.name}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-4 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {competitor.body}
                 </p>
               </div>
@@ -482,10 +482,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           ].map((body, i) => (
             <CascadeItem key={i} index={i + 1} className="flex flex-1">
               <div className="flex h-full w-full flex-col bg-[#f5f5f5] px-6 py-7">
-                <p className="text-[14px] font-semibold uppercase text-[#ACACAC]">
+                <p className="text-[13px] font-semibold uppercase text-[#ACACAC]">
                   Feedback #{i + 1}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-4 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {body}
                 </p>
               </div>
@@ -510,10 +510,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 strokeWidth={2}
                 aria-label="Positive feedback"
               />
-              <p className="pr-10 text-[20px] font-semibold text-ink">
+              <p className="pr-10 text-[18px] font-semibold text-ink">
                 Suggested location
               </p>
-              <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65] md:text-[17px]">
+              <p className="scotia-tint-muted mt-4 text-[17px] leading-[1.65]">
                 Well received, but the content in how the message was being
                 conveyed could be altered to sound less intrusive.
               </p>
@@ -526,10 +526,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 strokeWidth={2}
                 aria-label="Positive feedback"
               />
-              <p className="pr-10 text-[20px] font-semibold text-ink">
+              <p className="pr-10 text-[18px] font-semibold text-ink">
                 Personalization
               </p>
-              <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65] md:text-[17px]">
+              <p className="scotia-tint-muted mt-4 text-[17px] leading-[1.65]">
                 Also well liked, and felt like an aspect the app needed in more
                 areas.
               </p>
@@ -544,10 +544,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
               strokeWidth={2}
               aria-label="Negative feedback"
             />
-            <p className="pr-10 text-[22px] font-semibold leading-snug text-ink md:text-[24px]">
+            <p className="pr-10 text-[21px] font-semibold leading-snug text-ink">
               Temporary locations was not well received
             </p>
-            <p className="scotia-tint-muted mt-5 text-[16px] leading-[1.7] md:text-[17px]">
+            <p className="scotia-tint-muted mt-5 text-[17px] leading-[1.7]">
               While the feature itself makes sense, the goal it tries to
               accomplish contradicts the primary message we want to push with
               Trusted Locations. A trusted location is meant to be a safe,
@@ -600,10 +600,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           <CascadeItem index={2}>
             <div className="space-y-10 pt-1 md:space-y-12">
               <div>
-                <p className="text-[20px] font-semibold text-ink">
+                <p className="text-[18px] font-semibold text-ink">
                   Add a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can add up to 5 trusted locations where they receive
                   fewer verification steps when completing certain
                   transactions. Questions around what a trusted location is and
@@ -612,10 +612,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 </p>
               </div>
               <div>
-                <p className="text-[20px] font-semibold text-ink">
+                <p className="text-[18px] font-semibold text-ink">
                   Personalize a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can personalize each location with a nickname and icon
                   so places are easy to recognize at a glance. That small layer
                   of customization helps when scanning a saved list and lowers
@@ -623,10 +623,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 </p>
               </div>
               <div>
-                <p className="text-[20px] font-semibold text-ink">
+                <p className="text-[18px] font-semibold text-ink">
                   Edit a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can quickly update a location&apos;s address, name, or
                   icon if details change over time. Keeping edits flexible meant
                   clients could keep their trusted places accurate without
@@ -661,7 +661,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           </p>
         </CascadeItem>
 
-        <div className="mt-14 flex w-full items-center gap-3 sm:gap-4 md:gap-5">
+        <div className="mt-14 grid w-full grid-cols-2 items-center gap-3 sm:flex sm:gap-4 md:gap-5">
           {[
             {
               label: "Scotiabank employee / client",
@@ -697,7 +697,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   strokeWidth={1.75}
                   aria-hidden
                 />
-                <p className="max-w-[12ch] text-[13px] font-semibold leading-snug text-ink sm:max-w-[15ch] sm:text-[15px] md:max-w-[16ch] md:text-[17px]">
+                <p className="max-w-[12ch] text-[15px] font-semibold md:text-[17px] leading-snug text-ink sm:max-w-[15ch] md:max-w-[16ch]">
                   {participant.label}
                 </p>
               </div>
@@ -927,10 +927,10 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   aria-hidden
                 />
                 <div className="min-w-0">
-                  <p className="text-[17px] font-semibold leading-snug text-ink md:text-[18px]">
+                  <p className="text-[17px] font-semibold leading-snug text-ink">
                     {item.title}
                   </p>
-                  <p className="scotia-tint-muted mt-2 text-[15px] leading-[1.65] md:text-[16px]">
+                  <p className="scotia-tint-muted mt-2 text-[17px] leading-[1.65]">
                     {item.body}
                   </p>
                 </div>
@@ -1002,7 +1002,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                     aria-hidden
                   />
                 </div>
-                <p className="mt-10 text-[20px] font-semibold leading-snug text-ink md:mt-12 md:text-[22px]">
+                <p className="mt-10 text-[19px] font-semibold leading-snug text-ink md:mt-12">
                   {item.text}
                 </p>
               </div>

@@ -2,10 +2,9 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useBlurReveal } from "@/lib/use-blur-reveal";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
-/** Staggered fade-up for cards / blocks inside case study sections. */
+/** Staggered blur fade for cards / blocks inside case study sections. */
 export default function CascadeItem({
   children,
   index = 0,
@@ -15,16 +14,13 @@ export default function CascadeItem({
   index?: number;
   className?: string;
 }) {
+  const reveal = useBlurReveal();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reveal.hidden}
+      whileInView={reveal.shown(index * 0.08)}
       viewport={{ once: true, margin: "-60px 0px" }}
-      transition={{
-        duration: 0.58,
-        ease,
-        delay: 0.06 + index * 0.1,
-      }}
       className={className}
     >
       {children}

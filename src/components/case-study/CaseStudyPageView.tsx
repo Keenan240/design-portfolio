@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { Project } from "@/data/projects";
+import DitheredSkyline from "@/components/DitheredSkyline";
 import CaseStudyContent from "@/components/case-study/CaseStudyContent";
 import { useTheme } from "@/lib/theme";
 
@@ -118,7 +119,7 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
                   Case study
                 </p>
                 <p
-                  className={`truncate text-[20px] font-semibold md:text-[22px] ${primaryText}`}
+                  className={`truncate text-[18px] font-semibold ${primaryText}`}
                 >
                   {chromeTitle}
                 </p>
@@ -168,12 +169,12 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
               aria-label="Back to top"
             >
               <p
-                className={`truncate text-[11px] font-semibold uppercase ${mutedText}`}
+                className={`truncate text-[12px] font-semibold uppercase ${mutedText}`}
               >
                 Case study
               </p>
               <p
-                className={`truncate text-[15px] font-semibold leading-tight md:text-[16px] ${primaryText}`}
+                className={`truncate text-[15px] font-semibold leading-tight ${primaryText}`}
               >
                 {chromeTitle}
               </p>
@@ -195,6 +196,9 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
       >
         <CaseStudyContent project={project} theme={theme} compact />
       </motion.div>
+
+      <DitheredSkyline className={primaryText} />
+      <div className={`h-1 ${isDark ? "bg-white" : "bg-ink"}`} />
     </div>
   );
 }
