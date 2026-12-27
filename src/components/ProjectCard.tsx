@@ -52,7 +52,7 @@ export default function ProjectCard({
   onClick,
   ...pointerHandlers
 }: ProjectCardProps) {
-  const { project, name, status, pill, media } = item;
+  const { project, name, status, touchStatus, pill, media } = item;
   const { isDark } = useTheme();
   const router = useRouter();
   const [passcodeOpen, setPasscodeOpen] = useState(false);
@@ -84,9 +84,22 @@ export default function ProjectCard({
         {name}{" "}
         <span className={isDark ? "text-[#5A5A5A]" : "text-[#CFCECE]"}>/</span>{" "}
         <span className={isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]"}>
-          {status}
+          {touchStatus ? (
+            <>
+              <span className="[@media(hover:none)]:hidden">{status}</span>
+              <span className="hidden [@media(hover:none)]:inline">
+                {touchStatus}
+              </span>
+            </>
+          ) : (
+            status
+          )}
         </span>
-        <span className="sr-only">. {pill.text}</span>
+        <span
+          className={`sr-only ${touchStatus ? "[@media(hover:none)]:hidden" : ""}`}
+        >
+          . {pill.text}
+        </span>
       </span>
     </>
   );

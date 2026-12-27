@@ -16,6 +16,8 @@ export interface HomeProject {
   project: Project;
   name: string;
   status: string;
+  /** Replaces the status on devices that cannot hover, so never see the pill. */
+  touchStatus?: string;
   /** Column on wide screens. Taller cards are split so the columns stagger. */
   column: "left" | "right";
   /** One-liner and colours for the pill that replaces the cursor on hover. */
@@ -53,6 +55,7 @@ export const homeProjects: HomeProject[] = [
     project: findProject("trevo"),
     name: "Trevo",
     status: "Concept 2026",
+    touchStatus: "Coming soon",
     column: "right",
     pill: {
       text: "Coming soon",
