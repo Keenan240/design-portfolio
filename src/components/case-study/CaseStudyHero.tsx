@@ -108,6 +108,17 @@ export default function CaseStudyHero({
                   />
                 </div>
               </div>
+            ) : project.id === "wealthsimple-live-reports" ? (
+              <div className="flex w-full justify-center px-[40px] pt-[56px] md:pt-[72px]">
+                {/* Artwork is cropped at two thirds of the phone, so it runs off the bottom. */}
+                <img
+                  src="/case-study/wealthsimple-hero-phone.webp"
+                  width={884}
+                  height={1217}
+                  alt="Live Report on a phone: Duolingo drops 14%, impacting your portfolio by 2.1%"
+                  className="block h-auto w-full max-w-[400px] origin-bottom transition-transform duration-300 group-hover:scale-[0.97]"
+                />
+              </div>
             ) : (
               <div className="flex h-full w-full items-center justify-center px-[60px] py-[80px]">
                 {project.overviewVideo ? (
@@ -168,6 +179,15 @@ export default function CaseStudyHero({
                   />
                 </div>
               )}
+              {project.id === "wealthsimple-live-reports" && (
+                <div className="absolute inset-0 flex items-center justify-center px-8">
+                  <img
+                    src="/case-study/wealthsimple-hero-chart.webp"
+                    alt="Profit expectations chart: 29.5% in 2025, about 25% guided for 2026"
+                    className="h-auto w-full max-w-[320px] transition-transform duration-300 group-hover:scale-[0.97]"
+                  />
+                </div>
+              )}
               {project.id === "scotiabank-unreleased-feature" && (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div
@@ -209,6 +229,15 @@ export default function CaseStudyHero({
                     src="/case-study/trevo-bottom-right.png"
                     alt="Trevo itinerary place cards"
                     className="h-auto max-h-full w-[88%] max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+                  />
+                </div>
+              )}
+              {project.id === "wealthsimple-live-reports" && (
+                <div className="absolute inset-0 flex items-center justify-center px-5 md:px-6">
+                  <img
+                    src="/case-study/wealthsimple-hero-cards.webp"
+                    alt="Report cards on user growth, monetization and future expectations"
+                    className="h-auto w-full max-w-[500px] transition-transform duration-300 group-hover:scale-[0.97]"
                   />
                 </div>
               )}

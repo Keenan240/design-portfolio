@@ -100,8 +100,9 @@ export const homeProjects: HomeProject[] = [
       color: "#FFFFFF",
     },
     media: {
-      type: "image",
-      src: "/home/wealthsimple.jpg",
+      type: "video",
+      src: "/home/wealthsimple.mp4",
+      poster: "/home/wealthsimple.jpg",
       width: 860,
       height: 550,
     },
