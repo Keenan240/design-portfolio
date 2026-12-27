@@ -3,13 +3,36 @@ import type { CaseStudySection } from "@/data/projects";
 import CascadeItem from "@/components/case-study/CascadeItem";
 import CaseStudyCallout from "@/components/case-study/CaseStudyCallout";
 
-/** Empty grey block. Swap in media later. */
-function Placeholder({ label }: { label: string }) {
+const screens = {
+  notification: "Lock screen alert: Duolingo down 14% today, read report and impact on your portfolio",
+  report: "Report opening with Duolingo drops 14%, impacting your portfolio by 2.1%",
+  "what-happened": "Report section explaining what happened, with each point expanded",
+  why: "Report section showing why it happened and the portfolio's 15% Duolingo exposure",
+  "bottom-line": "Report section with the bottom line and buttons to re-balance or close the report",
+  trade: "Trade Duolingo sheet with options to buy, sell or swap",
+  rebalance: "Re-balance portfolio screen for entering a number of shares",
+} as const;
+
+/** Phone screens, evenly spaced in one grey block. */
+function PhoneScreens({ names }: { names: (keyof typeof screens)[] }) {
   return (
-    <div className="relative h-[320px] w-full bg-[#F5F5F5] md:h-[520px]">
-      <span className="absolute inset-x-4 bottom-4 text-center text-[14px] font-semibold text-[#ACACAC]">
-        {label}
-      </span>
+    <div className="flex w-full justify-evenly bg-[#F5F5F5] py-8 md:py-14">
+      {names.map((name) => (
+        <img
+          key={name}
+          src={`/case-study/wealthsimple-screen-${name}.webp`}
+          width={438}
+          height={904}
+          alt={screens[name]}
+          className={`block h-auto ${
+            names.length === 1
+              ? "w-[230px]"
+              : names.length === 2
+                ? "w-[42%] max-w-[230px]"
+                : "w-[29%] max-w-[230px]"
+          }`}
+        />
+      ))}
     </div>
   );
 }
@@ -69,16 +92,16 @@ const keyMetrics = [
 /** One moment in the use case: the screen on the left, the story beside it. */
 function UseCaseStep({
   title,
-  screen,
+  names,
   children,
 }: {
   title: string;
-  screen: string;
+  names: (keyof typeof screens)[];
   children: ReactNode;
 }) {
   return (
     <CascadeItem className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
-      <Placeholder label={screen} />
+      <PhoneScreens names={names} />
       <div className="min-w-0 pt-1">
         <h4 className="text-[22px] font-semibold leading-snug text-ink md:text-[24px]">
           {title}
@@ -200,19 +223,22 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
         </div>
 
         <div className="!mt-16 space-y-16 md:!mt-20 md:space-y-20">
-          <UseCaseStep title="Duolingo drops after earnings" screen="Notification">
+          <UseCaseStep
+            title="Duolingo drops after earnings"
+            names={["notification"]}
+          >
             <p>
               After Duolingo&apos;s stock drops 14% following earnings, Keenan
               receives a notification of significant market movement in his
               Duolingo position:
             </p>
             <CaseStudyCallout>
-              &ldquo;Duolingo has dropped 14% in the last 24 hours. Read the
-              report here.&rdquo;
+              &ldquo;Duolingo down 14% today. Read report &amp; impact on your
+              portfolio.&rdquo;
             </CaseStudyCallout>
           </UseCaseStep>
 
-          <UseCaseStep title="He opens the report" screen="Report">
+          <UseCaseStep title="He opens the report" names={["report"]}>
             <p>
               AI pulls and aggregates all available information into a brief
               report, breaking down:
@@ -228,6 +254,10 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
               </div>
             ))}
           </UseCaseStep>
+
+          <CascadeItem>
+            <PhoneScreens names={["what-happened", "why", "bottom-line"]} />
+          </CascadeItem>
 
           <CascadeItem>
             <p>
@@ -246,7 +276,10 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
             </ul>
           </CascadeItem>
 
-          <UseCaseStep title="He decides what to do" screen="Rebalance portfolio">
+          <UseCaseStep
+            title="He decides what to do"
+            names={["trade", "rebalance"]}
+          >
             <p>
               AI sets the scale for actions depending on his investor risk, and
               he has the option to either:
