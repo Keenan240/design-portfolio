@@ -113,12 +113,12 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
               </Link>
               <div className="min-w-0 text-right">
                 <p
-                  className={`text-[12px] font-semibold uppercase ${mutedText}`}
+                  className={`text-[11px] font-semibold uppercase ${mutedText}`}
                 >
                   Case study
                 </p>
                 <p
-                  className={`truncate text-[20px] font-semibold md:text-[22px] ${primaryText}`}
+                  className={`truncate text-[16px] font-semibold ${primaryText}`}
                 >
                   {chromeTitle}
                 </p>
@@ -173,7 +173,7 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
                 Case study
               </p>
               <p
-                className={`truncate text-[15px] font-semibold leading-tight md:text-[16px] ${primaryText}`}
+                className={`truncate text-[14px] font-semibold leading-tight ${primaryText}`}
               >
                 {chromeTitle}
               </p>

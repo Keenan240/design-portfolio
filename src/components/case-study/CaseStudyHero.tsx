@@ -39,8 +39,8 @@ export default function CaseStudyHero({
               transition={{ duration: 0.5 }}
               className={`mb-4 text-left font-semibold leading-tight ${
                 isActionHeadline
-                  ? "max-w-[820px] text-[48px]"
-                  : "text-[48px]"
+                  ? "max-w-[820px] text-[30px] md:text-[32px]"
+                  : "text-[30px] md:text-[32px]"
               } ${titleClass}`}
             >
               {headline}
@@ -49,7 +49,7 @@ export default function CaseStudyHero({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className={`max-w-[680px] text-left text-[20px] leading-relaxed ${bodyClass}`}
+              className={`max-w-[680px] text-left text-[16px] leading-relaxed ${bodyClass}`}
             >
               {project.overview}
             </motion.p>
@@ -64,18 +64,18 @@ export default function CaseStudyHero({
             >
               <div className="space-y-4 text-left md:text-right">
                 <div>
-                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Role</p>
-                  <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.role}</p>
+                  <p className={`text-[11px] font-semibold uppercase ${mutedClass}`}>Role</p>
+                  <p className={`mt-1 text-[15px] md:text-[14px] font-medium ${valueClass}`}>{project.role}</p>
                 </div>
                 <div>
-                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Timeline</p>
-                  <p className={`mt-1 text-[16px] font-medium ${valueClass}`}>{project.timeline}</p>
+                  <p className={`text-[11px] font-semibold uppercase ${mutedClass}`}>Timeline</p>
+                  <p className={`mt-1 text-[15px] md:text-[14px] font-medium ${valueClass}`}>{project.timeline}</p>
                 </div>
                 <div>
-                  <p className={`text-[12px] font-semibold uppercase ${mutedClass}`}>Team</p>
+                  <p className={`text-[11px] font-semibold uppercase ${mutedClass}`}>Team</p>
                   <div className="mt-1 space-y-1">
                     {project.team?.map((member) => (
-                      <p key={member} className={`text-[16px] font-medium ${valueClass}`}>
+                      <p key={member} className={`text-[15px] md:text-[14px] font-medium ${valueClass}`}>
                         {member}
                       </p>
                     ))}

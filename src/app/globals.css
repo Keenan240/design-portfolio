@@ -131,6 +131,12 @@
   color: theme("colors.ink") !important;
 }
 
+/* Keeps small case study text to a readable line length. No specificity, so
+   any max-width set on an element still wins. */
+:where(.case-study-theme section) :where(p, li, blockquote) {
+  max-width: 720px;
+}
+
 /* Pull-quote callouts in dark case studies */
 .case-study-dark blockquote.dark-callout {
   border-left-color: rgba(255, 255, 255, 0.28) !important;

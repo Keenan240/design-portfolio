@@ -51,13 +51,13 @@ export default function CaseStudySection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className={`mb-8 text-[32px] font-semibold leading-tight md:mb-10 md:text-[36px] ${titleClass}`}
+          className={`mb-8 text-[22px] md:text-[24px] font-semibold leading-tight md:mb-10 ${titleClass}`}
         >
           {title}
         </motion.h2>
       )}
       <div
-        className={`space-y-5 text-[18px] leading-[1.7] md:text-[19px] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
+        className={`space-y-5 text-[15px] md:text-[14px] leading-[1.7] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
       >
         {children}
       </div>
@@ -100,7 +100,7 @@ export default function CaseStudySection({
                 className={`group relative flex h-[320px] w-full items-center justify-center overflow-hidden pb-12 font-medium ${surfaceClass} ${mutedClass}`}
               >
                 Old Design Placeholder
-                <span className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-[14px] font-semibold ${mutedClass}`}>
+                <span className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-[12px] font-semibold ${mutedClass}`}>
                   Old Design
                 </span>
               </div>
@@ -108,7 +108,7 @@ export default function CaseStudySection({
                 className={`group relative flex h-[320px] w-full items-center justify-center overflow-hidden pb-12 font-medium ${surfaceClass} ${mutedClass}`}
               >
                 New Design Placeholder
-                <span className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-[14px] font-semibold ${mutedClass}`}>
+                <span className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-[12px] font-semibold ${mutedClass}`}>
                   New Design
                 </span>
               </div>
