@@ -693,10 +693,10 @@ const MagicBento = ({
                   clickEffect={clickEffect}
                   enableMagnetism={enableMagnetism}
                 >
-                  <div className="card__header flex justify-between gap-3 relative text-black">
+                  <div className="card__header flex justify-between gap-3 relative text-ink">
                     <span className="card__label text-base">{card.label}</span>
                   </div>
-                  <div className="card__content flex flex-col relative text-black">
+                  <div className="card__content flex flex-col relative text-ink">
                     <h3 className={`card__title font-semibold text-base m-0 mb-1 ${textAutoHide ? 'text-clamp-1' : ''}`}>
                       {card.title}
                     </h3>
@@ -825,10 +825,10 @@ const MagicBento = ({
                   el.addEventListener('click', handleClick as EventListener);
                 }}
               >
-                <div className="card__header flex justify-between gap-3 relative text-black">
+                <div className="card__header flex justify-between gap-3 relative text-ink">
                   <span className="card__label text-base">{card.label}</span>
                 </div>
-                <div className="card__content flex flex-col relative text-black">
+                <div className="card__content flex flex-col relative text-ink">
                   <h3 className={`card__title font-semibold text-base m-0 mb-1 ${textAutoHide ? 'text-clamp-1' : ''}`}>
                     {card.title}
                   </h3>

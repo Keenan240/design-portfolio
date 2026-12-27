@@ -12,12 +12,12 @@ export default function CaseStudyInfo({ project }: CaseStudyInfoProps) {
           {/* Top Row: Role and Timeline */}
           <div className="bg-[#f5f5f5] rounded-[25px] p-8 border border-[#ededed]">
             <h4 className="text-[14px] font-semibold text-[#acacac] uppercase mb-4">Role</h4>
-            <p className="text-[20px] text-black font-semibold">{project.role}</p>
+            <p className="text-[20px] text-ink font-semibold">{project.role}</p>
           </div>
           
           <div className="bg-[#f5f5f5] rounded-[25px] p-8 border border-[#ededed]">
             <h4 className="text-[14px] font-semibold text-[#acacac] uppercase mb-4">Timeline</h4>
-            <p className="text-[20px] text-black font-semibold">{project.timeline}</p>
+            <p className="text-[20px] text-ink font-semibold">{project.timeline}</p>
           </div>
 
           {/* Bottom Row: Team and Skills */}
@@ -38,7 +38,7 @@ export default function CaseStudyInfo({ project }: CaseStudyInfoProps) {
               {project.skills.map((skill) => (
                 <span 
                   key={skill} 
-                  className="px-4 py-2 bg-white text-black border border-[#ededed] rounded-full text-[14px] font-semibold shadow-sm"
+                  className="px-4 py-2 bg-white text-ink border border-[#ededed] rounded-full text-[14px] font-semibold shadow-sm"
                 >
                   {skill}
                 </span>

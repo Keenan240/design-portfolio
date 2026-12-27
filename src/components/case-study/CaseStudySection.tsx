@@ -33,7 +33,7 @@ export default function CaseStudySection({
   const ref = useRef<HTMLDivElement>(null);
   const id = sectionId ?? title.toLowerCase().replace(/\s+/g, "-");
   const isDark = theme === "dark";
-  const titleClass = isDark ? "text-white" : "text-[#2A2A2A]";
+  const titleClass = isDark ? "text-white" : "text-ink";
   const bodyClass = isDark ? "text-[#B0B0B0]" : "text-[#9A9A9A]";
   const surfaceClass = isDark ? "bg-[#252525]" : "bg-[#F5F5F5]";
   const borderClass = isDark ? "border-white/10" : "border-[#DDDDDD]";

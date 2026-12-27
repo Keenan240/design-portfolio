@@ -55,12 +55,12 @@ export default function NextCaseStudyFooter({
   if (nextProjects.length === 0) return null;
 
   const isDark = theme === "dark";
-  const titleClass = isDark ? "text-white" : "text-[#2A2A2A]";
+  const titleClass = isDark ? "text-white" : "text-ink";
   const mutedClass = isDark ? "text-[#ACACAC]" : "text-[#757575]";
   const surfaceClass = isDark ? "bg-[#252525]" : "bg-[#F5F5F5]";
   const iconBg = isDark
     ? "bg-[#1E1E1E] text-white"
-    : "bg-white text-[#2A2A2A]";
+    : "bg-white text-ink";
   const eyebrowClass = isDark ? "text-[#ACACAC]" : "text-[#757575]";
   const focusRing = isDark
     ? "focus-visible:ring-white/40"

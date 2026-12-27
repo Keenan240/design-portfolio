@@ -11,7 +11,7 @@ import {
   MailIcon,
 } from "@/components/ContactIcons";
 import SiteFooter from "@/components/SiteFooter";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;

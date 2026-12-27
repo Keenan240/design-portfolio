@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Github, Linkedin, Mail } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -61,11 +61,11 @@ export default function Navbar() {
 
   const linkClass = isDark
     ? "inline-flex h-5 items-center text-sm font-medium uppercase leading-none text-white transition-colors hover:text-[#ACACAC]"
-    : "inline-flex h-5 items-center text-sm font-medium uppercase leading-none text-[#2A2A2A] transition-colors hover:text-[#4a4a4a]";
+    : "inline-flex h-5 items-center text-sm font-medium uppercase leading-none text-ink transition-colors hover:text-[#4a4a4a]";
 
   const brandClass = isDark
     ? "justify-self-start text-base font-medium lowercase text-white transition-colors hover:text-[#ACACAC]"
-    : "justify-self-start text-base font-medium lowercase text-[#2A2A2A] transition-colors hover:text-[#4a4a4a]";
+    : "justify-self-start text-base font-medium lowercase text-ink transition-colors hover:text-[#4a4a4a]";
 
   return (
     <>
@@ -117,12 +117,12 @@ export default function Navbar() {
                       className={`flex w-full items-center justify-between rounded-md px-2 py-2 text-left text-sm font-medium ${
                         isDark
                           ? "text-white hover:bg-white/10"
-                          : "text-gray-800 hover:bg-gray-50"
+                          : "text-ink hover:bg-gray-50"
                       }`}
                     >
                       <span className="flex items-center gap-2">
                         <Mail
-                          className={`h-4 w-4 ${isDark ? "text-white" : "text-[#2A2A2A]"}`}
+                          className={`h-4 w-4 ${isDark ? "text-white" : "text-ink"}`}
                         />
                         <span>Email</span>
                       </span>
@@ -139,13 +139,13 @@ export default function Navbar() {
                       className={`flex items-center justify-between rounded-md px-2 py-2 text-sm font-medium ${
                         isDark
                           ? "text-white hover:bg-white/10"
-                          : "text-gray-800 hover:bg-gray-50"
+                          : "text-ink hover:bg-gray-50"
                       }`}
                       onClick={() => setIsContactOpen(false)}
                     >
                       <span className="flex items-center gap-2">
                         <Linkedin
-                          className={`h-4 w-4 ${isDark ? "text-white" : "text-[#2A2A2A]"}`}
+                          className={`h-4 w-4 ${isDark ? "text-white" : "text-ink"}`}
                         />
                         <span>LinkedIn</span>
                       </span>
@@ -162,13 +162,13 @@ export default function Navbar() {
                       className={`flex items-center justify-between rounded-md px-2 py-2 text-sm font-medium ${
                         isDark
                           ? "text-white hover:bg-white/10"
-                          : "text-gray-800 hover:bg-gray-50"
+                          : "text-ink hover:bg-gray-50"
                       }`}
                       onClick={() => setIsContactOpen(false)}
                     >
                       <span className="flex items-center gap-2">
                         <Github
-                          className={`h-4 w-4 ${isDark ? "text-white" : "text-[#2A2A2A]"}`}
+                          className={`h-4 w-4 ${isDark ? "text-white" : "text-ink"}`}
                         />
                         <span>GitHub</span>
                       </span>
@@ -200,7 +200,7 @@ export default function Navbar() {
       {showCopiedToast && (
         <div
           className={`fixed bottom-8 left-1/2 z-[100] -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg ${
-            isDark ? "bg-white text-[#2A2A2A]" : "bg-gray-900 text-white"
+            isDark ? "bg-white text-ink" : "bg-gray-900 text-white"
           }`}
           role="status"
           aria-live="polite"

@@ -1,7 +1,7 @@
 "use client";
 
 import FadeIn from "@/components/FadeIn";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 import { funPhotos } from "@/data/fun-photos";
 
 export default function SideStuffPage() {

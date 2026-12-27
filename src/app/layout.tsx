@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="light">
       <body
-        className={`${GeistSans.className} bg-white text-[#2A2A2A] antialiased transition-colors duration-300`}
+        className={`${GeistSans.className} bg-white text-ink antialiased transition-colors duration-300`}
       >
         <Providers>
           <Navbar />

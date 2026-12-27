@@ -15,7 +15,7 @@ export default function CaseStudyHeader() {
         href="/"
         className="w-12 h-12 bg-white/80 backdrop-blur-md border border-[#ededed] rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors group"
       >
-        <X className="w-5 h-5 text-[#757575] group-hover:text-black transition-colors" />
+        <X className="w-5 h-5 text-[#757575] group-hover:text-ink transition-colors" />
       </Link>
     </motion.div>
   );

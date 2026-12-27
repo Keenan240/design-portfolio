@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { Project } from "@/data/projects";
 import CaseStudyContent from "@/components/case-study/CaseStudyContent";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 
 interface CaseStudyPageViewProps {
   project: Project;
@@ -57,18 +57,18 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
 
   const backButtonClass = isDark
     ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#252525] text-[#ACACAC] transition-colors hover:bg-[#2e2e2e] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-    : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F0F0] text-[#757575] transition-colors hover:bg-[#E6E6E6] hover:text-[#2A2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20";
+    : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0F0F0] text-[#757575] transition-colors hover:bg-[#E6E6E6] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20";
 
   const backBubbleClass = isDark
     ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#252525]/90 text-[#ACACAC] shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:bg-[#2e2e2e] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-    : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#757575] shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md transition-colors hover:bg-[#F5F5F5] hover:text-[#2A2A2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20";
+    : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#757575] shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md transition-colors hover:bg-[#F5F5F5] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20";
 
   const titleBubbleClass = isDark
     ? "max-w-[min(calc(100%-4.5rem),440px)] rounded-full border border-white/10 bg-[#252525]/90 px-6 py-2.5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md md:px-7 md:py-3"
     : "max-w-[min(calc(100%-4.5rem),440px)] rounded-full border border-black/10 bg-white/90 px-6 py-2.5 text-center shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-md md:px-7 md:py-3";
 
   const mutedText = isDark ? "text-[#ACACAC]" : "text-[#757575]";
-  const primaryText = isDark ? "text-white" : "text-[#2A2A2A]";
+  const primaryText = isDark ? "text-white" : "text-ink";
   const chromeTitle =
     project.id === "scotiabank-unreleased-feature"
       ? "Trusted Locations"
@@ -77,7 +77,7 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
   return (
     <div
       className={`min-h-screen transition-colors duration-300 ${
-        isDark ? "bg-[#1E1E1E] text-white" : "bg-white text-[#2A2A2A]"
+        isDark ? "bg-[#1E1E1E] text-white" : "bg-white text-ink"
       }`}
     >
       {/* Both chrome layers stay mounted. Unique fade/slide for each direction. */}

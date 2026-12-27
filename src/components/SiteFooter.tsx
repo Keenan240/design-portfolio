@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useTheme } from "@/components/ThemeProvider";
+import DitheredSkyline from "@/components/DitheredSkyline";
+import { useTheme } from "@/lib/theme";
 import { EMAIL, LINKEDIN, PAGES } from "@/lib/links";
 
 export default function SiteFooter() {
@@ -56,14 +57,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* A mask, so the skyline takes the same black as the text. */}
-      <div
-        role="img"
-        aria-label="Pixel silhouette of the Toronto skyline"
-        className={`mt-20 h-[168px] [mask:url(/home/toronto-silhouette.svg)_repeat-x_bottom] ${
-          isDark ? "bg-white" : "bg-ink"
-        }`}
-      />
+      <DitheredSkyline className={`mt-20 ${heading}`} />
       <div className={`h-1 ${isDark ? "bg-white" : "bg-ink"}`} />
     </footer>
   );

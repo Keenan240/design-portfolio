@@ -5,7 +5,7 @@ import ExperienceList from "@/components/ExperienceList";
 import WorldMap from "@/components/WorldMap";
 import FadeIn from "@/components/FadeIn";
 import { experience, sideStuff } from "@/data/experience";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 
 const ABOUT_PHOTOS = [
   "/about/about-1.png",

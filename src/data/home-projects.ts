@@ -33,7 +33,7 @@ export const homeProjects: HomeProject[] = [
     pill: {
       text: "Faster building code search",
       background: "#CBD4A6",
-      color: "#1A1A1A",
+      color: "#2A2A2A",
     },
   },
   {
@@ -51,7 +51,7 @@ export const homeProjects: HomeProject[] = [
     name: "BadgeIn",
     status: "Shipped 2026",
     pill: {
-      text: "Print-ready event badges",
+      text: "Open link",
       background: "#5870A6",
       color: "#FFFFFF",
     },

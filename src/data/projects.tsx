@@ -568,7 +568,7 @@ export const projects: Project[] = [
             </div>
             <div className="mt-16 space-y-14">
               <div>
-                <h3 className="mb-3 text-[24px] font-semibold text-black">
+                <h3 className="mb-3 text-[24px] font-semibold text-ink">
                   Finding product design
                 </h3>
                 <p>
@@ -581,7 +581,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[24px] font-semibold text-black">
+                <h3 className="mb-3 text-[24px] font-semibold text-ink">
                   Learning by building
                 </h3>
                 <p>
@@ -593,7 +593,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[24px] font-semibold text-black">
+                <h3 className="mb-3 text-[24px] font-semibold text-ink">
                   Reframing what design means
                 </h3>
                 <p>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 import {
   isPasscodeCorrect,
   writePasscodeUnlock,
@@ -208,7 +208,7 @@ export default function PasscodeGate({
                 className={`absolute right-4 top-4 rounded-lg p-1 transition-colors ${
                   isDark
                     ? "text-[#ACACAC] hover:bg-white/10 hover:text-white"
-                    : "text-[#757575] hover:bg-[#f5f5f5] hover:text-black"
+                    : "text-[#757575] hover:bg-[#f5f5f5] hover:text-ink"
                 }`}
                 aria-label="Close"
               >
@@ -349,7 +349,7 @@ export default function PasscodeGate({
                             className={`w-full rounded-full py-3.5 text-[15px] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-60 ${
                               isDark
                                 ? "bg-white text-[#1E1E1E] hover:bg-[#f0f0f0]"
-                                : "bg-black text-white hover:bg-[#1a1a1a]"
+                                : "bg-ink text-white hover:bg-black"
                             }`}
                           >
                             {reqStatus === "sending" ? "Sending…" : "Send request"}

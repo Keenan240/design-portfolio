@@ -115,7 +115,7 @@ export default function NucleusFeaturesStack() {
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         transition={cardRevealTransition(0)}
       >
-        <h3 className="text-[24px] font-semibold text-black">Syllabus Scanner</h3>
+        <h3 className="text-[24px] font-semibold text-ink">Syllabus Scanner</h3>
         <p className="text-[20px] text-[#9A9A9A] leading-relaxed text-left">
           The Syllabus Scanner extracts deadlines, grading weights, and course logistics from uploaded syllabi so students start with a structured system instead of spending time on manual setup.
         </p>
@@ -132,7 +132,7 @@ export default function NucleusFeaturesStack() {
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         transition={cardRevealTransition(0.06)}
       >
-        <h3 className="text-[24px] font-semibold text-black">Classes Page</h3>
+        <h3 className="text-[24px] font-semibold text-ink">Classes Page</h3>
         <p className="text-[20px] text-[#9A9A9A] leading-relaxed text-left">
           The Classes Page centralizes course timelines, grading context, and policies in one place so students can stay oriented by class without jumping across multiple tools.
         </p>
@@ -156,7 +156,7 @@ export default function NucleusFeaturesStack() {
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         transition={cardRevealTransition(0.12)}
       >
-        <h3 className="text-[24px] font-semibold text-black">Weekly View</h3>
+        <h3 className="text-[24px] font-semibold text-ink">Weekly View</h3>
         <p className="text-[20px] text-[#9A9A9A] leading-relaxed text-left">
           Weekly View places tasks on a visual timeline so students can see workload by day and turn deadlines into a clearer plan for immediate execution.
         </p>
@@ -181,7 +181,7 @@ export default function NucleusFeaturesStack() {
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         transition={cardRevealTransition(0.18)}
       >
-        <h3 className="text-[24px] font-semibold text-black">Sub-Deadlines</h3>
+        <h3 className="text-[24px] font-semibold text-ink">Sub-Deadlines</h3>
         <p className="text-[20px] text-[#9A9A9A] leading-relaxed text-left">
           Sub-Deadlines break large assessments into smaller checkpoints across time, helping students start earlier and make steady progress instead of cramming near due dates.
         </p>

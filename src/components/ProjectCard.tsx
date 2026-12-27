@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { HomeProject } from "@/data/home-projects";
 import { isCaseStudyLocked, isPasscodeGated } from "@/lib/case-study";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/lib/theme";
 import PasscodeGate from "@/components/case-study/PasscodeGate";
 import { readPasscodeUnlock } from "@/lib/passcode";
 
