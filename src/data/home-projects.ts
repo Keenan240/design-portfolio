@@ -122,4 +122,21 @@ export const homeProjects: HomeProject[] = [
       height: 700,
     },
   },
+  {
+    project: findProject("5for5"),
+    name: "5For5",
+    status: "Shipped 2026",
+    column: "right",
+    pill: {
+      text: "Open link",
+      background: "#4C9A66",
+      color: "#FFFFFF",
+    },
+    media: {
+      type: "image",
+      src: "/home/5for5.jpg",
+      width: 860,
+      height: 550,
+    },
+  },
 ];
