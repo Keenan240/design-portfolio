@@ -11,6 +11,12 @@ export interface SideStuffItem {
  */
 export const sideStuffItems: SideStuffItem[] = [
   {
+    src: "/side-stuff/food-app-launch-post.webp",
+    alt: "Food app launch post titled we're live",
+    width: 1080,
+    height: 1350,
+  },
+  {
     src: "/fun/fun-37.png",
     alt: "Black and white utility pole against city buildings",
     width: 576,
@@ -149,16 +155,22 @@ export const sideStuffItems: SideStuffItem[] = [
     height: 1024,
   },
   {
-    src: "/fun/fun-34.png",
-    alt: "Purple sunset over a Caribbean beach",
-    width: 1024,
-    height: 768,
+    src: "/fun/fun-28.png",
+    alt: "Barclays building lit up at night",
+    width: 576,
+    height: 1024,
   },
   {
     src: "/fun/fun-8.png",
     alt: "Ferry deck at dawn with mountains in the distance",
     width: 682,
     height: 1024,
+  },
+  {
+    src: "/side-stuff/food-app-taste-profile-post.webp",
+    alt: "Food app social post titled build a taste profile",
+    width: 1080,
+    height: 1350,
   },
   {
     src: "/fun/fun-13.png",
@@ -209,10 +221,10 @@ export const sideStuffItems: SideStuffItem[] = [
     height: 1350,
   },
   {
-    src: "/fun/fun-28.png",
-    alt: "Barclays building lit up at night",
-    width: 576,
-    height: 1024,
+    src: "/fun/fun-34.png",
+    alt: "Purple sunset over a Caribbean beach",
+    width: 1024,
+    height: 768,
   },
   {
     src: "/fun/fun-11.png",
