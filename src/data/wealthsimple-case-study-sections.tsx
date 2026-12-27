@@ -124,7 +124,7 @@ function Points({ items }: { items: { title: string; body: string }[] }) {
           <h5 className="text-[18px] font-semibold leading-snug text-ink">
             {title}
           </h5>
-          <p className="mt-2 text-[16px] leading-[1.7]">
+          <p className="mt-2 text-[17px] leading-[1.7]">
             {body}
           </p>
         </div>
@@ -150,7 +150,7 @@ function UseCaseStep({
         <h4 className="text-[21px] font-semibold leading-snug text-ink">
           {title}
         </h4>
-        <div className="mt-4 space-y-6 text-[16px] leading-[1.7]">
+        <div className="mt-4 space-y-6 text-[17px] leading-[1.7]">
           {children}
         </div>
       </div>
@@ -237,7 +237,7 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
           {solutionSteps.map(({ title, body }) => (
             <div key={title} className="flex-1 bg-[#f5f5f5] px-6 py-6">
               <h3 className="text-[17px] font-semibold text-ink">{title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+              <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
                 {body}
               </p>
             </div>
