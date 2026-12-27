@@ -1,3 +1,5 @@
+import { EMAIL, GITHUB, LINKEDIN, RESUME } from "@/lib/links";
+
 /** Sidebar icons exported from the Figma file, recoloured with currentColor. */
 const stroke = {
   stroke: "currentColor",
@@ -62,3 +64,10 @@ export function GitHubIcon() {
     </svg>
   );
 }
+
+export const CONTACT_LINKS = [
+  { label: EMAIL, href: `mailto:${EMAIL}`, Icon: MailIcon },
+  { label: "Resume", href: RESUME, Icon: FileIcon },
+  { label: "LinkedIn", href: LINKEDIN, Icon: LinkedInIcon },
+  { label: "GitHub", href: GITHUB, Icon: GitHubIcon },
+];

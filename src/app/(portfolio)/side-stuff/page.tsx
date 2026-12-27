@@ -17,7 +17,7 @@ export default function SideStuffPage() {
         Designed and captured by me
       </h2>
       <p
-        className={`mt-1 text-[14px] leading-5 ${
+        className={`mt-1 text-balance text-[14px] leading-5 ${
           isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]"
         }`}
       >

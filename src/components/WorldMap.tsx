@@ -11,7 +11,7 @@ export default function WorldMap() {
   const [openPin, setOpenPin] = useState<string | null>(null);
 
   return (
-    <div className="mt-24 flex w-full flex-col items-center gap-10 md:mt-32">
+    <div className="mt-8 flex w-full flex-col items-center gap-10 md:mt-32">
       <div className="flex flex-col items-center gap-2">
         <h2
           className={`${handwriting.className} text-center text-[34px] leading-8 text-ink`}

@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/links";
 
-const EMAIL = "keenan.yang1027@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/keenanyang1027";
-const GITHUB = "https://github.com/Keenan240";
 
 const menuItems = [
   { id: "email", label: "Email", href: null as string | null },
@@ -21,7 +20,9 @@ const arcOffsets = [
   { x: -72, y: 0 },
 ] as const;
 
+/** Case studies only: the portfolio pages have their own MobileMenu. */
 export default function MobileContactMenu() {
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
@@ -66,6 +67,8 @@ export default function MobileContactMenu() {
       window.location.href = `mailto:${EMAIL}`;
     }
   }
+
+  if (!pathname.startsWith("/case-study/")) return null;
 
   const fabSurface =
     "border-black/10 bg-white/95 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5] focus-visible:ring-black/20";

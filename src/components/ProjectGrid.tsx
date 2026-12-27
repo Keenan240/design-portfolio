@@ -66,11 +66,11 @@ export default function ProjectGrid() {
     <>
       {/* Floats let each card sit right under the one above it in its column
           while the markup stays in reading order for phones and keyboards. */}
-      <section aria-label="Projects" className="-mb-8 flow-root">
+      <section aria-label="Projects" className="-mb-14 flow-root md:-mb-8">
         {homeProjects.map((item) => (
           <div
             key={item.project.id}
-            className={`mb-8 lg:w-[calc(50%-8px)] ${
+            className={`mb-14 md:mb-8 lg:w-[calc(50%-8px)] ${
               item.column === "left"
                 ? "lg:float-left lg:clear-left"
                 : "lg:float-right lg:clear-right"

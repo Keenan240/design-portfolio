@@ -13,7 +13,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="text-[14px] font-medium leading-5">
-      <div className="mx-auto flex max-w-[1344px] flex-col gap-10 px-5 pt-14 md:flex-row md:justify-between md:px-12">
+      <div className="mx-auto flex max-w-[1344px] flex-col gap-10 px-[38px] max-[359px]:px-6 pt-14 md:flex-row md:justify-between md:px-12">
         <div>
           <h2 className={`text-[24px] leading-[1.1] md:text-[28px] ${heading}`}>
             Based in Toronto,{" "}
@@ -26,7 +26,7 @@ export default function SiteFooter() {
               />
             </span>
           </h2>
-          <p className={`mt-4 ${label}`}>
+          <p className={`mt-4 text-balance ${label}`}>
             Open to Summer 2027 Product or Design internships!
           </p>
         </div>

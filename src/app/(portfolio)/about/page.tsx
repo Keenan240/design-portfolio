@@ -24,7 +24,7 @@ export default function About() {
   const { theme } = useTheme();
 
   return (
-    <section className="flex min-w-0 flex-col gap-16 px-4 pb-28 md:gap-16 md:px-0 md:pb-16 lg:gap-20">
+    <section className="flex min-w-0 flex-col gap-16 md:pb-16 lg:gap-20">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
         {ABOUT_PHOTOS.map((photo, index) => (
           <FadeIn key={photo.src} delay={reduceMotion ? 0 : index * 0.04}>

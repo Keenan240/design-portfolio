@@ -14,7 +14,7 @@ export default function ExperienceList({
   const isDark = theme === "dark";
 
   return (
-    <div className="flex w-full flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-16 lg:gap-24">
+    <div className="flex w-full flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-16 lg:gap-24">
       <h2
         className={`min-w-0 shrink-0 text-[20px] font-medium leading-[26px] md:w-[180px] ${
           isDark ? "text-white" : "text-ink"
@@ -35,11 +35,11 @@ export default function ExperienceList({
           <span className="shrink-0">year</span>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4 md:gap-3">
           {items.map((item, index) => (
             <div
               key={`${item.company}-${index}`}
-              className={`flex w-full flex-col gap-1 text-[14px] leading-5 md:flex-row md:gap-0 ${
+              className={`grid w-full grid-cols-[1fr_auto] gap-x-4 text-[14px] leading-5 md:flex md:gap-0 ${
                 isDark ? "text-white" : "text-ink"
               }`}
             >
@@ -47,8 +47,8 @@ export default function ExperienceList({
                 {item.company}
               </span>
               <span
-                className={`font-medium md:w-[42%] md:shrink-0 md:pr-4 ${
-                  isDark ? "text-[#ACACAC] md:text-white" : ""
+                className={`row-start-2 font-medium md:w-[42%] md:shrink-0 md:pr-4 ${
+                  isDark ? "text-[#ACACAC] md:text-white" : "text-[#757575] md:text-ink"
                 }`}
               >
                 {item.role}

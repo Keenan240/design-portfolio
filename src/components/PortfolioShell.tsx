@@ -4,26 +4,15 @@ import { useEffect, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  FileIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-} from "@/components/ContactIcons";
+import { CONTACT_LINKS } from "@/components/ContactIcons";
+import MobileMenu from "@/components/MobileMenu";
 import SiteFooter from "@/components/SiteFooter";
 import NavNote from "@/components/NavNote";
 import { handwriting } from "@/lib/fonts";
 import { useTheme } from "@/lib/theme";
-import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
+import { PAGES } from "@/lib/links";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
-
-const CONTACT_LINKS = [
-  { label: EMAIL, href: `mailto:${EMAIL}`, Icon: MailIcon },
-  { label: "Resume", href: RESUME, Icon: FileIcon },
-  { label: "LinkedIn", href: LINKEDIN, Icon: LinkedInIcon },
-  { label: "GitHub", href: GITHUB, Icon: GitHubIcon },
-];
 
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -69,19 +58,21 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
         isDark ? "text-white" : "text-ink"
       }`}
     >
+      <MobileMenu />
+
       {/* Opaque layer: slides up at the end of the page to uncover the footer. */}
       <div
-        className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
+        className={`relative z-10 px-[14px] transition-colors duration-300 md:px-0 ${pageSurface}`}
       >
         <div
-          className={`mx-auto max-w-[1344px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,912px)] md:justify-between md:gap-x-8 md:px-12 lg:gap-x-12 min-[1344px]:border-x min-[1344px]:px-[47px] ${
+          className={`mx-auto max-w-[1344px] px-6 transition-colors max-md:border-x duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,912px)] md:justify-between md:gap-x-8 md:px-12 lg:gap-x-12 min-[1344px]:border-x min-[1344px]:px-[47px] ${
             isDark
               ? "border-white/[0.04] bg-[#1E1E1E]"
               : "border-black/[0.03] bg-[#FCFCFC]"
           }`}
         >
           <motion.aside
-            className="relative z-[1] flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
+            className="relative z-[1] flex flex-col pb-14 pt-[120px] text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
@@ -97,7 +88,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
 
             <nav
               aria-label="Main"
-              className="mt-6 flex gap-5 md:mt-[55px] md:flex-col md:gap-[3.5px]"
+              className="mt-[55px] hidden flex-col gap-[3.5px] md:flex"
             >
               {PAGES.map((page) => {
                 const isActive = pathname === page.href;
@@ -124,14 +115,6 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
                   </Link>
                 );
               })}
-              <a
-                href={RESUME}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-fit transition-colors md:hidden ${focusRing} ${mutedText} ${mutedHover}`}
-              >
-                Resume
-              </a>
             </nav>
 
             <ul className="mt-auto hidden flex-col gap-[10px] md:flex">
@@ -151,7 +134,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             </ul>
           </motion.aside>
 
-          <div className="relative z-[1] min-w-0 pb-16 md:pb-[110px] md:pt-14">
+          <div className="relative z-[1] min-w-0 pb-20 md:pb-[110px] md:pt-14">
             <AnimatePresence mode="wait">
               <motion.div
                 key={pathname}
@@ -168,6 +151,12 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             </AnimatePresence>
           </div>
         </div>
+
+        {/* Phones: content softens into the bottom edge until the footer. */}
+        <div
+          aria-hidden
+          className="pointer-events-none sticky bottom-0 z-[2] -mx-[14px] -mt-16 h-16 bg-gradient-to-t from-[#FCFCFC] to-transparent md:hidden"
+        />
       </div>
 
       {/* Pinned behind the content when the viewport is tall enough to fit it. */}

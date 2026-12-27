@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Github, Linkedin, Mail } from "lucide-react";
 import { useTheme } from "@/lib/theme";
+import { EMAIL } from "@/lib/links";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -12,7 +13,6 @@ export default function Navbar() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
   const contactRef = useRef<HTMLDivElement | null>(null);
-  const EMAIL = "keenan.yang1027@gmail.com";
 
   async function copyEmail() {
     try {
