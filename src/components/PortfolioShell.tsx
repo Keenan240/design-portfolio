@@ -12,6 +12,7 @@ import {
 } from "@/components/ContactIcons";
 import SiteFooter from "@/components/SiteFooter";
 import { useTheme } from "@/components/ThemeProvider";
+import { instrumentSans } from "@/lib/fonts";
 import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
@@ -62,7 +63,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
   return (
     // Set on every element: an inherited em value would keep the root's pixels.
     <div
-      className={`min-h-screen tracking-[-0.02em] [&_*]:tracking-[-0.02em] transition-colors duration-300 ${pageSurface} ${
+      className={`${instrumentSans.className} min-h-screen tracking-[-0.02em] [&_*]:tracking-[-0.02em] [word-spacing:0.06em] [&_*]:[word-spacing:0.06em] transition-colors duration-300 ${pageSurface} ${
         isDark ? "text-white" : "text-ink"
       }`}
     >

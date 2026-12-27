@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { instrumentSans } from "@/lib/fonts";
 import { useTheme } from "@/components/ThemeProvider";
 
 const EMAIL = "keenan.yang1027@gmail.com";
@@ -100,7 +101,9 @@ export default function ThemeToggle() {
               menuItems.map((item, index) => {
                 const offset = arcOffsets[index] ?? arcOffsets[0];
                 const content = (
-                  <span className="px-4 py-2.5 text-[15px] font-semibold tracking-[-0.02em]">
+                  <span
+                    className={`${instrumentSans.className} px-4 py-2.5 text-[15px] font-semibold tracking-[-0.02em]`}
+                  >
                     {item.label}
                   </span>
                 );
