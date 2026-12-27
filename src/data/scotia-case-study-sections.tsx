@@ -89,7 +89,7 @@ function ConceptRow({
           <MediaFrame label={mediaLabel} emptyHeight="h-[340px]" />
         )}
         <div className="min-w-0 pt-1">
-          <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.07em] text-[#2A2A2A] md:text-[24px]">
+          <h3 className="text-[22px] font-semibold leading-snug text-[#2A2A2A] md:text-[24px]">
             {title}
           </h3>
           <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-[#9A9A9A] md:text-[18px]">
@@ -117,7 +117,7 @@ export function KeyScreenAnalysis({
       index={index}
       className="!mt-48 first:!mt-0 md:!mt-56"
     >
-      <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.07em] text-[#2A2A2A] md:text-[36px]">
+      <h3 className="text-[28px] font-semibold leading-tight text-[#2A2A2A] md:text-[36px]">
         {title}
       </h3>
       <div className="mt-10 grid grid-cols-1 items-start gap-8 md:mt-12 md:grid-cols-2 md:gap-10">
@@ -128,7 +128,7 @@ export function KeyScreenAnalysis({
           {findings.map((finding, i) => (
             <CascadeItem key={finding.headline} index={i}>
               <div>
-                <h4 className="text-[20px] font-semibold leading-snug tracking-[-0.07em] text-[#2A2A2A] md:text-[22px]">
+                <h4 className="text-[20px] font-semibold leading-snug text-[#2A2A2A] md:text-[22px]">
                   {finding.headline}
                 </h4>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
@@ -179,7 +179,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
             >
               <MapPin className="h-7 w-7" strokeWidth={2.25} />
             </div>
-            <p className="max-w-[720px] text-center text-[26px] font-semibold leading-snug tracking-[-0.07em] text-[#2A2A2A] md:text-[32px]">
+            <p className="max-w-[720px] text-center text-[26px] font-semibold leading-snug text-[#2A2A2A] md:text-[32px]">
               A trusted location is a place that is designated as safe to bank
               in.
             </p>
@@ -241,7 +241,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           ].map((card, i) => (
             <CascadeItem key={card.title} index={i + 1} className="flex flex-1">
               <div className="flex h-full w-full flex-col bg-[#f5f5f5] px-6 py-7 md:px-7">
-                <p className="min-h-[3.6em] text-[21px] font-semibold leading-snug tracking-[-0.07em] text-[#2A2A2A] md:text-[22px]">
+                <p className="min-h-[3.6em] text-[21px] font-semibold leading-snug text-[#2A2A2A] md:text-[22px]">
                   {card.title}
                 </p>
                 <p className="mt-5 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
@@ -305,7 +305,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   alt={`${competitor.name} logo`}
                   className="mb-6 h-14 w-14 rounded-xl object-cover"
                 />
-                <p className="text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+                <p className="text-[20px] font-semibold text-[#2A2A2A]">
                   {competitor.name}
                 </p>
                 <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
@@ -482,7 +482,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           ].map((body, i) => (
             <CascadeItem key={i} index={i + 1} className="flex flex-1">
               <div className="flex h-full w-full flex-col bg-[#f5f5f5] px-6 py-7">
-                <p className="text-[14px] font-semibold uppercase tracking-[-0.07em] text-[#ACACAC]">
+                <p className="text-[14px] font-semibold uppercase text-[#ACACAC]">
                   Feedback #{i + 1}
                 </p>
                 <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A] md:text-[17px]">
@@ -510,7 +510,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 strokeWidth={2}
                 aria-label="Positive feedback"
               />
-              <p className="pr-10 text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+              <p className="pr-10 text-[20px] font-semibold text-[#2A2A2A]">
                 Suggested location
               </p>
               <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65] md:text-[17px]">
@@ -526,7 +526,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 strokeWidth={2}
                 aria-label="Positive feedback"
               />
-              <p className="pr-10 text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+              <p className="pr-10 text-[20px] font-semibold text-[#2A2A2A]">
                 Personalization
               </p>
               <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65] md:text-[17px]">
@@ -544,7 +544,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
               strokeWidth={2}
               aria-label="Negative feedback"
             />
-            <p className="pr-10 text-[22px] font-semibold leading-snug tracking-[-0.07em] text-[#2A2A2A] md:text-[24px]">
+            <p className="pr-10 text-[22px] font-semibold leading-snug text-[#2A2A2A] md:text-[24px]">
               Temporary locations was not well received
             </p>
             <p className="scotia-tint-muted mt-5 text-[16px] leading-[1.7] md:text-[17px]">
@@ -600,7 +600,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
           <CascadeItem index={2}>
             <div className="space-y-10 pt-1 md:space-y-12">
               <div>
-                <p className="text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+                <p className="text-[20px] font-semibold text-[#2A2A2A]">
                   Add a location
                 </p>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
@@ -612,7 +612,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 </p>
               </div>
               <div>
-                <p className="text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+                <p className="text-[20px] font-semibold text-[#2A2A2A]">
                   Personalize a location
                 </p>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
@@ -623,7 +623,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 </p>
               </div>
               <div>
-                <p className="text-[20px] font-semibold tracking-[-0.07em] text-[#2A2A2A]">
+                <p className="text-[20px] font-semibold text-[#2A2A2A]">
                   Edit a location
                 </p>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A] md:text-[17px]">
@@ -697,7 +697,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   strokeWidth={1.75}
                   aria-hidden
                 />
-                <p className="max-w-[12ch] text-[13px] font-semibold leading-snug tracking-[-0.04em] text-[#2A2A2A] sm:max-w-[15ch] sm:text-[15px] md:max-w-[16ch] md:text-[17px]">
+                <p className="max-w-[12ch] text-[13px] font-semibold leading-snug text-[#2A2A2A] sm:max-w-[15ch] sm:text-[15px] md:max-w-[16ch] md:text-[17px]">
                   {participant.label}
                 </p>
               </div>
@@ -927,7 +927,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   aria-hidden
                 />
                 <div className="min-w-0">
-                  <p className="text-[17px] font-semibold leading-snug tracking-[-0.05em] text-[#2A2A2A] md:text-[18px]">
+                  <p className="text-[17px] font-semibold leading-snug text-[#2A2A2A] md:text-[18px]">
                     {item.title}
                   </p>
                   <p className="scotia-tint-muted mt-2 text-[15px] leading-[1.65] md:text-[16px]">
@@ -993,7 +993,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 className={`relative flex h-full min-h-[180px] flex-col justify-between px-6 py-7 md:min-h-full md:px-7 md:py-8 ${item.tone}`}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <p className="scotia-tint-muted text-[15px] font-semibold tracking-[-0.04em]">
+                  <p className="scotia-tint-muted text-[15px] font-semibold">
                     {item.num}
                   </p>
                   <Icon
@@ -1002,7 +1002,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                     aria-hidden
                   />
                 </div>
-                <p className="mt-10 text-[20px] font-semibold leading-snug tracking-[-0.05em] text-[#2A2A2A] md:mt-12 md:text-[22px]">
+                <p className="mt-10 text-[20px] font-semibold leading-snug text-[#2A2A2A] md:mt-12 md:text-[22px]">
                   {item.text}
                 </p>
               </div>

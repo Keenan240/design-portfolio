@@ -76,13 +76,13 @@ export default function NextCaseStudyFooter({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h3
-              className={`text-[18px] font-semibold leading-snug tracking-[-0.06em] md:text-[20px] ${titleClass}`}
+              className={`text-[18px] font-semibold leading-snug md:text-[20px] ${titleClass}`}
             >
               {project.title}
             </h3>
             {metaParts.length > 0 && (
               <p
-                className={`mt-1.5 text-[13px] font-medium tracking-[-0.04em] md:text-[14px] ${mutedClass}`}
+                className={`mt-1.5 text-[13px] font-medium md:text-[14px] ${mutedClass}`}
               >
                 {metaParts.join(" • ")}
               </p>
@@ -97,7 +97,7 @@ export default function NextCaseStudyFooter({
         </div>
 
         <p
-          className={`mt-4 line-clamp-3 text-[14px] font-normal leading-relaxed tracking-[-0.02em] md:text-[15px] ${mutedClass}`}
+          className={`mt-4 line-clamp-3 text-[14px] font-normal leading-relaxed md:text-[15px] ${mutedClass}`}
         >
           {blurb}
         </p>
@@ -117,12 +117,12 @@ export default function NextCaseStudyFooter({
     >
       <h2
         id="next-case-study-heading"
-        className={`text-[28px] font-semibold tracking-[-0.07em] md:text-[32px] ${titleClass}`}
+        className={`text-[28px] font-semibold md:text-[32px] ${titleClass}`}
       >
         But wait there&apos;s more!
       </h2>
       <p
-        className={`mt-2 text-[15px] tracking-[-0.02em] md:text-[16px] ${eyebrowClass}`}
+        className={`mt-2 text-[15px] md:text-[16px] ${eyebrowClass}`}
       >
         Keep going with another case study
       </p>

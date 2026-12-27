@@ -156,12 +156,12 @@ export default function PasscodeGate({
     : "border border-[#ededed] bg-white text-ink shadow-xl";
 
   const digitClass = isDark
-    ? `h-14 w-12 rounded-xl border bg-[#1E1E1E] text-center text-[22px] font-semibold tracking-[-0.02em] text-white outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
+    ? `h-14 w-12 rounded-xl border bg-[#1E1E1E] text-center text-[22px] font-semibold text-white outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
         error
           ? "border-red-400/80"
           : "border-white/15 focus:border-white/40"
       }`
-    : `h-14 w-12 rounded-xl border bg-[#fafafa] text-center text-[22px] font-semibold tracking-[-0.02em] text-ink outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
+    : `h-14 w-12 rounded-xl border bg-[#fafafa] text-center text-[22px] font-semibold text-ink outline-none transition-colors md:h-16 md:w-14 md:text-[24px] ${
         error
           ? "border-red-400"
           : "border-[#ededed] focus:border-[#757575] focus:ring-2 focus:ring-black/10"
@@ -217,7 +217,7 @@ export default function PasscodeGate({
 
               <h2
                 id="passcode-gate-title"
-                className="pr-8 text-center text-[20px] font-semibold tracking-[-0.02em] md:text-[22px]"
+                className="pr-8 text-center text-[20px] font-semibold md:text-[22px]"
               >
                 Enter passcode
               </h2>

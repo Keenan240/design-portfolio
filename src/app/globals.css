@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One letter spacing for all text. Set on every element because an em value
+   inherits as the parent's computed pixels, not relative to each font size.
+   Form controls are named because Tailwind's reset makes them inherit. */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    letter-spacing: -0.02em;
+  }
+}
+
 @keyframes contact-dropdown-appear {
   from {
     opacity: 0;

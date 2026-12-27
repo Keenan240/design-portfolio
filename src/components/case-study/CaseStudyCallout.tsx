@@ -14,7 +14,7 @@ export default function CaseStudyCallout({
 }: CaseStudyCalloutProps) {
   return (
     <blockquote
-      className={`dark-callout border-l-[2.5px] border-[#B0B0B0] pl-5 text-[20px] font-semibold leading-relaxed tracking-[-0.07em] text-[#9A9A9A] ${className}`}
+      className={`dark-callout border-l-[2.5px] border-[#B0B0B0] pl-5 text-[20px] font-semibold leading-relaxed text-[#9A9A9A] ${className}`}
     >
       {children}
     </blockquote>

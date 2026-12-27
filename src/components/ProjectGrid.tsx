@@ -108,7 +108,7 @@ export default function ProjectGrid() {
               <span className="flex min-w-0 justify-center overflow-hidden">
                 <span
                   ref={labelRef}
-                  className={`${mono.className} shrink-0 whitespace-nowrap text-[12px] uppercase leading-5 tracking-[-0.02em]`}
+                  className={`${mono.className} shrink-0 whitespace-nowrap text-[12px] uppercase leading-5`}
                 >
                   {pill.text}
                 </span>

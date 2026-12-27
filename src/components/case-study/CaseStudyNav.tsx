@@ -82,7 +82,7 @@ export default function CaseStudyNav({
             <button
               type="button"
               onClick={() => scrollToSection(section.id)}
-              className={`w-full text-left text-[13px] leading-snug tracking-[-0.07em] transition-colors md:text-[14px] ${
+              className={`w-full text-left text-[13px] leading-snug transition-colors md:text-[14px] ${
                 activeSectionIndex === idx
                   ? isDark
                     ? "font-semibold text-white"

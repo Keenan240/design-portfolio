@@ -1,10 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Keenan Yang | Portfolio",
@@ -19,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="light">
       <body
-        className={`${inter.className} bg-white text-[#2A2A2A] antialiased tracking-[-0.07em] transition-colors duration-300`}
+        className={`${GeistSans.className} bg-white text-[#2A2A2A] antialiased transition-colors duration-300`}
       >
         <Providers>
           <Navbar />

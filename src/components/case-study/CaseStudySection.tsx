@@ -51,13 +51,13 @@ export default function CaseStudySection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className={`mb-8 text-[32px] font-semibold leading-tight tracking-[-0.07em] md:mb-10 md:text-[36px] ${titleClass}`}
+          className={`mb-8 text-[32px] font-semibold leading-tight md:mb-10 md:text-[36px] ${titleClass}`}
         >
           {title}
         </motion.h2>
       )}
       <div
-        className={`space-y-5 text-[18px] leading-[1.7] tracking-[-0.02em] md:text-[19px] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
+        className={`space-y-5 text-[18px] leading-[1.7] md:text-[19px] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
       >
         {children}
       </div>
