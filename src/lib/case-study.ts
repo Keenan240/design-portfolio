@@ -57,6 +57,7 @@ export function isCaseStudyLocked(project: Project): boolean {
   if (isPasscodeGated(project)) return false;
   return (
     project.cardLocked === true ||
+    project.id === "trevo" ||
     project.id === "scotia-itrade-coming-soon"
   );
 }

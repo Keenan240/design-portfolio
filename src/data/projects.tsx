@@ -147,6 +147,7 @@ export const projects: Project[] = [
     cardType: "video",
     cardLabel: "In-Progress",
     cardYear: "2026",
+    cardLocked: true,
     cardIcon: "clock",
     cardVideoSrc: "/projects/trevo-card.mp4",
     cardPhotoSrc: "/projects/trevo-card.jpg",
