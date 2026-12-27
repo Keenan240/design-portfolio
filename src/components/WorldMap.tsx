@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import DitheredWorld from "@/components/DitheredWorld";
 import { travels } from "@/data/travels";
+import { handwriting } from "@/lib/fonts";
 import { projectToMap } from "@/lib/world-projection";
 
 export default function WorldMap() {
@@ -12,8 +13,10 @@ export default function WorldMap() {
   return (
     <div className="mt-24 flex w-full flex-col items-center gap-10 md:mt-32">
       <div className="flex flex-col items-center gap-2">
-        <h2 className="text-center text-[20px] font-medium leading-[26px] text-ink">
-          world domination ( ˘▽˘)っ♨
+        <h2
+          className={`${handwriting.className} text-center text-[34px] leading-8 text-ink`}
+        >
+          world domination
         </h2>
         <p className="text-[14px] leading-5 text-[#757575]">
           travel passport with {travels.length} locations
