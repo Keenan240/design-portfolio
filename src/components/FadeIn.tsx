@@ -2,7 +2,7 @@
 
 import { motion, HTMLMotionProps, useReducedMotion } from "framer-motion";
 
-const smoothEase = [0.33, 1, 0.68, 1] as const;
+const smoothEase = [0.25, 1, 0.5, 1] as const;
 
 /** Blur fade for content further down, played once as it scrolls into view. */
 export default function FadeIn({ children, ...props }: HTMLMotionProps<"div">) {
@@ -17,7 +17,7 @@ export default function FadeIn({ children, ...props }: HTMLMotionProps<"div">) {
         transitionEnd: { filter: "none" },
       }}
       viewport={{ once: true, margin: "-80px 0px -12% 0px" }}
-      transition={{ duration: reduceMotion ? 0 : 1.4, ease: smoothEase }}
+      transition={{ duration: reduceMotion ? 0 : 1.15, ease: smoothEase }}
       {...props}
     >
       {children}

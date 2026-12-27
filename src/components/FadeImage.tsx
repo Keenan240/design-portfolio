@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 
 /** Blurred and clear until the media has loaded, then it sharpens in. */
 export const mediaFadeClass = (loaded: boolean) =>
-  `transition-[opacity,filter] duration-1000 motion-reduce:transition-none ${
+  `transition-[opacity,filter] duration-700 motion-reduce:transition-none ${
     loaded ? "" : "opacity-0 blur-[6px]"
   }`;
 
