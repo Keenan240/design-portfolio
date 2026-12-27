@@ -58,7 +58,7 @@ export default function CaseStudySection({
         </motion.h2>
       )}
       <div
-        className={`space-y-5 text-[16px] leading-[1.7] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
+        className={`space-y-5 text-[17px] leading-[1.7] [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 ${bodyClass}`}
       >
         {children}
       </div>

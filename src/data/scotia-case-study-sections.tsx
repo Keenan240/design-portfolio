@@ -92,7 +92,7 @@ function ConceptRow({
           <h3 className="text-[21px] font-semibold leading-snug text-ink">
             {title}
           </h3>
-          <div className="mt-4 space-y-4 text-[16px] leading-[1.7] text-[#9A9A9A]">
+          <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-[#9A9A9A]">
             {children}
           </div>
         </div>
@@ -131,7 +131,7 @@ export function KeyScreenAnalysis({
                 <h4 className="text-[19px] font-semibold leading-snug text-ink">
                   {finding.headline}
                 </h4>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   {finding.body}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
             >
               <MapPin className="h-7 w-7" strokeWidth={2.25} />
             </div>
-            <p className="max-w-[720px] text-center text-[24px] md:text-[26px] font-semibold leading-snug text-ink">
+            <p className="max-w-[900px] text-center text-[24px] md:text-[26px] font-semibold leading-snug text-ink">
               A trusted location is a place that is designated as safe to bank
               in.
             </p>
@@ -244,7 +244,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="min-h-[3.6em] text-[19px] font-semibold leading-snug text-ink">
                   {card.title}
                 </p>
-                <p className="mt-5 text-[16px] leading-[1.65] text-[#9A9A9A]">
+                <p className="mt-5 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {card.body}
                 </p>
               </div>
@@ -308,7 +308,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="text-[18px] font-semibold text-ink">
                   {competitor.name}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A]">
+                <p className="mt-4 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {competitor.body}
                 </p>
               </div>
@@ -485,7 +485,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="text-[13px] font-semibold uppercase text-[#ACACAC]">
                   Feedback #{i + 1}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#9A9A9A]">
+                <p className="mt-4 text-[17px] leading-[1.65] text-[#9A9A9A]">
                   {body}
                 </p>
               </div>
@@ -513,7 +513,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
               <p className="pr-10 text-[18px] font-semibold text-ink">
                 Suggested location
               </p>
-              <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65]">
+              <p className="scotia-tint-muted mt-4 text-[17px] leading-[1.65]">
                 Well received, but the content in how the message was being
                 conveyed could be altered to sound less intrusive.
               </p>
@@ -529,7 +529,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
               <p className="pr-10 text-[18px] font-semibold text-ink">
                 Personalization
               </p>
-              <p className="scotia-tint-muted mt-4 text-[16px] leading-[1.65]">
+              <p className="scotia-tint-muted mt-4 text-[17px] leading-[1.65]">
                 Also well liked, and felt like an aspect the app needed in more
                 areas.
               </p>
@@ -547,7 +547,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
             <p className="pr-10 text-[21px] font-semibold leading-snug text-ink">
               Temporary locations was not well received
             </p>
-            <p className="scotia-tint-muted mt-5 text-[16px] leading-[1.7]">
+            <p className="scotia-tint-muted mt-5 text-[17px] leading-[1.7]">
               While the feature itself makes sense, the goal it tries to
               accomplish contradicts the primary message we want to push with
               Trusted Locations. A trusted location is meant to be a safe,
@@ -603,7 +603,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="text-[18px] font-semibold text-ink">
                   Add a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can add up to 5 trusted locations where they receive
                   fewer verification steps when completing certain
                   transactions. Questions around what a trusted location is and
@@ -615,7 +615,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="text-[18px] font-semibold text-ink">
                   Personalize a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can personalize each location with a nickname and icon
                   so places are easy to recognize at a glance. That small layer
                   of customization helps when scanning a saved list and lowers
@@ -626,7 +626,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                 <p className="text-[18px] font-semibold text-ink">
                   Edit a location
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#9A9A9A]">
+                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   Users can quickly update a location&apos;s address, name, or
                   icon if details change over time. Keeping edits flexible meant
                   clients could keep their trusted places accurate without
@@ -930,7 +930,7 @@ export const scotiaCaseStudySections: ProjectSection[] = [
                   <p className="text-[17px] font-semibold leading-snug text-ink">
                     {item.title}
                   </p>
-                  <p className="scotia-tint-muted mt-2 text-[16px] leading-[1.65]">
+                  <p className="scotia-tint-muted mt-2 text-[17px] leading-[1.65]">
                     {item.body}
                   </p>
                 </div>

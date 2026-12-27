@@ -64,7 +64,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
         <div className="mt-10 flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <p className="text-[25px] font-semibold leading-none text-[#6FA7D6]">66%</p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               of Gen Z use social for destination ideas, but there&apos;s no bridge from a{" "}
               <span className="font-semibold text-white">saved post</span> to a{" "}
               <span className="font-semibold text-white">usable plan</span> (Data Axel, 2025).
@@ -72,7 +72,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <p className="text-[25px] font-semibold leading-none text-[#6FA7D6]">34%</p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               of students say{" "}
               <span className="font-semibold text-white">scheduling</span> with others is the{" "}
               <span className="font-semibold text-white">hardest part</span> of planning (Starling
@@ -81,7 +81,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <p className="text-[25px] font-semibold leading-none text-[#6FA7D6]">46%</p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               of Gen Z post their travels (Skyscanner, 2026), but the next person still has to
               rebuild the trip{" "}
               <span className="font-semibold text-white">from scratch</span>.
@@ -144,14 +144,14 @@ export const trevoCaseStudySections: ProjectSection[] = [
         <div className="mt-8 grid grid-cols-1 gap-[25px] md:grid-cols-2">
           <div className="bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Planning tools</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Wanderlog and Mindtrip can spit out itineraries, but they stay generic and weak at
               group or exchange-specific coordination.
             </p>
           </div>
           <div className="bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Social trip apps</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Polarsteps and Find Penguins shine after the trip for memories and maps, but they
               don&apos;t help a group decide and plan beforehand.
             </p>
@@ -265,7 +265,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
         <div className="flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">AI as a draft, not a gimmick</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Our weakest competitive edge, and the most natural next bet, is AI-assisted trip
               generation. Done well, it shortens the path from Explore to a usable draft without
               replacing the collaborative plan.
@@ -273,14 +273,14 @@ export const trevoCaseStudySections: ProjectSection[] = [
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Test the loop earlier</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               The biggest untested assumption is the loop itself. Does documentation as a byproduct
               make publishing easy, or do students simply not want to share polished itineraries?
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">The team made it real</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Building Trevo with this crew was a highlight. Late nights, messy tradeoffs, and a
               product I still care about. Trevo forever.
             </p>

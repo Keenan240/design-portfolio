@@ -23,7 +23,6 @@ export default function CaseStudyHero({
   const surfaceClass = isDark ? "bg-[#252525]" : "bg-[#F5F5F5]";
   const mutedClass = isDark ? "text-[#ACACAC]" : "text-[#A3A3A3]";
   const headline = project.heroTitle ?? project.title;
-  const isActionHeadline = Boolean(project.heroTitle);
   const isPhoneOverviewVideo =
     (project.id === "trevo" ||
       project.id === "scotiabank-unreleased-feature") &&
@@ -32,24 +31,20 @@ export default function CaseStudyHero({
   return (
     <section className={compact ? "pb-8 pt-6" : "pb-8 pt-28"}>
       <div className="w-full">
-        <div className="mb-[72px] flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-16 lg:gap-24">
+        <div className="mb-[72px] flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-12">
           <div className="min-w-0 flex-1">
             <motion.h1
               id="case-study-hero-title"
               initial={reveal.hidden}
               animate={reveal.shown()}
-              className={`mb-4 text-left font-semibold leading-tight ${
-                isActionHeadline
-                  ? "max-w-[820px] text-[34px] md:text-[40px]"
-                  : "text-[34px] md:text-[40px]"
-              } ${titleClass}`}
+              className={`mb-4 text-left text-[34px] font-semibold leading-tight md:text-[40px] ${titleClass}`}
             >
               {headline}
             </motion.h1>
             <motion.p
               initial={reveal.hidden}
               animate={reveal.shown(0.06)}
-              className={`max-w-[680px] text-left text-[18px] leading-relaxed ${bodyClass}`}
+              className={`text-left text-[18px] leading-relaxed ${bodyClass}`}
             >
               {project.overview}
             </motion.p>

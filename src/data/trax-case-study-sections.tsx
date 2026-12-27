@@ -289,21 +289,21 @@ export const traxCaseStudySections: ProjectSection[] = [
         <div className="flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Use space better</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               UpCodes fits more useful information into view, so Trax should tighten layout density without
               hurting readability.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Keep users oriented</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Trax should make filtering and navigation feel predictable so users stay anchored while narrowing
               results.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Prioritize Canadian context</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Unlike UpCodes, Trax can focus deeply on provincial by-laws and become the go-to centralized source
               in Canada.
             </p>
@@ -332,19 +332,19 @@ export const traxCaseStudySections: ProjectSection[] = [
         <div className="mt-6 flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Card density</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Increase how many library cards fit in view while keeping legibility.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Filter clarity</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Make filtering and quick access feel predictable and in-context.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
             <h3 className="text-[17px] font-semibold text-ink">Result scanning</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+            <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
               Reduce noise in search results so matches are easier to compare.
             </p>
           </div>
@@ -393,21 +393,21 @@ export const traxCaseStudySections: ProjectSection[] = [
       <div className="flex flex-col gap-5 md:flex-row md:gap-5">
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
           <h3 className="text-[17px] font-semibold text-ink">Density needs clarity</h3>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+          <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
             Increasing on-screen density only works when hierarchy and type stay calm, so legibility checks were
             essential at smaller card sizes.
           </p>
         </div>
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
           <h3 className="text-[17px] font-semibold text-ink">Predictability builds trust</h3>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+          <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
             Filter and quick-access patterns mattered as much for confidence as speed because users need to feel
             anchored while narrowing results.
           </p>
         </div>
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
           <h3 className="text-[17px] font-semibold text-ink">Validate with real tasks</h3>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+          <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
             The next step is task-based usability testing on real code lookup workflows to confirm these
             improvements under practical constraints.
           </p>
