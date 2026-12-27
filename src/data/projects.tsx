@@ -566,13 +566,13 @@ export const projects: Project[] = [
         hasPlaceholder: false,
         content: (
           <>
-            <div className="flex flex-row gap-[45px] mt-8 mb-8 px-0">
-              <div className="flex-1 min-w-0 h-[260px] bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end items-center text-center">
+            <div className="flex flex-col gap-4 mt-8 mb-8 px-0 md:flex-row md:gap-[45px]">
+              <div className="min-w-0 bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end md:min-h-[260px] md:flex-1 items-center text-center">
                 <span className="text-[36px] mb-3">💯</span>
                 <h3 className="text-[21px] font-semibold text-[#7c3aed]">100+ Beta Users</h3>
                 <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-2">Active beta users testing the platform during initial rollout.</p>
               </div>
-              <div className="flex-1 min-w-0 h-[260px] bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end items-center text-center">
+              <div className="min-w-0 bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end md:min-h-[260px] md:flex-1 items-center text-center">
                 <span className="text-[36px] mb-3">🏆</span>
                 <h3 className="text-[21px] font-semibold text-[#7c3aed]">#1 Product</h3>
                 <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-2">Recognition at QTMA 2025 Winter Demo Day, selected from four teams.</p>

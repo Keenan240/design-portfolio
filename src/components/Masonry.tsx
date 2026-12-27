@@ -91,10 +91,9 @@ const Masonry = ({
       "(min-width:1500px)",
       "(min-width:1000px)",
       "(min-width:600px)",
-      "(min-width:400px)",
     ],
-    [5, 4, 3, 2],
-    1
+    [5, 4, 3],
+    2
   );
 
   const [containerRef, { width }] = useMeasure();
@@ -139,17 +138,22 @@ const Masonry = ({
     const gap = 16;
     const totalGaps = (columns - 1) * gap;
     const columnWidth = (width - totalGaps) / columns;
+    // Item heights suit columns this wide; narrower ones scale down to match.
+    const scale = Math.min(1, columnWidth / 250);
 
     return items.map((child) => {
       const col = colHeights.indexOf(Math.min(...colHeights));
       const x = col * (columnWidth + gap);
-      const height = child.height / 2;
+      const height = (child.height / 2) * scale;
       const y = colHeights[col];
 
       colHeights[col] += height + gap;
       return { ...child, x, y, w: columnWidth, h: height };
     });
   }, [columns, items, width]);
+
+  // Items are absolutely positioned, so the container needs its height set.
+  const gridHeight = Math.max(0, ...grid.map((item) => item.y + item.h));
 
   const hasMounted = useRef(false);
 
@@ -224,7 +228,11 @@ const Masonry = ({
   };
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-[400px]">
+    <div
+      ref={containerRef}
+      className="relative w-full"
+      style={{ height: gridHeight || 400 }}
+    >
       {grid.map((item) => (
         <div
           key={item.id}
