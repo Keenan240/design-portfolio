@@ -96,10 +96,26 @@ const reportFindings = [
 ];
 
 const keyMetrics = [
-  { icon: TrendingUp, title: "Revenue and bookings growth" },
-  { icon: Telescope, title: "Forward guidance" },
-  { icon: Star, title: "Analyst ratings" },
-  { icon: Gauge, title: "Key operating metrics" },
+  {
+    icon: TrendingUp,
+    title: "Revenue and bookings growth",
+    body: "How much money Duolingo is bringing in, and if it's still growing.",
+  },
+  {
+    icon: Telescope,
+    title: "Forward guidance",
+    body: "What Duolingo expects next, which is often what moves the stock.",
+  },
+  {
+    icon: Star,
+    title: "Analyst ratings",
+    body: "What the experts think of the stock, and if their view has changed.",
+  },
+  {
+    icon: Gauge,
+    title: "Key operating metrics",
+    body: "How many people use and pay for Duolingo, beyond the dollar signs.",
+  },
 ];
 
 /** Line icon at the top left of a card, as in the Scotia case study. */
@@ -320,14 +336,19 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
               he wants to know more about. He&apos;s also given a summary of
               changes in Duolingo&apos;s key metrics:
             </CaseStudyCallout>
-            <ul className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
-              {keyMetrics.map(({ icon, title }) => (
+            <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {keyMetrics.map(({ icon, title, body }) => (
                 <li
                   key={title}
-                  className="bg-[#f5f5f5] px-5 py-6 text-[17px] font-semibold leading-snug text-ink"
+                  className="bg-[#f5f5f5] px-5 py-6"
                 >
                   <CardIcon icon={icon} />
-                  {title}
+                  <h5 className="text-[17px] font-semibold leading-snug text-ink">
+                    {title}
+                  </h5>
+                  <p className="mt-3 text-[17px] leading-relaxed text-[#9A9A9A]">
+                    {body}
+                  </p>
                 </li>
               ))}
             </ul>
