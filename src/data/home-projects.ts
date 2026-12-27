@@ -57,6 +57,11 @@ export const homeProjects: HomeProject[] = [
       background: "#2F7FB8",
       color: "#FFFFFF",
     },
+    media: {
+      type: "video",
+      src: "/home/trevo.mp4",
+      poster: "/home/trevo.jpg",
+    },
   },
   {
     project: findProject("badgein"),
@@ -76,6 +81,11 @@ export const homeProjects: HomeProject[] = [
       text: "Less organizing, more studying",
       background: "#7A4BD6",
       color: "#FFFFFF",
+    },
+    media: {
+      type: "video",
+      src: "/home/nucleus.mp4",
+      poster: "/home/nucleus.jpg",
     },
   },
 ];
