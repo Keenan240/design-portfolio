@@ -29,7 +29,7 @@ function mapTones(land: HTMLImageElement, cols: number, rows: number) {
     tones[i] = data[i * 4 + 3] > 110 ? LAND_TONE : 0;
   }
 
-  const hole = Math.max(1.2, Math.min(2.6, cols / 88));
+  const hole = Math.max(1.5, Math.min(2.6, cols / 88));
   for (const { lat, lng } of travels) {
     const { x, y } = projectToMap(lat, lng);
     const cx = Math.floor(x * cols);
