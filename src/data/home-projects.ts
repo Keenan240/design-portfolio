@@ -28,8 +28,8 @@ export const homeProjects: HomeProject[] = [
     status: "Releasing 2027",
     pill: {
       text: "Location-based Security",
-      background: "#FF9C9C",
-      color: "#2A2A2A",
+      background: "#E5626A",
+      color: "#FFFFFF",
     },
     media: { type: "image", src: "/home/scotia.jpg" },
   },
@@ -39,8 +39,8 @@ export const homeProjects: HomeProject[] = [
     status: "Concept 2026",
     pill: {
       text: "Faster building code search",
-      background: "#CBE85C",
-      color: "#2A2A2A",
+      background: "#789A1F",
+      color: "#FFFFFF",
     },
     media: { type: "image", src: "/home/trax.jpg" },
   },
@@ -50,8 +50,8 @@ export const homeProjects: HomeProject[] = [
     status: "Concept 2026",
     pill: {
       text: "Coming soon",
-      background: "#9AD4F7",
-      color: "#2A2A2A",
+      background: "#3F93CC",
+      color: "#FFFFFF",
     },
     media: {
       type: "video",
@@ -65,8 +65,8 @@ export const homeProjects: HomeProject[] = [
     status: "Shipped 2026",
     pill: {
       text: "Open link",
-      background: "#A9C2FF",
-      color: "#2A2A2A",
+      background: "#5F86E8",
+      color: "#FFFFFF",
     },
     media: { type: "image", src: "/home/badgein.jpg" },
   },
@@ -76,8 +76,8 @@ export const homeProjects: HomeProject[] = [
     status: "Launched 2025",
     pill: {
       text: "Less organizing, more studying",
-      background: "#CDB5FA",
-      color: "#2A2A2A",
+      background: "#9F78E6",
+      color: "#FFFFFF",
     },
     media: {
       type: "video",

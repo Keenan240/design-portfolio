@@ -16,7 +16,7 @@ import { homeProjects, type HomeProject } from "@/data/home-projects";
 const EDGE_GAP = 8;
 const PILL_PADDING = 16;
 
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "500" });
 
 // useLayoutEffect warns during server rendering.
 const useIsomorphicLayoutEffect =
