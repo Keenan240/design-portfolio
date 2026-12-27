@@ -74,7 +74,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
         className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
       >
         <div
-          className={`mx-auto max-w-[1264px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,832px)] md:justify-between md:gap-x-8 md:px-12 lg:gap-x-12 min-[1264px]:border-x min-[1264px]:px-[47px] ${
+          className={`mx-auto max-w-[1344px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,912px)] md:justify-between md:gap-x-8 md:px-12 lg:gap-x-12 min-[1344px]:border-x min-[1344px]:px-[47px] ${
             isDark
               ? "border-white/[0.04] bg-[#1E1E1E]"
               : "border-black/[0.03] bg-[#FCFCFC]"
