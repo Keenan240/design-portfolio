@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -12,6 +12,7 @@ import {
 } from "@/components/ContactIcons";
 import SiteFooter from "@/components/SiteFooter";
 import DitheredCorners from "@/components/DitheredCorners";
+import NavNote from "@/components/NavNote";
 import { useTheme } from "@/lib/theme";
 import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
@@ -28,6 +29,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const { isDark } = useTheme();
+  const [notedPage, setNotedPage] = useState<string | null>(null);
 
   useEffect(() => {
     if ("scrollRestoration" in history) {
@@ -103,11 +105,21 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
                     key={page.href}
                     href={page.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`w-fit transition-colors ${focusRing} ${
+                    onPointerEnter={(event) =>
+                      event.pointerType === "mouse" && setNotedPage(page.href)
+                    }
+                    onPointerLeave={() => setNotedPage(null)}
+                    onFocus={(event) =>
+                      event.currentTarget.matches(":focus-visible") &&
+                      setNotedPage(page.href)
+                    }
+                    onBlur={() => setNotedPage(null)}
+                    className={`relative w-fit transition-colors ${focusRing} ${
                       isActive ? primaryText : `${mutedText} ${mutedHover}`
                     }`}
                   >
                     {page.label}
+                    <NavNote href={page.href} show={notedPage === page.href} />
                   </Link>
                 );
               })}
