@@ -2,7 +2,7 @@
 
 import FadeIn from "@/components/FadeIn";
 import { useTheme } from "@/lib/theme";
-import { funPhotos } from "@/data/fun-photos";
+import { sideStuffItems } from "@/data/side-stuff";
 
 export default function SideStuffPage() {
   const { isDark } = useTheme();
@@ -14,22 +14,25 @@ export default function SideStuffPage() {
           isDark ? "text-white" : "text-ink"
         }`}
       >
-        Captured by me
+        Designed and captured by me
       </h2>
       <p
         className={`mt-1 text-[14px] leading-5 ${
           isDark ? "text-[#8A8A8A]" : "text-[#A0A0A0]"
         }`}
       >
-        My full time side hobby since I was 8
+        Photos have been my full time side hobby since I was 8
       </p>
 
       <FadeIn className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-4">
-        {funPhotos.map((photo) => (
+        {sideStuffItems.map((item) => (
           <img
-            key={photo.id}
-            src={photo.src}
-            alt={photo.alt}
+            key={item.src}
+            src={item.src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            loading="lazy"
             className={`mb-3 block h-auto w-full break-inside-avoid border lg:mb-4 ${
               isDark ? "border-white/20" : "border-black/20"
             }`}
