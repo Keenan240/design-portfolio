@@ -2,8 +2,8 @@ export interface TravelPin {
   id: string;
   city: string;
   country: string;
-  x: number; // percentage from left
-  y: number; // percentage from top
+  lat: number;
+  lng: number;
   story?: string;
 }
 
@@ -12,48 +12,48 @@ export const travels: TravelPin[] = [
     id: "toronto",
     city: "Toronto",
     country: "Canada",
-    x: 27,
-    y: 30.5,
+    lat: 43.65,
+    lng: -79.38,
     story: "Home base 🇨🇦",
   },
   {
     id: "vancouver",
     city: "Vancouver",
     country: "Canada",
-    x: 16,
-    y: 29,
+    lat: 49.28,
+    lng: -123.12,
     story: "lowkey the better part of Canada",
   },
   {
     id: "florida",
     city: "Florida",
     country: "USA",
-    x: 23.5,
-    y: 42,
+    lat: 28.47,
+    lng: -81.47,
     story: "Universal Studios 🌎🎢",
   },
   {
     id: "japan",
     city: "Tokyo",
     country: "Japan",
-    x: 85.5,
-    y: 37,
+    lat: 35.68,
+    lng: 139.69,
     story: "animeland",
   },
   {
     id: "south-korea",
     city: "Seoul",
     country: "South Korea",
-    x: 82.5,
-    y: 37,
+    lat: 37.57,
+    lng: 126.98,
     story: "Favuorite food",
   },
   {
     id: "china",
     city: "Beijing",
     country: "China",
-    x: 78.5,
-    y: 33.5,
+    lat: 39.9,
+    lng: 116.4,
     story: "The motherland",
   },
 ];

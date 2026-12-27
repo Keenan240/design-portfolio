@@ -87,7 +87,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             transition={{ duration: 0.7, ease: smoothEase }}
           >
             <h1
-              className={`${handwriting.className} text-[32px] leading-[26px] ${primaryText}`}
+              className={`${handwriting.className} text-[40px] leading-[32px] ${primaryText}`}
             >
               Keenan Yang
             </h1>
