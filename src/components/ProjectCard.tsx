@@ -60,9 +60,13 @@ export default function ProjectCard({
   const body = (
     <>
       <span
-        className={`relative block aspect-[430/275] overflow-hidden ${
+        data-artwork
+        className={`relative block overflow-hidden ${
           isDark ? "bg-[#2A2A2A]" : "bg-[#D9D9D9]"
         }`}
+        style={{
+          aspectRatio: media ? `${media.width} / ${media.height}` : "430 / 275",
+        }}
       >
         {media && <CardMedia media={media} />}
         {/* Over the artwork, so the stroke darkens the artwork's own edge. */}

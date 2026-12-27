@@ -64,14 +64,17 @@ export default function ProjectGrid() {
 
   return (
     <>
-      <section
-        aria-label="Projects"
-        className="grid gap-x-4 gap-y-8"
-      >
+      {/* Floats let each card sit right under the one above it in its column
+          while the markup stays in reading order for phones and keyboards. */}
+      <section aria-label="Projects" className="-mb-8 flow-root">
         {homeProjects.map((item) => (
           <div
             key={item.project.id}
-            className={open ? "[&_*]:cursor-none" : undefined}
+            className={`mb-8 lg:w-[calc(50%-8px)] ${
+              item.column === "left"
+                ? "lg:float-left lg:clear-left"
+                : "lg:float-right lg:clear-right"
+            } ${open ? "[&_*]:cursor-none" : ""}`}
           >
             <ProjectCard
               item={item}
