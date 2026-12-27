@@ -164,10 +164,13 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
     title: "Challenge",
     content: (
       <p>
-        Design and prototype an AI system that reimagines a legacy workflow or
-        business process from scratch, enabling humans to do more, faster, and
-        at higher quality than before, while clearly defining where human
-        judgment is essential.
+        At the start of the year, Wealthsimple called for builders to take on
+        the following challenge: &ldquo;Design and prototype an AI system that
+        reimagines a legacy workflow or business process from scratch, enabling
+        humans to do more, faster, and at higher quality than before, while
+        clearly defining where human judgment is essential.&rdquo; To answer
+        this challenge, I wanted to tackle a space I care very deeply about:
+        investing education.
       </p>
     ),
     customMedia: (
