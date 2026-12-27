@@ -39,9 +39,10 @@ export const homeProjects: HomeProject[] = [
     status: "Concept 2026",
     pill: {
       text: "Faster building code search",
-      background: "#CFE86B",
-      color: "#2A2A2A",
+      background: "#4C6A0C",
+      color: "#FFFFFF",
     },
+    media: { type: "image", src: "/home/trax.jpg" },
   },
   {
     project: findProject("trevo"),
