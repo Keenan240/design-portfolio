@@ -4,6 +4,49 @@ import { motion } from "framer-motion";
 import { Project } from "@/data/projects";
 import { useBlurReveal } from "@/lib/use-blur-reveal";
 
+/**
+ * Three report screens, each about two thirds visible: the middle one runs off
+ * the bottom edge and the outer two hang from the top.
+ */
+function WealthsimplePhones() {
+  const phone =
+    "absolute w-[36%] transition-transform duration-300 group-hover:scale-[0.98] md:w-[27%]";
+  const hanging = "block h-auto w-full -translate-y-1/3";
+
+  return (
+    <div className="relative aspect-[4/3] w-full md:aspect-[2/1]">
+      <div className={`${phone} -left-[8%] top-0 origin-top md:left-[5%]`}>
+        <img
+          src="/case-study/wealthsimple-screen-why.webp"
+          width={438}
+          height={904}
+          alt="Report screen showing Duolingo's share of the portfolio"
+          className={hanging}
+        />
+      </div>
+      <div className={`${phone} bottom-0 left-[32%] origin-bottom md:left-[36.5%]`}>
+        {/* This file is already cropped to the top two thirds. */}
+        <img
+          src="/case-study/wealthsimple-hero-phone.webp"
+          width={884}
+          height={1217}
+          alt="Live Report on a phone: Duolingo drops 14%, impacting your portfolio by 2.1%"
+          className="block h-auto w-full"
+        />
+      </div>
+      <div className={`${phone} -right-[8%] top-0 origin-top md:right-[5%]`}>
+        <img
+          src="/case-study/wealthsimple-screen-bottom-line.webp"
+          width={438}
+          height={904}
+          alt="Report screen with the bottom line and a Re-balance portfolio button"
+          className={hanging}
+        />
+      </div>
+    </div>
+  );
+}
+
 interface CaseStudyHeroProps {
   project: Project;
   theme?: "light" | "dark";
@@ -86,7 +129,11 @@ export default function CaseStudyHero({
             animate={reveal.shown(0.18)}
             whileHover={{ scale: 1.01 }}
             className={`group w-full overflow-hidden ${surfaceClass} ${
-              isPhoneOverviewVideo ? "relative min-h-[560px]" : "min-h-[360px]"
+              isPhoneOverviewVideo
+                ? "relative min-h-[560px]"
+                : project.id === "wealthsimple-live-reports"
+                  ? ""
+                  : "min-h-[360px]"
             }`}
           >
             {isPhoneOverviewVideo ? (
@@ -109,16 +156,7 @@ export default function CaseStudyHero({
                 </div>
               </div>
             ) : project.id === "wealthsimple-live-reports" ? (
-              <div className="flex w-full justify-center px-[40px] pt-[56px] md:pt-[72px]">
-                {/* Artwork is cropped at two thirds of the phone, so it runs off the bottom. */}
-                <img
-                  src="/case-study/wealthsimple-hero-phone.webp"
-                  width={884}
-                  height={1217}
-                  alt="Live Report on a phone: Duolingo drops 14%, impacting your portfolio by 2.1%"
-                  className="block h-auto w-full max-w-[400px] origin-bottom transition-transform duration-300 group-hover:scale-[0.97]"
-                />
-              </div>
+              <WealthsimplePhones />
             ) : (
               <div className="flex h-full w-full items-center justify-center px-[60px] py-[80px]">
                 {project.overviewVideo ? (
