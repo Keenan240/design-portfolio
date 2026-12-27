@@ -105,7 +105,7 @@ export default function DitheredWorld() {
             ? PLACE_COLORS[place % PLACE_COLORS.length]
             : undefined;
         },
-        floor: 0.16,
+        followMouse: false,
         isVisible: () => {
           const box = canvas.getBoundingClientRect();
           return box.bottom > 0 && box.top < window.innerHeight;

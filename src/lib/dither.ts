@@ -67,6 +67,8 @@ interface DitherOptions {
   ink: (bx: number, by: number, seconds: number, blocksWide: number) => number;
   /** Dot colour for a block, where it differs from the text colour. */
   tint?: (bx: number, by: number) => Rgb | undefined;
+  /** Whether the dots thin out around the mouse. Defaults to true. */
+  followMouse?: boolean;
   /** Lowest share left in filled blocks when the pointer thins them out. */
   floor?: number;
   /** Fixed height in blocks. Defaults to the parent's height. */
@@ -77,11 +79,11 @@ interface DitherOptions {
 
 /**
  * Fills the canvas's parent with animated dither in the canvas's text colour.
- * The dots thin out around the mouse. Returns a cleanup function.
+ * Returns a cleanup function.
  */
 export function mountDither(
   canvas: HTMLCanvasElement,
-  { ink, tint, floor = 0, blocksHigh, isVisible }: DitherOptions
+  { ink, tint, followMouse = true, floor = 0, blocksHigh, isVisible }: DitherOptions
 ) {
   const wrapper = canvas.parentElement;
   const ctx = canvas.getContext("2d");
@@ -170,7 +172,9 @@ export function mountDither(
   observer.observe(wrapper);
   updateMotion();
   reduceMotion.addEventListener("change", updateMotion);
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  if (followMouse) {
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+  }
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
