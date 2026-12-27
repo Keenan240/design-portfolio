@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Project } from "@/data/projects";
+import { useBlurReveal } from "@/lib/use-blur-reveal";
 
 interface CaseStudyHeroProps {
   project: Project;
@@ -14,6 +15,7 @@ export default function CaseStudyHero({
   theme = "light",
   compact = false,
 }: CaseStudyHeroProps) {
+  const reveal = useBlurReveal();
   const isDark = theme === "dark";
   const titleClass = isDark ? "text-white" : "text-ink";
   const bodyClass = isDark ? "text-[#B0B0B0]" : "text-[#9A9A9A]";
@@ -34,9 +36,8 @@ export default function CaseStudyHero({
           <div className="min-w-0 flex-1">
             <motion.h1
               id="case-study-hero-title"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              initial={reveal.hidden}
+              animate={reveal.shown()}
               className={`mb-4 text-left font-semibold leading-tight ${
                 isActionHeadline
                   ? "max-w-[820px] text-[34px] md:text-[40px]"
@@ -46,9 +47,8 @@ export default function CaseStudyHero({
               {headline}
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.05 }}
+              initial={reveal.hidden}
+              animate={reveal.shown(0.06)}
               className={`max-w-[680px] text-left text-[18px] leading-relaxed ${bodyClass}`}
             >
               {project.overview}
@@ -57,9 +57,8 @@ export default function CaseStudyHero({
 
           {project.role && (
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
+              initial={reveal.hidden}
+              animate={reveal.shown(0.12)}
               className="w-full shrink-0 px-0 py-0 md:w-auto md:max-w-[280px] md:text-right"
             >
               <div className="space-y-4 text-left md:text-right">
@@ -88,9 +87,8 @@ export default function CaseStudyHero({
 
         <div className="grid grid-cols-1 gap-[25px]">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
+            initial={reveal.hidden}
+            animate={reveal.shown(0.18)}
             whileHover={{ scale: 1.01 }}
             className={`group w-full overflow-hidden ${surfaceClass} ${
               isPhoneOverviewVideo ? "relative min-h-[560px]" : "min-h-[360px]"
@@ -139,9 +137,8 @@ export default function CaseStudyHero({
           </motion.div>
           <div className="grid grid-cols-1 gap-[25px] md:grid-cols-2">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              initial={reveal.hidden}
+              animate={reveal.shown(0.24)}
               whileHover={
                 project.id === "scotiabank-unreleased-feature"
                   ? undefined
@@ -187,9 +184,8 @@ export default function CaseStudyHero({
               )}
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
+              initial={reveal.hidden}
+              animate={reveal.shown(0.3)}
               whileHover={{ scale: 1.01 }}
               className={`group relative h-[380px] w-full overflow-hidden ${surfaceClass}`}
             >

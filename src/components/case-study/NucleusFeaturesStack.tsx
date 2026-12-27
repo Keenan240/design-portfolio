@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useBlurReveal } from "@/lib/use-blur-reveal";
 import type { CSSProperties } from "react";
 
 const VISIBLE_THRESHOLD = 0.15;
@@ -64,14 +65,6 @@ function StackCardVideo({
 
 const cardClassName = "flex flex-col w-full";
 
-const cardRevealInitial = { opacity: 0, y: 14 };
-const cardRevealInView = { opacity: 1, y: 0 };
-const cardRevealTransition = (delay: number) => ({
-  duration: 0.55,
-  ease: "easeOut" as const,
-  delay,
-});
-
 function FeatureMediaStack({
   videoSrc,
   showBottomPlaceholders = true,
@@ -106,14 +99,15 @@ function FeatureMediaStack({
 }
 
 export default function NucleusFeaturesStack() {
+  const reveal = useBlurReveal();
+
   return (
     <div className="flex flex-col gap-[64px] w-full max-w-[1280px] mx-auto">
       <motion.div
         className={cardClassName}
-        initial={cardRevealInitial}
-        whileInView={cardRevealInView}
+        initial={reveal.hidden}
+        whileInView={reveal.shown()}
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={cardRevealTransition(0)}
       >
         <h3 className="text-[21px] font-semibold text-ink">Syllabus Scanner</h3>
         <p className="text-[16px] text-[#9A9A9A] leading-relaxed text-left">
@@ -127,10 +121,9 @@ export default function NucleusFeaturesStack() {
 
       <motion.div
         className={cardClassName}
-        initial={cardRevealInitial}
-        whileInView={cardRevealInView}
+        initial={reveal.hidden}
+        whileInView={reveal.shown()}
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={cardRevealTransition(0.06)}
       >
         <h3 className="text-[21px] font-semibold text-ink">Classes Page</h3>
         <p className="text-[16px] text-[#9A9A9A] leading-relaxed text-left">
@@ -151,10 +144,9 @@ export default function NucleusFeaturesStack() {
 
       <motion.div
         className={cardClassName}
-        initial={cardRevealInitial}
-        whileInView={cardRevealInView}
+        initial={reveal.hidden}
+        whileInView={reveal.shown()}
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={cardRevealTransition(0.12)}
       >
         <h3 className="text-[21px] font-semibold text-ink">Weekly View</h3>
         <p className="text-[16px] text-[#9A9A9A] leading-relaxed text-left">
@@ -176,10 +168,9 @@ export default function NucleusFeaturesStack() {
 
       <motion.div
         className={cardClassName}
-        initial={cardRevealInitial}
-        whileInView={cardRevealInView}
+        initial={reveal.hidden}
+        whileInView={reveal.shown()}
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={cardRevealTransition(0.18)}
       >
         <h3 className="text-[21px] font-semibold text-ink">Sub-Deadlines</h3>
         <p className="text-[16px] text-[#9A9A9A] leading-relaxed text-left">

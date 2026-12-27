@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import { useBlurReveal } from "@/lib/use-blur-reveal";
 
 interface CaseStudySectionProps {
   title: string;
@@ -30,6 +31,7 @@ export default function CaseStudySection({
   mediaTopSpacing,
   theme = "light",
 }: CaseStudySectionProps) {
+  const reveal = useBlurReveal();
   const ref = useRef<HTMLDivElement>(null);
   const id = sectionId ?? title.toLowerCase().replace(/\s+/g, "-");
   const isDark = theme === "dark";
@@ -47,10 +49,9 @@ export default function CaseStudySection({
     >
       {!hideTitle && (
         <motion.h2
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reveal.hidden}
+          whileInView={reveal.shown()}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
           className={`mb-8 text-[26px] md:text-[30px] font-semibold leading-tight md:mb-10 ${titleClass}`}
         >
           {title}
@@ -64,10 +65,9 @@ export default function CaseStudySection({
 
       {(customMedia || image || video || hasPlaceholder) && (
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reveal.hidden}
+          whileInView={reveal.shown(0.06)}
           viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.55, ease: "easeOut", delay: 0.1 }}
           className={mediaTopSpacing === 64 ? "mt-[64px] w-full" : "mt-10 w-full"}
         >
           {customMedia ? (
