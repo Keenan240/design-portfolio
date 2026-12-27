@@ -32,7 +32,10 @@ function findProject(id: string): Project {
   return project;
 }
 
-/** Home projects, in top-to-bottom order across both columns. */
+/**
+ * Home projects, in top-to-bottom order across both columns. A card can't sit
+ * higher than the ones listed before it, so list them by where they start.
+ */
 export const homeProjects: HomeProject[] = [
   {
     project: findProject("scotiabank-unreleased-feature"),
@@ -47,6 +50,23 @@ export const homeProjects: HomeProject[] = [
     media: {
       type: "image",
       src: "/home/scotia.jpg",
+      width: 860,
+      height: 550,
+    },
+  },
+  {
+    project: findProject("5for5"),
+    name: "5For5",
+    status: "Shipped 2026",
+    column: "right",
+    pill: {
+      text: "Open link",
+      background: "#4C9A66",
+      color: "#FFFFFF",
+    },
+    media: {
+      type: "image",
+      src: "/home/5for5.jpg",
       width: 860,
       height: 550,
     },
@@ -88,23 +108,6 @@ export const homeProjects: HomeProject[] = [
     },
   },
   {
-    project: findProject("badgein"),
-    name: "BadgeIn",
-    status: "Shipped 2026",
-    column: "right",
-    pill: {
-      text: "Open link",
-      background: "#5F86E8",
-      color: "#FFFFFF",
-    },
-    media: {
-      type: "image",
-      src: "/home/badgein.jpg",
-      width: 860,
-      height: 550,
-    },
-  },
-  {
     project: findProject("nucleus"),
     name: "Nucleus",
     status: "Launched 2025",
@@ -123,18 +126,18 @@ export const homeProjects: HomeProject[] = [
     },
   },
   {
-    project: findProject("5for5"),
-    name: "5For5",
+    project: findProject("badgein"),
+    name: "BadgeIn",
     status: "Shipped 2026",
     column: "right",
     pill: {
       text: "Open link",
-      background: "#4C9A66",
+      background: "#5F86E8",
       color: "#FFFFFF",
     },
     media: {
       type: "image",
-      src: "/home/5for5.jpg",
+      src: "/home/badgein.jpg",
       width: 860,
       height: 550,
     },
