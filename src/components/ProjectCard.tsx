@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type HTMLAttributes } from "react";
+import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
@@ -11,36 +11,32 @@ import PasscodeGate from "@/components/case-study/PasscodeGate";
 import { readPasscodeUnlock } from "@/lib/passcode";
 
 function CardMedia({ media }: { media: HomeCardMedia }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
   const cover = "absolute inset-0 h-full w-full object-cover";
 
-  if (media.type === "video") {
-    return (
-      <video
-        // Remount when the motion preference resolves so autoplay follows it.
-        key={reduceMotion ? "still" : "playing"}
-        className={cover}
-        src={media.src}
-        poster={media.poster}
-        autoPlay={!reduceMotion}
-        muted
-        loop
-        playsInline
-        preload={reduceMotion ? "none" : "auto"}
-        aria-hidden
-      />
-    );
+  useEffect(() => {
+    // Started here, not with autoPlay, so reduced motion keeps the poster.
+    // Some browsers refuse autoplay in low power mode, which also keeps it.
+    if (!reduceMotion) videoRef.current?.play().catch(() => {});
+  }, [reduceMotion]);
+
+  if (media.type === "image") {
+    return <img src={media.src} alt="" className={cover} />;
   }
 
   return (
-    <>
-      <img src={media.background} alt="" className={cover} />
-      <img
-        src={media.logo}
-        alt=""
-        className="absolute left-1/2 top-1/2 w-[20.2%] -translate-x-1/2 -translate-y-1/2"
-      />
-    </>
+    <video
+      ref={videoRef}
+      className={cover}
+      src={media.src}
+      poster={media.poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden
+    />
   );
 }
 

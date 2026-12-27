@@ -1,8 +1,7 @@
 import { projects, type Project } from "@/data/projects";
 
 export type HomeCardMedia =
-  /** White logo over a background image. */
-  | { type: "logo"; background: string; logo: string }
+  | { type: "image"; src: string }
   | { type: "video"; src: string; poster: string };
 
 export interface HomeProject {
@@ -32,11 +31,7 @@ export const homeProjects: HomeProject[] = [
       background: "#D0343C",
       color: "#FFFFFF",
     },
-    media: {
-      type: "logo",
-      background: "/home/scotia-background.jpg",
-      logo: "/home/flying-s.svg",
-    },
+    media: { type: "image", src: "/home/scotia.jpg" },
   },
   {
     project: findProject("trax"),
@@ -72,6 +67,7 @@ export const homeProjects: HomeProject[] = [
       background: "#2F5FD0",
       color: "#FFFFFF",
     },
+    media: { type: "image", src: "/home/badgein.jpg" },
   },
   {
     project: findProject("nucleus"),
