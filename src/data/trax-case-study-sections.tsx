@@ -25,7 +25,7 @@ function MediaFrame({
         {children}
       </div>
       {label ? (
-        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[12px] font-semibold text-[#ACACAC]">
+        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[13px] font-semibold text-[#ACACAC]">
           {label}
         </span>
       ) : null}
@@ -44,7 +44,7 @@ function TraxDecisionsAndScreensContent() {
   return (
     <>
       <div>
-        <h3 className="text-[17px] font-semibold text-ink">Denser library cards</h3>
+        <h3 className="text-[19px] font-semibold text-ink">Denser library cards</h3>
         <p className="mt-3">
           The previous card layout used a lot of space, with only about six cards visible at once. By
           tightening card size and surfacing only essential metadata, the redesigned grid roughly doubles how
@@ -87,7 +87,7 @@ function TraxDecisionsAndScreensContent() {
       </div>
 
       <div className="pt-12">
-        <h3 className="text-[17px] font-semibold text-ink">Filters &amp; quick access</h3>
+        <h3 className="text-[19px] font-semibold text-ink">Filters &amp; quick access</h3>
         <p className="mt-3">
           Filter panels and quick-access paths were redesigned so users can narrow results without losing
           where they are in the library.
@@ -127,7 +127,7 @@ function TraxDecisionsAndScreensContent() {
       </div>
 
       <div className="pt-12">
-        <h3 className="text-[17px] font-semibold text-ink">Favourites</h3>
+        <h3 className="text-[19px] font-semibold text-ink">Favourites</h3>
         <p className="mt-3">
           There was no Favourites section in the Library before, so moving it from home-page Quick Links into the main library now makes saved codes easier to open while scanning other codes.
         </p>
@@ -150,7 +150,7 @@ function TraxDecisionsAndScreensContent() {
       </div>
 
       <div className="pt-12">
-        <h3 className="text-[17px] font-semibold text-ink">Search HUD</h3>
+        <h3 className="text-[19px] font-semibold text-ink">Search HUD</h3>
         <p className="mt-3">
           Search results were adjusted to reduce visual noise and make matches easier to compare against the
           previous, busier layout.
@@ -180,7 +180,7 @@ function TraxDecisionsAndScreensContent() {
       </div>
 
       <div className="pt-12">
-        <h3 className="text-[17px] font-semibold text-ink">Final Design</h3>
+        <h3 className="text-[19px] font-semibold text-ink">Final Design</h3>
       </div>
       <p className="mt-3">
         Together, these updates created a more modern Library UI that improves scanning, simplifies filtering,
@@ -208,7 +208,7 @@ export const traxCaseStudySections: ProjectSection[] = [
     mediaTopSpacing: 64,
     content: (
       <>
-        <h3 className="text-[18px] font-semibold text-ink">Creating a modern library experience</h3>
+        <h3 className="text-[21px] font-semibold text-ink">Creating a modern library experience</h3>
         <p>
           Across Canada, code access is often fragmented across sources that are not tuned to provincial by-laws and are delivered through outdated search flows or static PDFs instead of a centralized searchable library.
         </p>
@@ -285,25 +285,25 @@ export const traxCaseStudySections: ProjectSection[] = [
             />
           </div>
         </MediaFrame>
-        <p className="text-[15px] font-semibold text-ink">A useful library search should…</p>
+        <p className="text-[17px] font-semibold text-ink">A useful library search should…</p>
         <div className="flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Use space better</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Use space better</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               UpCodes fits more useful information into view, so Trax should tighten layout density without
               hurting readability.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Keep users oriented</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Keep users oriented</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               Trax should make filtering and navigation feel predictable so users stay anchored while narrowing
               results.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Prioritize Canadian context</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Prioritize Canadian context</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               Unlike UpCodes, Trax can focus deeply on provincial by-laws and become the go-to centralized source
               in Canada.
             </p>
@@ -331,20 +331,20 @@ export const traxCaseStudySections: ProjectSection[] = [
         </p>
         <div className="mt-6 flex flex-col gap-5 md:flex-row md:gap-5">
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Card density</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Card density</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               Increase how many library cards fit in view while keeping legibility.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Filter clarity</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Filter clarity</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               Make filtering and quick access feel predictable and in-context.
             </p>
           </div>
           <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-            <h3 className="text-[15px] font-semibold text-ink">Result scanning</h3>
-            <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+            <h3 className="text-[17px] font-semibold text-ink">Result scanning</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
               Reduce noise in search results so matches are easier to compare.
             </p>
           </div>
@@ -392,22 +392,22 @@ export const traxCaseStudySections: ProjectSection[] = [
     content: (
       <div className="flex flex-col gap-5 md:flex-row md:gap-5">
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-          <h3 className="text-[15px] font-semibold text-ink">Density needs clarity</h3>
-          <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+          <h3 className="text-[17px] font-semibold text-ink">Density needs clarity</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
             Increasing on-screen density only works when hierarchy and type stay calm, so legibility checks were
             essential at smaller card sizes.
           </p>
         </div>
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-          <h3 className="text-[15px] font-semibold text-ink">Predictability builds trust</h3>
-          <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+          <h3 className="text-[17px] font-semibold text-ink">Predictability builds trust</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
             Filter and quick-access patterns mattered as much for confidence as speed because users need to feel
             anchored while narrowing results.
           </p>
         </div>
         <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-          <h3 className="text-[15px] font-semibold text-ink">Validate with real tasks</h3>
-          <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+          <h3 className="text-[17px] font-semibold text-ink">Validate with real tasks</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
             The next step is task-based usability testing on real code lookup workflows to confirm these
             improvements under practical constraints.
           </p>

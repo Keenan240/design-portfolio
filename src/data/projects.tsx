@@ -293,44 +293,44 @@ export const projects: Project[] = [
         hasPlaceholder: false,
         content: (
           <>
-            <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">Students are forced to piece together classes, deadlines, and tasks across disconnected tools, and that fragmentation creates three core friction points.</p>
+            <p className="font-normal text-[16px] px-0 text-left">Students are forced to piece together classes, deadlines, and tasks across disconnected tools, and that fragmentation creates three core friction points.</p>
             <div className="pt-8">
               <div className="flex flex-col gap-5 w-full mb-0">
               <div className="w-full bg-[#f5f5f5] px-8 py-7 flex flex-col !m-0 min-h-0 text-left">
                 <div className="flex flex-row items-center gap-3 w-full">
                   <span
-                    className="nucleus-problem-number-reveal text-[17px] font-semibold text-[#ACACAC]"
+                    className="nucleus-problem-number-reveal text-[19px] font-semibold text-[#ACACAC]"
                     style={{ animationDelay: "60ms" }}
                   >
                     01
                   </span>
-                  <h3 className="text-[18px] font-semibold text-[#7c3aed]">Tool Switching</h3>
+                  <h3 className="text-[21px] font-semibold text-[#7c3aed]">Tool Switching</h3>
                 </div>
-                <p className="text-[15px] md:text-[14px] text-[#9A9A9A] leading-relaxed mt-4">Students constantly switch between tools to track deadlines, manage tasks, record notes, and monitor grades.</p>
+                <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-4">Students constantly switch between tools to track deadlines, manage tasks, record notes, and monitor grades.</p>
               </div>
               <div className="w-full bg-[#f5f5f5] px-8 py-7 flex flex-col !m-0 min-h-0 text-left">
                 <div className="flex flex-row items-center gap-3 w-full">
                   <span
-                    className="nucleus-problem-number-reveal text-[17px] font-semibold text-[#ACACAC]"
+                    className="nucleus-problem-number-reveal text-[19px] font-semibold text-[#ACACAC]"
                     style={{ animationDelay: "140ms" }}
                   >
                     02
                   </span>
-                  <h3 className="text-[18px] font-semibold text-[#7c3aed]">Micro-decisions</h3>
+                  <h3 className="text-[21px] font-semibold text-[#7c3aed]">Micro-decisions</h3>
                 </div>
-                <p className="text-[15px] md:text-[14px] text-[#9A9A9A] leading-relaxed mt-4">Each platform introduces micro-decisions such as what to track, where to input information, and how systems should connect.</p>
+                <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-4">Each platform introduces micro-decisions such as what to track, where to input information, and how systems should connect.</p>
               </div>
               <div className="w-full bg-[#f5f5f5] px-8 py-7 flex flex-col !m-0 min-h-0 text-left">
                 <div className="flex flex-row items-center gap-3 w-full">
                   <span
-                    className="nucleus-problem-number-reveal text-[17px] font-semibold text-[#ACACAC]"
+                    className="nucleus-problem-number-reveal text-[19px] font-semibold text-[#ACACAC]"
                     style={{ animationDelay: "220ms" }}
                   >
                     03
                   </span>
-                  <h3 className="text-[18px] font-semibold text-[#7c3aed]">Setup before work</h3>
+                  <h3 className="text-[21px] font-semibold text-[#7c3aed]">Setup before work</h3>
                 </div>
-                <p className="text-[15px] md:text-[14px] text-[#9A9A9A] leading-relaxed mt-4">Because organization requires manual setup and ongoing maintenance, procrastination often begins before the actual work does.</p>
+                <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-4">Because organization requires manual setup and ongoing maintenance, procrastination often begins before the actual work does.</p>
               </div>
               </div>
             </div>
@@ -347,29 +347,29 @@ export const projects: Project[] = [
             <div className="pt-[36px]">
             <div className="flex w-full flex-col gap-5 md:flex-row md:gap-5">
               <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-                <p className="text-[22px] font-semibold leading-none text-[#7c3aed]">75%</p>
-                <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+                <p className="text-[25px] font-semibold leading-none text-[#7c3aed]">75%</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
                   of students identify as{" "}
                   <span className="font-semibold text-white">procrastinators</span>.
                 </p>
               </div>
               <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-                <p className="text-[22px] font-semibold leading-none text-[#7c3aed]">~ 3.6 HRS</p>
-                <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+                <p className="text-[25px] font-semibold leading-none text-[#7c3aed]">~ 3.6 HRS</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
                   <span className="font-semibold text-white">procrastinated</span> daily by the
                   average college student.
                 </p>
               </div>
               <div className="flex-1 bg-[#f5f5f5] px-6 py-6">
-                <p className="text-[22px] font-semibold leading-none text-[#7c3aed]">1000+</p>
-                <p className="mt-3 text-[15px] md:text-[14px] leading-relaxed text-[#9A9A9A]">
+                <p className="text-[25px] font-semibold leading-none text-[#7c3aed]">1000+</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
                   <span className="font-semibold text-white">apps fragmenting</span> the task
                   management process.
                 </p>
               </div>
             </div>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left mt-10">Through interviews and workflow mapping, we found that students still have to manually connect these components themselves. This revealed a clear opportunity: instead of giving students more tools, we could design a unified academic system that minimizes organizational decisions altogether.</p>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left mt-6">To move beyond the &quot;Problem&quot; and arrive at the &quot;Solution,&quot; we had to bridge the gap between abstract student needs and a functional, low-friction interface. Our process was defined by three phases: understanding the landscape, defining our target, and an iterative design cycle.</p>
+              <p className="font-normal text-[16px] px-0 text-left mt-10">Through interviews and workflow mapping, we found that students still have to manually connect these components themselves. This revealed a clear opportunity: instead of giving students more tools, we could design a unified academic system that minimizes organizational decisions altogether.</p>
+              <p className="font-normal text-[16px] px-0 text-left mt-6">To move beyond the &quot;Problem&quot; and arrive at the &quot;Solution,&quot; we had to bridge the gap between abstract student needs and a functional, low-friction interface. Our process was defined by three phases: understanding the landscape, defining our target, and an iterative design cycle.</p>
             </div>
           </>
         ),
@@ -382,8 +382,8 @@ export const projects: Project[] = [
         content: (
           <>
             <div>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">Our analysis showed a clear divide in the market. Existing solutions are either high-effort systems that require manual setup or single-purpose tools that fail to provide a complete academic workflow. We identified a gap for a tool that lowers the barrier to entry by automating the setup process.</p>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left mt-6">We focused on three core user groups:</p>
+              <p className="font-normal text-[16px] px-0 text-left">Our analysis showed a clear divide in the market. Existing solutions are either high-effort systems that require manual setup or single-purpose tools that fail to provide a complete academic workflow. We identified a gap for a tool that lowers the barrier to entry by automating the setup process.</p>
+              <p className="font-normal text-[16px] px-0 text-left mt-6">We focused on three core user groups:</p>
               <div className="mt-6 flex flex-col gap-5">
                 <CaseStudyCallout>
                   Incoming college students adjusting to a new and heavier workload.
@@ -395,7 +395,7 @@ export const projects: Project[] = [
                   Students who prioritize efficiency and value automation over manual personalization.
                 </CaseStudyCallout>
               </div>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left mt-6">Given the demand for automation in education and the reality of student burnout, we designed Nucleus to do the heavy lifting. By positioning Nucleus as an automated, multi-purpose tool, we provide a simpler approach to academic planning than current alternatives.</p>
+              <p className="font-normal text-[16px] px-0 text-left mt-6">Given the demand for automation in education and the reality of student burnout, we designed Nucleus to do the heavy lifting. By positioning Nucleus as an automated, multi-purpose tool, we provide a simpler approach to academic planning than current alternatives.</p>
             </div>
             <div className="pt-[64px]">
               <div className="w-full overflow-hidden bg-[#F5F5F5]">
@@ -419,18 +419,18 @@ export const projects: Project[] = [
         content: (
           <>
             <div>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">In our first design, we focused on proof of concept. The V1 iteration was a fundamental &quot;Weekly Schedule&quot; utilizing Task Tiles as the primary interface for input. We integrated the Syllabus Scanner early to test the viability of automated data extraction. At this stage, our goal was simple: prove that we could reduce the manual setup time that typically keeps students from organizing.</p>
+              <p className="font-normal text-[16px] px-0 text-left">In our first design, we focused on proof of concept. The V1 iteration was a fundamental &quot;Weekly Schedule&quot; utilizing Task Tiles as the primary interface for input. We integrated the Syllabus Scanner early to test the viability of automated data extraction. At this stage, our goal was simple: prove that we could reduce the manual setup time that typically keeps students from organizing.</p>
             </div>
             <div className="pt-[64px]">
             <div className="w-full overflow-hidden bg-[#F5F5F5]">
               <div className="flex h-full w-full flex-row flex-wrap justify-center items-center gap-6 px-[40px] py-[56px]">
                 <div className="flex flex-col items-center justify-center flex-1 min-w-0 max-w-[500px]">
                   <img src="/nucleus-iteration1-home-view.png" alt="Nucleus V1 weekly view with Task Tiles and daily cards" className="w-full border border-[#ededed]" />
-                  <p className="mt-[12px] text-center text-[12px] font-normal text-[#9A9A9A] w-full">Weekly View V1</p>
+                  <p className="mt-[12px] text-center text-[13px] font-normal text-[#9A9A9A] w-full">Weekly View V1</p>
                 </div>
                 <div className="flex flex-col items-center justify-center flex-1 min-w-0 max-w-[500px]">
                   <img src="/nucleus-iteration1-syllabus-puller.png" alt="SylaScan syllabus upload and uploaded syllabi list" className="w-full border border-[#ededed]" />
-                  <p className="mt-[12px] text-center text-[12px] font-normal text-[#9A9A9A] w-full">Syllabus Scanner V1</p>
+                  <p className="mt-[12px] text-center text-[13px] font-normal text-[#9A9A9A] w-full">Syllabus Scanner V1</p>
                 </div>
               </div>
             </div>
@@ -446,18 +446,18 @@ export const projects: Project[] = [
         content: (
           <>
             <div>
-              <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">In V2, we began to see the limitations of keeping tools in isolation. We realized students needed context for their tasks, which led to the creation of the Classes Page. Crucially, we shifted the Syllabus Scanner from being its own standalone flow into a deeply integrated component of the &quot;Add a Class&quot; experience. By making the scanner part of the natural process of adding a course, we reduced the friction of initial setup even further. We also refined our Task Tiles to ensure high-priority items remained front and center, moving closer to a dashboard experience that felt &quot;student-native.&quot;</p>
+              <p className="font-normal text-[16px] px-0 text-left">In V2, we began to see the limitations of keeping tools in isolation. We realized students needed context for their tasks, which led to the creation of the Classes Page. Crucially, we shifted the Syllabus Scanner from being its own standalone flow into a deeply integrated component of the &quot;Add a Class&quot; experience. By making the scanner part of the natural process of adding a course, we reduced the friction of initial setup even further. We also refined our Task Tiles to ensure high-priority items remained front and center, moving closer to a dashboard experience that felt &quot;student-native.&quot;</p>
             </div>
             <div className="pt-[64px]">
             <div className="w-full overflow-hidden bg-[#F5F5F5]">
               <div className="flex h-full w-full flex-row flex-wrap justify-center items-center gap-6 px-[40px] py-[56px]">
                 <div className="flex flex-col items-center justify-center flex-1 min-w-0 max-w-[500px]">
                   <img src="/nucleus-iteration2-my-tasks.png" alt="Nucleus V2 My Tasks dashboard with daily task cards" className="w-full border border-[#ededed]" />
-                  <p className="mt-[12px] text-center text-[12px] font-normal text-[#9A9A9A] w-full">Weekly View V2</p>
+                  <p className="mt-[12px] text-center text-[13px] font-normal text-[#9A9A9A] w-full">Weekly View V2</p>
                 </div>
                 <div className="flex flex-col items-center justify-center flex-1 min-w-0 max-w-[500px]">
                   <img src="/nucleus-iteration2-classes.png" alt="Nucleus V2 Classes Page with course list and details" className="w-full border border-[#ededed]" />
-                  <p className="mt-[12px] text-center text-[12px] font-normal text-[#9A9A9A] w-full">Classes Page</p>
+                  <p className="mt-[12px] text-center text-[13px] font-normal text-[#9A9A9A] w-full">Classes Page</p>
                 </div>
               </div>
             </div>
@@ -484,10 +484,10 @@ export const projects: Project[] = [
                 />
               </div>
             </div>
-            <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">At Fall Demo Day, we received direct feedback that challenged our product strategy. Judges compared Nucleus to existing tools and questioned if we actually solved procrastination. They noted our unique feature, automated syllabus parsing, was a limited value add in a saturated market. The consensus was that our product was a nice to have rather than an essential solution.</p>
+            <p className="font-normal text-[16px] px-0 text-left">At Fall Demo Day, we received direct feedback that challenged our product strategy. Judges compared Nucleus to existing tools and questioned if we actually solved procrastination. They noted our unique feature, automated syllabus parsing, was a limited value add in a saturated market. The consensus was that our product was a nice to have rather than an essential solution.</p>
             <div className="pt-[64px] flex flex-col items-center">
-              <p className="font-normal text-[15px] md:text-[14px] text-[#9A9A9A] italic text-right max-w-[640px]">&quot;I advise the team to try and absorb as many positive takeaways as possible. Especially if disagreed, try to think about it from the Judges perspective... there is a reason they thought the way they did.&quot;</p>
-              <p className="font-normal text-[15px] md:text-[14px] text-[#9A9A9A] text-right max-w-[640px] mt-2">- Nick A. (QTMA Co-Chair)</p>
+              <p className="font-normal text-[16px] text-[#9A9A9A] italic text-right max-w-[640px]">&quot;I advise the team to try and absorb as many positive takeaways as possible. Especially if disagreed, try to think about it from the Judges perspective... there is a reason they thought the way they did.&quot;</p>
+              <p className="font-normal text-[16px] text-[#9A9A9A] text-right max-w-[640px] mt-2">- Nick A. (QTMA Co-Chair)</p>
             </div>
             <div className="pt-[64px]">
               <Masonry
@@ -523,7 +523,7 @@ export const projects: Project[] = [
         hasPlaceholder: false,
         content: (
           <>
-            <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">This feedback was a critical turning point for the team. We realized we could not rely on our initial vision alone. Before moving forward, we put our core architecture to the test with over <strong className="text-[#7c3aed]">100 beta users</strong> to determine which elements resonated most. This research helped us identify what to double down on, what to refine, and what to remove.</p>
+            <p className="font-normal text-[16px] px-0 text-left">This feedback was a critical turning point for the team. We realized we could not rely on our initial vision alone. Before moving forward, we put our core architecture to the test with over <strong className="text-[#7c3aed]">100 beta users</strong> to determine which elements resonated most. This research helped us identify what to double down on, what to refine, and what to remove.</p>
             <div className="mt-6 flex flex-col gap-5">
               <CaseStudyCallout>
                 Class View was rated{" "}
@@ -540,7 +540,7 @@ export const projects: Project[] = [
                 to the column based layout we eventually adopted.
               </CaseStudyCallout>
             </div>
-            <p className="font-normal text-[15px] md:text-[14px] px-0 text-left mt-6">This process ensured that our final four pillars, the Syllabus Scanner, Classes Page, Weekly View, and new feature Sub-deadlines, were targeted solutions to the specific organizational friction points identified in our research.</p>
+            <p className="font-normal text-[16px] px-0 text-left mt-6">This process ensured that our final four pillars, the Syllabus Scanner, Classes Page, Weekly View, and new feature Sub-deadlines, were targeted solutions to the specific organizational friction points identified in our research.</p>
           </>
         ),
       },
@@ -555,7 +555,7 @@ export const projects: Project[] = [
         ),
         content: (
           <>
-            <p className="font-normal text-[15px] md:text-[14px] px-0 text-left">After Fall Demo Day and beta testing, we rebuilt Nucleus from a passive tracker into an active academic assistant. Weekly View became a calendar-style column layout so deadlines map to real time, and Sub-deadlines let students break large assessments into milestones, targeting procrastination at the moment work starts.</p>
+            <p className="font-normal text-[16px] px-0 text-left">After Fall Demo Day and beta testing, we rebuilt Nucleus from a passive tracker into an active academic assistant. Weekly View became a calendar-style column layout so deadlines map to real time, and Sub-deadlines let students break large assessments into milestones, targeting procrastination at the moment work starts.</p>
           </>
         ),
       },
@@ -568,14 +568,14 @@ export const projects: Project[] = [
           <>
             <div className="flex flex-row gap-[45px] mt-8 mb-8 px-0">
               <div className="flex-1 min-w-0 h-[260px] bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end items-center text-center">
-                <span className="text-[32px] mb-3">💯</span>
-                <h3 className="text-[18px] font-semibold text-[#7c3aed]">100+ Beta Users</h3>
-                <p className="text-[15px] md:text-[14px] text-[#9A9A9A] leading-relaxed mt-2">Active beta users testing the platform during initial rollout.</p>
+                <span className="text-[36px] mb-3">💯</span>
+                <h3 className="text-[21px] font-semibold text-[#7c3aed]">100+ Beta Users</h3>
+                <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-2">Active beta users testing the platform during initial rollout.</p>
               </div>
               <div className="flex-1 min-w-0 h-[260px] bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end items-center text-center">
-                <span className="text-[32px] mb-3">🏆</span>
-                <h3 className="text-[18px] font-semibold text-[#7c3aed]">#1 Product</h3>
-                <p className="text-[15px] md:text-[14px] text-[#9A9A9A] leading-relaxed mt-2">Recognition at QTMA 2025 Winter Demo Day, selected from four teams.</p>
+                <span className="text-[36px] mb-3">🏆</span>
+                <h3 className="text-[21px] font-semibold text-[#7c3aed]">#1 Product</h3>
+                <p className="text-[16px] text-[#9A9A9A] leading-relaxed mt-2">Recognition at QTMA 2025 Winter Demo Day, selected from four teams.</p>
               </div>
             </div>
             <p>
@@ -595,7 +595,7 @@ export const projects: Project[] = [
             </div>
             <div className="mt-16 space-y-14">
               <div>
-                <h3 className="mb-3 text-[18px] font-semibold text-ink">
+                <h3 className="mb-3 text-[21px] font-semibold text-ink">
                   Finding product design
                 </h3>
                 <p>
@@ -608,7 +608,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[18px] font-semibold text-ink">
+                <h3 className="mb-3 text-[21px] font-semibold text-ink">
                   Learning by building
                 </h3>
                 <p>
@@ -620,7 +620,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[18px] font-semibold text-ink">
+                <h3 className="mb-3 text-[21px] font-semibold text-ink">
                   Reframing what design means
                 </h3>
                 <p>

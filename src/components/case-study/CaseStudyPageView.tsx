@@ -113,12 +113,12 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
               </Link>
               <div className="min-w-0 text-right">
                 <p
-                  className={`text-[11px] font-semibold uppercase ${mutedText}`}
+                  className={`text-[12px] font-semibold uppercase ${mutedText}`}
                 >
                   Case study
                 </p>
                 <p
-                  className={`truncate text-[16px] font-semibold ${primaryText}`}
+                  className={`truncate text-[18px] font-semibold ${primaryText}`}
                 >
                   {chromeTitle}
                 </p>
@@ -168,12 +168,12 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
               aria-label="Back to top"
             >
               <p
-                className={`truncate text-[11px] font-semibold uppercase ${mutedText}`}
+                className={`truncate text-[12px] font-semibold uppercase ${mutedText}`}
               >
                 Case study
               </p>
               <p
-                className={`truncate text-[14px] font-semibold leading-tight ${primaryText}`}
+                className={`truncate text-[15px] font-semibold leading-tight ${primaryText}`}
               >
                 {chromeTitle}
               </p>
