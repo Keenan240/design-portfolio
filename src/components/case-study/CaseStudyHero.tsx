@@ -1,14 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Project } from "@/data/projects";
 import { useBlurReveal } from "@/lib/use-blur-reveal";
 
 /**
- * Three report screens, each about two thirds visible: the middle one runs off
- * the bottom edge and the outer two hang from the top.
+ * Three report screens: the middle one plays and runs off the bottom edge, and
+ * the outer two hang from the top.
  */
 function WealthsimplePhones() {
+  const screenRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    // Started here, not with autoPlay, so reduced motion keeps the poster.
+    if (!reduceMotion) screenRef.current?.play().catch(() => {});
+  }, [reduceMotion]);
+
   const phone =
     "absolute w-[36%] transition-transform duration-300 group-hover:scale-[0.98] md:w-[27%]";
   const hanging = "block h-auto w-full -translate-y-1/3";
@@ -25,13 +34,32 @@ function WealthsimplePhones() {
         />
       </div>
       <div className={`${phone} bottom-0 left-[32%] origin-bottom md:left-[36.5%]`}>
-        {/* This file is already cropped to the top two thirds. */}
+        {/* Frame and screen are both already cropped to the top three quarters. */}
         <img
           src="/case-study/wealthsimple-hero-phone.webp"
           width={884}
-          height={1217}
+          height={1360}
           alt="Live Report on a phone: Duolingo drops 14%, impacting your portfolio by 2.1%"
           className="block h-auto w-full"
+        />
+        <video
+          ref={screenRef}
+          src="/case-study/wealthsimple-hero-screen.mp4"
+          poster="/case-study/wealthsimple-hero-screen.webp"
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden
+          className="absolute object-fill"
+          style={{
+            // Where the screen sits in the 884 x 1360 frame image.
+            left: `${(40 / 884) * 100}%`,
+            top: `${(48 / 1360) * 100}%`,
+            width: `${(794 / 884) * 100}%`,
+            height: `${(1312 / 1360) * 100}%`,
+            borderRadius: `${(115 / 794) * 100}% ${(115 / 794) * 100}% 0 0 / ${(115 / 1312) * 100}% ${(115 / 1312) * 100}% 0 0`,
+          }}
         />
       </div>
       <div className={`${phone} -right-[8%] top-0 origin-top md:right-[5%]`}>
@@ -127,7 +155,6 @@ export default function CaseStudyHero({
           <motion.div
             initial={reveal.hidden}
             animate={reveal.shown(0.18)}
-            whileHover={{ scale: 1.01 }}
             className={`group w-full overflow-hidden ${surfaceClass} ${
               isPhoneOverviewVideo
                 ? "relative min-h-[560px]"
@@ -183,11 +210,6 @@ export default function CaseStudyHero({
             <motion.div
               initial={reveal.hidden}
               animate={reveal.shown(0.24)}
-              whileHover={
-                project.id === "scotiabank-unreleased-feature"
-                  ? undefined
-                  : { scale: 1.01 }
-              }
               className={`group relative h-[380px] w-full overflow-hidden ${surfaceClass}`}
             >
               {project.id === "nucleus" && (
@@ -239,7 +261,6 @@ export default function CaseStudyHero({
             <motion.div
               initial={reveal.hidden}
               animate={reveal.shown(0.3)}
-              whileHover={{ scale: 1.01 }}
               className={`group relative h-[380px] w-full overflow-hidden ${surfaceClass}`}
             >
               {project.id === "nucleus" && (
