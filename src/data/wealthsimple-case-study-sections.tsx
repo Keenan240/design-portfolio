@@ -89,6 +89,50 @@ const keyMetrics = [
   "Key operating metrics",
 ];
 
+const alertPoints = [
+  {
+    title: "Right when it matters",
+    body: "He doesn't have to go looking for the news, it comes to him.",
+  },
+  {
+    title: "Relevant to him",
+    body: "It's about a stock he's actually invested in, not whatever is trending that day.",
+  },
+  {
+    title: "One tap to the why",
+    body: "No scrolling through 30-second videos to find out what happened.",
+  },
+];
+
+const decisionPoints = [
+  {
+    title: "Everything in one place",
+    body: "If he wants to rebalance, he can buy, sell, or swap right from the report.",
+  },
+  {
+    title: "No pressure to act",
+    body: "Closing the report is just as easy, because not every drop needs a reaction.",
+  },
+];
+
+/** Short headlines, each with a line or two under it. */
+function Points({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <>
+      {items.map(({ title, body }) => (
+        <div key={title}>
+          <h5 className="text-[18px] font-semibold leading-snug text-ink md:text-[20px]">
+            {title}
+          </h5>
+          <p className="mt-2 text-[16px] leading-[1.7] md:text-[17px]">
+            {body}
+          </p>
+        </div>
+      ))}
+    </>
+  );
+}
+
 /** One moment in the use case: the screen on the left, the story beside it. */
 function UseCaseStep({
   title,
@@ -123,13 +167,7 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
         Design and prototype an AI system that reimagines a legacy workflow or
         business process from scratch, enabling humans to do more, faster, and
         at higher quality than before, while clearly defining where human
-        judgment is essential. Wealthsimple&apos;s mission of making investing
-        more accessible has changed the fintech industry, which now focuses on
-        usability and simple processes. Today, investing is something everyone
-        can start, no matter their age, occupation, or nationality, and
-        it&apos;s time to see how we can take this goal to the next stage. Now
-        that investing has been made simple, it&apos;s time to dig deeper and
-        make other branches of wealth simple as well.
+        judgment is essential.
       </p>
     ),
     customMedia: (
@@ -236,6 +274,7 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
               &ldquo;Duolingo down 14% today. Read report &amp; impact on your
               portfolio.&rdquo;
             </CaseStudyCallout>
+            <Points items={alertPoints} />
           </UseCaseStep>
 
           <UseCaseStep title="He opens the report" names={["report"]}>
@@ -243,20 +282,15 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
               AI pulls and aggregates all available information into a brief
               report, breaking down:
             </p>
-            {reportFindings.map(({ title, body }) => (
-              <div key={title}>
-                <h5 className="text-[18px] font-semibold leading-snug text-ink md:text-[20px]">
-                  {title}
-                </h5>
-                <p className="mt-2 text-[16px] leading-[1.7] md:text-[17px]">
-                  {body}
-                </p>
-              </div>
-            ))}
+            <Points items={reportFindings} />
           </UseCaseStep>
 
           <CascadeItem>
             <PhoneScreens names={["what-happened", "why", "bottom-line"]} />
+            <p className="mt-8">
+              Each section is short and digestible, and he can expand the parts
+              he wants to know more about.
+            </p>
           </CascadeItem>
 
           <CascadeItem>
@@ -288,12 +322,40 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
               <li>Rebalance his portfolio</li>
               <li>Close the report</li>
             </ol>
+            <Points items={decisionPoints} />
             <CaseStudyCallout>
               Humans will always be the final decision-makers, deciding when a
               rebalance is necessary after digesting the information.
             </CaseStudyCallout>
           </UseCaseStep>
         </div>
+      </>
+    ),
+  },
+  {
+    id: "takeaways",
+    title: "Takeaways",
+    hasPlaceholder: false,
+    content: (
+      <>
+        <p>
+          Wealthsimple&apos;s mission of making investing more accessible has
+          changed the fintech industry, which now focuses on usability and
+          simple processes. Today, investing is something everyone can start, no
+          matter their age, occupation, or nationality, and it&apos;s time to
+          see how we can take this goal to the next stage.
+        </p>
+        <p>
+          Live Reports is my take on what that next stage could look like.
+          Research doesn&apos;t have to be a long read or a 30-second video, it
+          just has to be clear, trustworthy, and there when the news hits. AI
+          can do the heavy lifting of pulling everything together, but what
+          happens with your money should always be your call.
+        </p>
+        <CaseStudyCallout>
+          Now that investing has been made simple, it&apos;s time to dig deeper
+          and make other branches of wealth simple as well.
+        </CaseStudyCallout>
       </>
     ),
   },
