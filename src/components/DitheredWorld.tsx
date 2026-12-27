@@ -2,53 +2,71 @@
 
 import { useEffect, useRef } from "react";
 import { travels } from "@/data/travels";
-import { mountDither, waves } from "@/lib/dither";
+import { mountDither, waves, type Rgb } from "@/lib/dither";
 import { projectToMap, WORLD_ASPECT } from "@/lib/world-projection";
 
-const LAND = "/about/world-land.png";
+const LAND_IMAGE = "/about/world-land.png";
 
 /** Wave size and drift, in blocks and blocks per second. */
 const WAVE_BLOCKS = 34;
 const DRIFT = 3.2;
 
-/** Tone per block: sea and visited places are 0, their outlines 1. */
-const LAND_TONE = 0.5;
+/** Muted colours for the visited places, in the order of `travels`. */
+const PLACE_COLORS: Rgb[] = [
+  [178, 112, 98], // clay
+  [98, 131, 158], // slate blue
+  [188, 148, 82], // ochre
+  [142, 115, 156], // mauve
+  [112, 142, 104], // sage
+  [184, 124, 74], // terracotta
+];
 
-/** Shrinks the land to one value per block and cuts out the visited places. */
-function mapTones(land: HTMLImageElement, cols: number, rows: number) {
+const SEA = 0;
+const LAND = 1;
+/** Blocks from here up belong to the visited place at `value - PLACE`. */
+const PLACE = 2;
+
+/** Shrinks the land to one value per block and marks the visited places. */
+function mapBlocks(land: HTMLImageElement, cols: number, rows: number) {
   const source = document.createElement("canvas");
   source.width = cols;
   source.height = rows;
   const ctx = source.getContext("2d", { willReadFrequently: true });
-  const tones = new Float32Array(cols * rows);
-  if (!ctx) return tones;
+  const blocks = new Uint8Array(cols * rows);
+  if (!ctx) return blocks;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(land, 0, 0, cols, rows);
   const { data } = ctx.getImageData(0, 0, cols, rows);
-  for (let i = 0; i < tones.length; i++) {
-    tones[i] = data[i * 4 + 3] > 110 ? LAND_TONE : 0;
+  for (let i = 0; i < blocks.length; i++) {
+    blocks[i] = data[i * 4 + 3] > 110 ? LAND : SEA;
   }
 
-  const hole = Math.max(1.5, Math.min(2.6, cols / 88));
-  for (const { lat, lng } of travels) {
+  const radius = Math.max(2.3, Math.min(5, cols / 46));
+  const places = travels.map(({ lat, lng }) => {
     const { x, y } = projectToMap(lat, lng);
-    const cx = Math.floor(x * cols);
-    const cy = Math.floor(y * rows);
-    const reach = Math.ceil(hole) + 1;
-    for (let by = cy - reach; by <= cy + reach; by++) {
-      for (let bx = cx - reach; bx <= cx + reach; bx++) {
-        if (bx < 0 || by < 0 || bx >= cols || by >= rows) continue;
-        const distance = Math.hypot(bx - cx, by - cy);
-        // The outline keeps places on a coast from melting into the sea.
-        if (distance <= hole) tones[by * cols + bx] = 0;
-        else if (distance <= hole + 1) tones[by * cols + bx] = 1;
-      }
+    return { x: Math.floor(x * cols), y: Math.floor(y * rows) };
+  });
+  // Colour the land around each place, split halfway where two are close.
+  for (let by = 0; by < rows; by++) {
+    for (let bx = 0; bx < cols; bx++) {
+      if (blocks[by * cols + bx] !== LAND) continue;
+      let nearest = radius;
+      places.forEach((place, index) => {
+        const distance = Math.hypot(bx - place.x, by - place.y);
+        if (distance > nearest) return;
+        nearest = distance;
+        blocks[by * cols + bx] = PLACE + index;
+      });
     }
   }
-  return tones;
+  // Small islands can round down to sea, so always mark the place itself.
+  places.forEach((place, index) => {
+    blocks[place.y * cols + place.x] = PLACE + index;
+  });
+  return blocks;
 }
 
-/** World map in drifting, dithered noise, with visited places left blank. */
+/** World map in drifting, dithered noise, with visited places in colour. */
 export default function DitheredWorld() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -59,7 +77,7 @@ export default function DitheredWorld() {
 
     const land = new Image();
     land.onload = () => {
-      let tones = new Float32Array();
+      let blocks = new Uint8Array();
       let cols = 0;
       let rows = 0;
 
@@ -69,15 +87,23 @@ export default function DitheredWorld() {
           if (wide !== cols) {
             cols = wide;
             rows = Math.round(cols / WORLD_ASPECT);
-            tones = mapTones(land, cols, rows);
+            blocks = mapBlocks(land, cols, rows);
           }
-          const tone = by < rows ? tones[by * cols + bx] : 0;
-          if (tone !== LAND_TONE) return tone * 2;
+          const block = by < rows ? blocks[by * cols + bx] : SEA;
+          if (block === SEA) return 0;
           const x = bx / WAVE_BLOCKS;
           const y = by / WAVE_BLOCKS;
           const drift = (seconds * DRIFT) / WAVE_BLOCKS;
           const warp = waves(x - drift, y - drift);
-          return 0.22 + 0.7 * waves(x + warp, y + warp);
+          const tone = 0.7 * waves(x + warp, y + warp);
+          // Places are denser, so their colour reads against the land.
+          return (block === LAND ? 0.22 : 0.5) + tone;
+        },
+        tint: (bx, by) => {
+          const place = blocks[by * cols + bx] - PLACE;
+          return place >= 0
+            ? PLACE_COLORS[place % PLACE_COLORS.length]
+            : undefined;
         },
         floor: 0.16,
         isVisible: () => {
@@ -86,7 +112,7 @@ export default function DitheredWorld() {
         },
       });
     };
-    land.src = LAND;
+    land.src = LAND_IMAGE;
 
     return () => {
       land.onload = null;

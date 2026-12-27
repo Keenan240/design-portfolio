@@ -60,9 +60,13 @@ export function waves(x: number, y: number) {
   );
 }
 
+export type Rgb = readonly [red: number, green: number, blue: number];
+
 interface DitherOptions {
   /** Share of dots to fill in a block, 0 to 1. Zero or less leaves it empty. */
   ink: (bx: number, by: number, seconds: number, blocksWide: number) => number;
+  /** Dot colour for a block, where it differs from the text colour. */
+  tint?: (bx: number, by: number) => Rgb | undefined;
   /** Lowest share left in filled blocks when the pointer thins them out. */
   floor?: number;
   /** Fixed height in blocks. Defaults to the parent's height. */
@@ -77,15 +81,15 @@ interface DitherOptions {
  */
 export function mountDither(
   canvas: HTMLCanvasElement,
-  { ink, floor = 0, blocksHigh, isVisible }: DitherOptions
+  { ink, tint, floor = 0, blocksHigh, isVisible }: DitherOptions
 ) {
   const wrapper = canvas.parentElement;
   const ctx = canvas.getContext("2d");
   if (!wrapper || !ctx) return () => {};
 
-  const [red, green, blue] = (
+  const textColor = (
     getComputedStyle(canvas).color.match(/[\d.]+/g) ?? ["0", "0", "0"]
-  ).map(Number);
+  ).map(Number) as unknown as Rgb;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: -1e4, y: -1e4 };
   let image = ctx.createImageData(1, 1);
@@ -110,6 +114,7 @@ export function mountDither(
         const near = 1 - Math.hypot(bx - px, by - py) / POINTER_RADIUS_BLOCKS;
         if (near > 0) share -= 0.6 * fade(near);
         share = Math.max(share, floor);
+        const [red, green, blue] = tint?.(bx, by) ?? textColor;
 
         for (let j = 0; j < DOTS_PER_BLOCK; j++) {
           for (let i = 0; i < DOTS_PER_BLOCK; i++) {
