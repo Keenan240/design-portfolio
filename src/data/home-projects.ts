@@ -90,6 +90,23 @@ export const homeProjects: HomeProject[] = [
     },
   },
   {
+    project: findProject("wealthsimple-live-reports"),
+    name: "Wealthsimple Live Reports",
+    status: "Concept 2026",
+    column: "left",
+    pill: {
+      text: "Stock research without the hype",
+      background: "#333333",
+      color: "#FFFFFF",
+    },
+    media: {
+      type: "image",
+      src: "/home/wealthsimple.jpg",
+      width: 860,
+      height: 550,
+    },
+  },
+  {
     project: findProject("trax"),
     name: "Trax",
     status: "Concept 2026",
@@ -104,24 +121,6 @@ export const homeProjects: HomeProject[] = [
       src: "/home/trax.jpg",
       width: 860,
       height: 550,
-    },
-  },
-  {
-    project: findProject("nucleus"),
-    name: "Nucleus",
-    status: "Launched 2025",
-    column: "left",
-    pill: {
-      text: "Less organizing, more studying",
-      background: "#9F78E6",
-      color: "#FFFFFF",
-    },
-    media: {
-      type: "video",
-      src: "/home/nucleus.mp4",
-      poster: "/home/nucleus.jpg",
-      width: 860,
-      height: 700,
     },
   },
   {
@@ -142,20 +141,21 @@ export const homeProjects: HomeProject[] = [
     },
   },
   {
-    project: findProject("wealthsimple-live-reports"),
-    name: "Wealthsimple Live Reports",
-    status: "Concept 2026",
+    project: findProject("nucleus"),
+    name: "Nucleus",
+    status: "Launched 2025",
     column: "left",
     pill: {
-      text: "Stock research without the hype",
-      background: "#C08A2E",
+      text: "Less organizing, more studying",
+      background: "#9F78E6",
       color: "#FFFFFF",
     },
     media: {
-      type: "image",
-      src: "/home/wealthsimple.jpg",
+      type: "video",
+      src: "/home/nucleus.mp4",
+      poster: "/home/nucleus.jpg",
       width: 860,
-      height: 550,
+      height: 700,
     },
   },
 ];

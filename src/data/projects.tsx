@@ -252,7 +252,7 @@ export const projects: Project[] = [
     id: "wealthsimple-live-reports",
     title: "Wealthsimple Live Reports",
     heroTitle: "Take action when news hits",
-    hoverAccent: "#C08A2E",
+    hoverAccent: "#333333",
     portfolioCategory: "side",
     image: "/home/wealthsimple.jpg",
     link: "/case-study/wealthsimple-live-reports",
