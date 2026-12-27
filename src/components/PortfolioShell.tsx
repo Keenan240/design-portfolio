@@ -11,6 +11,7 @@ import {
   MailIcon,
 } from "@/components/ContactIcons";
 import SiteFooter from "@/components/SiteFooter";
+import DitheredCorners from "@/components/DitheredCorners";
 import { useTheme } from "@/lib/theme";
 import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
@@ -70,6 +71,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
       <div
         className={`relative z-10 transition-colors duration-300 ${pageSurface}`}
       >
+        <DitheredCorners />
         <div
           className={`mx-auto max-w-[1264px] px-5 transition-colors duration-300 md:grid md:min-h-screen md:grid-cols-[210px_minmax(0,832px)] md:justify-between md:gap-x-8 md:px-12 lg:gap-x-12 min-[1264px]:border-x min-[1264px]:px-[47px] ${
             isDark
@@ -78,7 +80,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
           }`}
         >
           <motion.aside
-            className="flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
+            className="relative z-[1] flex flex-col pb-10 pt-10 text-[14px] font-medium leading-5 md:sticky md:top-0 md:h-screen md:pb-[88px] md:pt-14"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
@@ -136,7 +138,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             </ul>
           </motion.aside>
 
-          <div className="min-w-0 pb-16 md:pb-[110px] md:pt-14">
+          <div className="relative z-[1] min-w-0 pb-16 md:pb-[110px] md:pt-14">
             <AnimatePresence mode="wait">
               <motion.div
                 key={pathname}

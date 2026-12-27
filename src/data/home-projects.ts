@@ -22,7 +22,7 @@ export const homeProjects: HomeProject[] = [
     status: "Releasing 2027",
     pill: {
       text: "Location-based Security",
-      background: "#B4555A",
+      background: "#D0343C",
       color: "#FFFFFF",
     },
   },
@@ -32,7 +32,7 @@ export const homeProjects: HomeProject[] = [
     status: "Concept 2026",
     pill: {
       text: "Faster building code search",
-      background: "#CBD4A6",
+      background: "#CFE86B",
       color: "#2A2A2A",
     },
   },
@@ -42,7 +42,7 @@ export const homeProjects: HomeProject[] = [
     status: "Concept 2026",
     pill: {
       text: "Group travel made simple",
-      background: "#5A7A93",
+      background: "#2F7FB8",
       color: "#FFFFFF",
     },
   },
@@ -52,7 +52,7 @@ export const homeProjects: HomeProject[] = [
     status: "Shipped 2026",
     pill: {
       text: "Open link",
-      background: "#5870A6",
+      background: "#2F5FD0",
       color: "#FFFFFF",
     },
   },
@@ -62,7 +62,7 @@ export const homeProjects: HomeProject[] = [
     status: "Launched 2025",
     pill: {
       text: "Less organizing, more studying",
-      background: "#7B66A6",
+      background: "#7A4BD6",
       color: "#FFFFFF",
     },
   },
