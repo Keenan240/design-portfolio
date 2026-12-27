@@ -2,6 +2,7 @@
 
 import ExperienceList from "@/components/ExperienceList";
 import WorldMap from "@/components/WorldMap";
+import FadeImage from "@/components/FadeImage";
 import FadeIn from "@/components/FadeIn";
 import { experience, sideStuff } from "@/data/experience";
 import { blurInStep, CONTENT_STEP } from "@/lib/blur-in";
@@ -31,7 +32,7 @@ export default function About() {
             className="blur-in relative aspect-[4/3] overflow-hidden bg-[#F5F5F5]"
             style={blurInStep(CONTENT_STEP + index)}
           >
-            <img
+            <FadeImage
               src={photo.src}
               alt={photo.alt}
               className="h-full w-full object-cover"

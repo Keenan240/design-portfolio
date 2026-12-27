@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 
-const STEP_MS = 60;
+const STEP_MS = 110;
 /** Later steps share a delay, so a long gallery doesn't keep visitors waiting. */
-const MAX_STEP = 12;
+const MAX_STEP = 9;
 
 /** Place in the page's entrance: pair with the `blur-in` class. */
 export function blurInStep(step: number): CSSProperties {

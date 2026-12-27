@@ -1,5 +1,6 @@
 "use client";
 
+import FadeImage from "@/components/FadeImage";
 import { useTheme } from "@/lib/theme";
 import { sideStuffItems } from "@/data/side-stuff";
 import { blurInStep, CONTENT_STEP } from "@/lib/blur-in";
@@ -31,7 +32,7 @@ export default function SideStuffPage() {
 
       <div className="mt-10 columns-2 gap-3 lg:columns-3 lg:gap-4">
         {sideStuffItems.map((item, index) => (
-          <img
+          <FadeImage
             key={item.src}
             src={item.src}
             alt={item.alt}

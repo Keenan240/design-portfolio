@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
+import FadeImage, { mediaFadeClass } from "@/components/FadeImage";
 import type { HomeCardMedia, HomeProject } from "@/data/home-projects";
 import { isCaseStudyLocked, isPasscodeGated } from "@/lib/case-study";
 import { useTheme } from "@/lib/theme";
@@ -13,6 +14,8 @@ import { readPasscodeUnlock } from "@/lib/passcode";
 function CardMedia({ media }: { media: HomeCardMedia }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const poster = media.type === "video" ? media.poster : null;
   const cover = "absolute inset-0 h-full w-full object-cover";
 
   useEffect(() => {
@@ -21,14 +24,25 @@ function CardMedia({ media }: { media: HomeCardMedia }) {
     if (!reduceMotion) videoRef.current?.play().catch(() => {});
   }, [reduceMotion]);
 
+  useEffect(() => {
+    if (!poster) return;
+    // Videos don't report their poster loading, so load it alongside.
+    const image = new Image();
+    image.onload = image.onerror = () => setPosterLoaded(true);
+    image.src = poster;
+    return () => {
+      image.onload = image.onerror = null;
+    };
+  }, [poster]);
+
   if (media.type === "image") {
-    return <img src={media.src} alt="" className={cover} />;
+    return <FadeImage src={media.src} className={cover} />;
   }
 
   return (
     <video
       ref={videoRef}
-      className={cover}
+      className={`${cover} ${mediaFadeClass(posterLoaded)}`}
       src={media.src}
       poster={media.poster}
       muted
@@ -62,12 +76,17 @@ export default function ProjectCard({
       <span
         data-artwork
         className={`relative block overflow-hidden ${
-          isDark ? "bg-[#2A2A2A]" : "bg-[#D9D9D9]"
+          isDark ? "bg-[#2A2A2A]" : "bg-white"
         }`}
         style={{
           aspectRatio: media ? `${media.width} / ${media.height}` : "430 / 275",
         }}
       >
+        {/* The project's colour holds the space until the artwork is in. */}
+        <span
+          className="absolute inset-0 opacity-30"
+          style={{ backgroundColor: pill.background }}
+        />
         {media && <CardMedia media={media} />}
         {/* Over the artwork, so the stroke darkens the artwork's own edge. */}
         <span
