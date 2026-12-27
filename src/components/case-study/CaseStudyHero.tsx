@@ -93,22 +93,10 @@ export default function CaseStudyHero({
             transition={{ duration: 0.5, delay: 0.05 }}
             whileHover={{ scale: 1.01 }}
             className={`group w-full overflow-hidden ${surfaceClass} ${
-              isPhoneOverviewVideo
-                ? "relative min-h-[560px]"
-                : project.heroCover
-                  ? ""
-                  : "min-h-[360px]"
+              isPhoneOverviewVideo ? "relative min-h-[560px]" : "min-h-[360px]"
             }`}
           >
-            {project.heroCover ? (
-              <img
-                src={project.heroCover.src}
-                width={project.heroCover.width}
-                height={project.heroCover.height}
-                alt={`${project.title} cover`}
-                className="block h-auto w-full"
-              />
-            ) : isPhoneOverviewVideo ? (
+            {isPhoneOverviewVideo ? (
               <div className="flex h-full min-h-[560px] w-full items-center justify-center px-[60px] py-[64px]">
                 <div className="w-[230px] max-w-full overflow-hidden rounded-[40px] transition-transform duration-300 group-hover:scale-[0.97]">
                   <video

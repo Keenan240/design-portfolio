@@ -11,6 +11,36 @@ function Placeholder({ label }: { label: string }) {
   );
 }
 
+const hypeImages = [
+  {
+    src: "/case-study/wealthsimple-five-stocks.jpg",
+    alt: "Short-form video captioned 5 Stocks to Get Rich!",
+  },
+  {
+    src: "/case-study/wealthsimple-reddit-post.png",
+    alt: "Reddit post on r/wallstreetbets listing the community's top 10 stocks for 2026",
+  },
+  {
+    src: "/case-study/wealthsimple-three-stocks.jpg",
+    alt: "Short-form video of a stock chart captioned 3 stocks to watch right now!",
+  },
+];
+
+const solutionSteps = [
+  {
+    title: "Aggregate information",
+    body: "Specifically relevant to the stocks investors are monitoring or invested in.",
+  },
+  {
+    title: "Present insights",
+    body: "In a way that reduces reliance on short-form content and hype-driven sources.",
+  },
+  {
+    title: "Guide investors",
+    body: "With actionable steps to respond effectively to market news.",
+  },
+];
+
 const listClass = "list-disc space-y-2 pl-6";
 
 export const wealthsimpleCaseStudySections: CaseStudySection[] = [
@@ -51,34 +81,34 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
         <p>
           With trading more accessible than ever, investors face a growing
           demand for knowledge to understand which investments are likely to
-          perform best and grow their money. Every investor&apos;s goal is to
-          identify stocks with the strongest potential and, as is common with
-          any question today, they turn to research to find answers.
-        </p>
-        <p>
-          However, the way people consume content has changed dramatically.
-          Research is no longer limited to reading articles; it now includes
-          watching videos and, increasingly, short-form content. Platforms like
+          grow their money. As is common with any question today, they turn to
+          research, but research is no longer limited to reading articles.
           TikTok, YouTube Shorts, and Instagram Reels have created a boom in
           bite-sized financial information, where investors learn about stocks
-          through quick, snappy 30-second videos rather than long-form analysis.
+          through quick, snappy 30-second videos.
         </p>
         <p>
-          While this is an evolution of research, it also introduces a serious
-          problem: much of this content is driven by hype, memes, or creators
-          looking to profit, turning trading into something closer to gambling.
-          The signal-to-noise ratio is low, and investors can be easily misled.
-        </p>
-        <p>
-          To address this, the way financial information is delivered needs to
-          evolve. Research must become more digestible and trustworthy, enabling
-          investors to make informed decisions without being overwhelmed or
-          manipulated. Investing is ready for a new stage, one where knowledge,
-          not hype, drives action.
+          This introduces a serious problem: much of this content is driven by
+          hype, memes, or creators looking to profit, turning trading into
+          something closer to gambling, and investors can be easily misled.
+          Research must become more digestible and trustworthy. Investing is
+          ready for a new stage, one where knowledge, not hype, drives action.
         </p>
       </>
     ),
-    customMedia: <Placeholder label="Problem space" />,
+    // Three 26% images leave four 5.5% gaps, so the padding matches them.
+    customMedia: (
+      <div className="flex w-full justify-evenly bg-[#F5F5F5] py-[5.5%]">
+        {hypeImages.map(({ src, alt }) => (
+          <img
+            key={src}
+            src={src}
+            alt={alt}
+            className="block aspect-[9/16] w-[26%] rounded-[8px] object-cover md:rounded-[16px]"
+          />
+        ))}
+      </div>
+    ),
   },
   {
     id: "solution",
@@ -90,20 +120,16 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
           focused on replacing the legacy research flow for rebalancing
           portfolios. It should:
         </p>
-        <ul className={listClass}>
-          <li>
-            Aggregate information that is specifically relevant to the stocks
-            investors are monitoring or invested in
-          </li>
-          <li>
-            Present insights in a way that reduces reliance on short-form
-            content and hype-driven sources
-          </li>
-          <li>
-            Guide investors with actionable steps to respond effectively to
-            market news
-          </li>
-        </ul>
+        <div className="flex flex-col gap-5 py-5 md:flex-row">
+          {solutionSteps.map(({ title, body }) => (
+            <div key={title} className="flex-1 bg-[#f5f5f5] px-6 py-6">
+              <h3 className="text-[17px] font-semibold text-ink">{title}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-[#9A9A9A]">
+                {body}
+              </p>
+            </div>
+          ))}
+        </div>
         <p>
           AI is required to pull and aggregate all available information, and to
           set the scale for actions depending on investor risk.
