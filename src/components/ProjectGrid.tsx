@@ -66,7 +66,7 @@ export default function ProjectGrid() {
     <>
       <section
         aria-label="Projects"
-        className="grid gap-x-4 gap-y-8 lg:grid-cols-2"
+        className="grid gap-x-4 gap-y-8"
       >
         {homeProjects.map((item) => (
           <div
