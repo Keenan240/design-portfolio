@@ -3,11 +3,46 @@
 import { useState, type HTMLAttributes } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { HomeProject } from "@/data/home-projects";
+import { useReducedMotion } from "framer-motion";
+import type { HomeCardMedia, HomeProject } from "@/data/home-projects";
 import { isCaseStudyLocked, isPasscodeGated } from "@/lib/case-study";
 import { useTheme } from "@/lib/theme";
 import PasscodeGate from "@/components/case-study/PasscodeGate";
 import { readPasscodeUnlock } from "@/lib/passcode";
+
+function CardMedia({ media }: { media: HomeCardMedia }) {
+  const reduceMotion = useReducedMotion();
+  const cover = "absolute inset-0 h-full w-full object-cover";
+
+  if (media.type === "video") {
+    return (
+      <video
+        // Remount when the motion preference resolves so autoplay follows it.
+        key={reduceMotion ? "still" : "playing"}
+        className={cover}
+        src={media.src}
+        poster={media.poster}
+        autoPlay={!reduceMotion}
+        muted
+        loop
+        playsInline
+        preload={reduceMotion ? "none" : "auto"}
+        aria-hidden
+      />
+    );
+  }
+
+  return (
+    <>
+      <img src={media.background} alt="" className={cover} />
+      <img
+        src={media.logo}
+        alt=""
+        className="absolute left-1/2 top-1/2 w-[20.2%] -translate-x-1/2 -translate-y-1/2"
+      />
+    </>
+  );
+}
 
 interface ProjectCardProps extends Pick<
   HTMLAttributes<HTMLElement>,
@@ -21,21 +56,22 @@ export default function ProjectCard({
   onClick,
   ...pointerHandlers
 }: ProjectCardProps) {
-  const { project, name, status, pill } = item;
+  const { project, name, status, pill, media } = item;
   const { isDark } = useTheme();
   const router = useRouter();
   const [passcodeOpen, setPasscodeOpen] = useState(false);
 
   const body = (
     <>
-      {/* Grey placeholder until each project's artwork is designed. */}
       <span
-        className={`block aspect-[430/275] border-[0.5px] ${
+        className={`relative block aspect-[430/275] overflow-hidden border-[0.5px] ${
           isDark
             ? "border-white/10 bg-[#2A2A2A]"
             : "border-black/10 bg-[#D9D9D9]"
         }`}
-      />
+      >
+        {media && <CardMedia media={media} />}
+      </span>
       <span
         className={`mt-[10px] block text-[14px] font-medium leading-5 ${
           isDark ? "text-white" : "text-ink"

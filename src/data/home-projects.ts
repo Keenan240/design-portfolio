@@ -1,11 +1,18 @@
 import { projects, type Project } from "@/data/projects";
 
+export type HomeCardMedia =
+  /** White logo over a background image. */
+  | { type: "logo"; background: string; logo: string }
+  | { type: "video"; src: string; poster: string };
+
 export interface HomeProject {
   project: Project;
   name: string;
   status: string;
   /** One-liner and colours for the pill that replaces the cursor on hover. */
   pill: { text: string; background: string; color: string };
+  /** Card artwork. Cards without any show a grey placeholder. */
+  media?: HomeCardMedia;
 }
 
 function findProject(id: string): Project {
@@ -24,6 +31,11 @@ export const homeProjects: HomeProject[] = [
       text: "Location-based Security",
       background: "#D0343C",
       color: "#FFFFFF",
+    },
+    media: {
+      type: "logo",
+      background: "/home/scotia-background.jpg",
+      logo: "/home/flying-s.svg",
     },
   },
   {
