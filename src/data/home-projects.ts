@@ -75,10 +75,9 @@ export const homeProjects: HomeProject[] = [
     project: findProject("trevo"),
     name: "Trevo",
     status: "Concept 2026",
-    touchStatus: "Coming soon",
     column: "right",
     pill: {
-      text: "Coming soon",
+      text: "Group travel made simple",
       background: "#3F93CC",
       color: "#FFFFFF",
     },
