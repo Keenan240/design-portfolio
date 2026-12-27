@@ -108,7 +108,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
         <h3 className="text-[21px] font-semibold text-ink">
           Exchange students, not all travelers
         </h3>
-        <p className="mt-3">
+        <p className="!mt-4">
           Instead of designing for every kind of traveler, we started with university exchange
           students. They are one of the most travel-active Gen Z groups, and we could get in front
           of them quickly. Our campus alone sends 1,000+ students abroad each year and hosts 500+
@@ -136,7 +136,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
         <h3 className="mt-12 text-[21px] font-semibold text-ink">
           Two categories, each solving half the job
         </h3>
-        <p className="mt-3">
+        <p className="!mt-4">
           Looking at the market, tools clustered into planning products and memory products.
           Each was useful on its own and incomplete together.
         </p>
@@ -220,7 +220,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
 
         <div className="pt-12">
           <h3 className="text-[19px] font-semibold text-ink">Explore</h3>
-          <p className="mt-3">
+          <p className="mt-4">
             A collage of real trip photos that open into the structured itinerary behind them.
             Instead of saving an image and losing the context, you land inside the plan that made
             the trip work.
@@ -232,7 +232,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
 
         <div className="pt-12">
           <h3 className="text-[19px] font-semibold text-ink">Plan</h3>
-          <p className="mt-3">
+          <p className="mt-4">
             Collaborative itineraries a group can build from a template or from scratch. The goal
             was one shared source of truth instead of a pile of chats, screenshots, and
             half-updated spreadsheets.
@@ -244,7 +244,7 @@ export const trevoCaseStudySections: ProjectSection[] = [
 
         <div className="pt-12">
           <h3 className="text-[19px] font-semibold text-ink">Share</h3>
-          <p className="mt-3">
+          <p className="mt-4">
             Turn a finished plan into a live guide and publish it. The itinerary someone actually
             used becomes what the next traveler discovers in Explore. Loop closed.
           </p>

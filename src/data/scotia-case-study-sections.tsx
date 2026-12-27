@@ -120,7 +120,7 @@ export function KeyScreenAnalysis({
       <h3 className="text-[23px] md:text-[26px] font-semibold leading-tight text-ink">
         {title}
       </h3>
-      <div className="mt-10 grid grid-cols-1 items-start gap-8 md:mt-12 md:grid-cols-2 md:gap-10">
+      <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
         <div className="min-w-0">
           {media ?? <MediaFrame emptyHeight="h-[520px] md:h-[640px]" />}
         </div>
@@ -131,7 +131,7 @@ export function KeyScreenAnalysis({
                 <h4 className="text-[19px] font-semibold leading-snug text-ink">
                   {finding.headline}
                 </h4>
-                <p className="mt-3 text-[17px] leading-[1.7] text-[#9A9A9A]">
+                <p className="mt-4 text-[17px] leading-[1.7] text-[#9A9A9A]">
                   {finding.body}
                 </p>
               </div>

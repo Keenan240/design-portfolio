@@ -570,12 +570,12 @@ export const projects: Project[] = [
               <div className="min-w-0 bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end md:min-h-[260px] md:flex-1 items-center text-center">
                 <span className="text-[36px] mb-3">💯</span>
                 <h3 className="text-[21px] font-semibold text-[#7c3aed]">100+ Beta Users</h3>
-                <p className="text-[17px] text-[#9A9A9A] leading-relaxed mt-2">Active beta users testing the platform during initial rollout.</p>
+                <p className="text-[17px] text-[#9A9A9A] leading-relaxed mt-4">Active beta users testing the platform during initial rollout.</p>
               </div>
               <div className="min-w-0 bg-[#f5f5f5] px-8 py-10 flex flex-col justify-end md:min-h-[260px] md:flex-1 items-center text-center">
                 <span className="text-[36px] mb-3">🏆</span>
                 <h3 className="text-[21px] font-semibold text-[#7c3aed]">#1 Product</h3>
-                <p className="text-[17px] text-[#9A9A9A] leading-relaxed mt-2">Recognition at QTMA 2025 Winter Demo Day, selected from four teams.</p>
+                <p className="text-[17px] text-[#9A9A9A] leading-relaxed mt-4">Recognition at QTMA 2025 Winter Demo Day, selected from four teams.</p>
               </div>
             </div>
             <p>
@@ -595,7 +595,7 @@ export const projects: Project[] = [
             </div>
             <div className="mt-16 space-y-14">
               <div>
-                <h3 className="mb-3 text-[21px] font-semibold text-ink">
+                <h3 className="mb-4 text-[21px] font-semibold text-ink">
                   Finding product design
                 </h3>
                 <p>
@@ -608,7 +608,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[21px] font-semibold text-ink">
+                <h3 className="mb-4 text-[21px] font-semibold text-ink">
                   Learning by building
                 </h3>
                 <p>
@@ -620,7 +620,7 @@ export const projects: Project[] = [
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-[21px] font-semibold text-ink">
+                <h3 className="mb-4 text-[21px] font-semibold text-ink">
                   Reframing what design means
                 </h3>
                 <p>

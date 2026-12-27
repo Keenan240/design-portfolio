@@ -52,7 +52,7 @@ export default function CaseStudySection({
           initial={reveal.hidden}
           whileInView={reveal.shown()}
           viewport={{ once: true, margin: "-100px" }}
-          className={`mb-8 text-[26px] md:text-[30px] font-semibold leading-tight md:mb-10 ${titleClass}`}
+          className={`mb-6 text-[26px] md:text-[30px] font-semibold leading-tight ${titleClass}`}
         >
           {title}
         </motion.h2>

@@ -45,7 +45,7 @@ function TraxDecisionsAndScreensContent() {
     <>
       <div>
         <h3 className="text-[19px] font-semibold text-ink">Denser library cards</h3>
-        <p className="mt-3">
+        <p className="mt-4">
           The previous card layout used a lot of space, with only about six cards visible at once. By
           tightening card size and surfacing only essential metadata, the redesigned grid roughly doubles how
           many items fit in the same viewport.
@@ -88,7 +88,7 @@ function TraxDecisionsAndScreensContent() {
 
       <div className="pt-12">
         <h3 className="text-[19px] font-semibold text-ink">Filters &amp; quick access</h3>
-        <p className="mt-3">
+        <p className="mt-4">
           Filter panels and quick-access paths were redesigned so users can narrow results without losing
           where they are in the library.
         </p>
@@ -128,7 +128,7 @@ function TraxDecisionsAndScreensContent() {
 
       <div className="pt-12">
         <h3 className="text-[19px] font-semibold text-ink">Favourites</h3>
-        <p className="mt-3">
+        <p className="mt-4">
           There was no Favourites section in the Library before, so moving it from home-page Quick Links into the main library now makes saved codes easier to open while scanning other codes.
         </p>
       </div>
@@ -151,7 +151,7 @@ function TraxDecisionsAndScreensContent() {
 
       <div className="pt-12">
         <h3 className="text-[19px] font-semibold text-ink">Search HUD</h3>
-        <p className="mt-3">
+        <p className="mt-4">
           Search results were adjusted to reduce visual noise and make matches easier to compare against the
           previous, busier layout.
         </p>
@@ -182,7 +182,7 @@ function TraxDecisionsAndScreensContent() {
       <div className="pt-12">
         <h3 className="text-[19px] font-semibold text-ink">Final Design</h3>
       </div>
-      <p className="mt-3">
+      <p className="!mt-4">
         Together, these updates created a more modern Library UI that improves scanning, simplifies filtering,
         and makes key code references easier to access.
       </p>
@@ -209,7 +209,7 @@ export const traxCaseStudySections: ProjectSection[] = [
     content: (
       <>
         <h3 className="text-[21px] font-semibold text-ink">Creating a modern library experience</h3>
-        <p>
+        <p className="!mt-4">
           Across Canada, code access is often fragmented across sources that are not tuned to provincial by-laws and are delivered through outdated search flows or static PDFs instead of a centralized searchable library.
         </p>
         <p className="mt-6">
