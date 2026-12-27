@@ -12,6 +12,7 @@ import {
 } from "@/components/ContactIcons";
 import SiteFooter from "@/components/SiteFooter";
 import NavNote from "@/components/NavNote";
+import { handwriting } from "@/lib/fonts";
 import { useTheme } from "@/lib/theme";
 import { EMAIL, GITHUB, LINKEDIN, PAGES, RESUME } from "@/lib/links";
 
@@ -85,7 +86,9 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: smoothEase }}
           >
-            <h1 className={`text-[20px] leading-[26px] ${primaryText}`}>
+            <h1
+              className={`${handwriting.className} text-[32px] leading-[26px] ${primaryText}`}
+            >
               Keenan Yang
             </h1>
             <p className={`mt-1 min-[1216px]:whitespace-nowrap ${mutedText}`}>

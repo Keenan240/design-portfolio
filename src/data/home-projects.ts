@@ -48,7 +48,7 @@ export const homeProjects: HomeProject[] = [
     name: "Trevo",
     status: "Concept 2026",
     pill: {
-      text: "Group travel made simple",
+      text: "Coming soon",
       background: "#2F7FB8",
       color: "#FFFFFF",
     },

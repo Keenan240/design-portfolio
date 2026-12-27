@@ -1,9 +1,7 @@
 "use client";
 
-import { Nanum_Pen_Script } from "next/font/google";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-
-const handwriting = Nanum_Pen_Script({ weight: "400", subsets: ["latin"] });
+import { handwriting } from "@/lib/fonts";
 
 interface Note {
   text: string;
