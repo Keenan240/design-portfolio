@@ -146,12 +146,8 @@ const alertPoints = [
 
 const decisionPoints = [
   {
-    title: "Everything in one place",
-    body: "If he wants to rebalance, he can buy, sell, or swap right from the report.",
-  },
-  {
-    title: "No pressure to act",
-    body: "Closing the report is just as easy, because not every drop needs a reaction.",
+    title: "His call to make",
+    body: "If he wants to rebalance, he can buy, sell, or swap right from the report. Closing the report is just as easy, because not every drop needs a reaction.",
   },
 ];
 
