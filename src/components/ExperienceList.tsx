@@ -1,4 +1,5 @@
 import { ExperienceItem } from "@/data/experience";
+import { handwriting } from "@/lib/fonts";
 
 interface ExperienceListProps {
   title: string;
@@ -26,7 +27,7 @@ export default function ExperienceList({
       {/* Right-aligned block with gutter breathing room */}
       <div className="w-full max-w-[680px] md:ml-auto md:w-[min(680px,calc(100%-2rem))] md:pr-6 lg:pr-10 xl:pr-14">
         <div
-          className={`mb-6 hidden text-[14px] font-medium italic leading-5 md:mb-5 md:flex ${
+          className={`${handwriting.className} mb-5 hidden text-[22px] leading-5 md:flex ${
             isDark ? "text-[#ACACAC]" : "text-[#757575]"
           }`}
         >
