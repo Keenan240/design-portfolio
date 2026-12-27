@@ -1,9 +1,12 @@
+import type { ReactNode } from "react";
 import type { CaseStudySection } from "@/data/projects";
+import CascadeItem from "@/components/case-study/CascadeItem";
+import CaseStudyCallout from "@/components/case-study/CaseStudyCallout";
 
 /** Empty grey block. Swap in media later. */
 function Placeholder({ label }: { label: string }) {
   return (
-    <div className="relative h-[320px] w-full bg-[#F5F5F5] md:h-[380px]">
+    <div className="relative h-[320px] w-full bg-[#F5F5F5] md:h-[520px]">
       <span className="absolute inset-x-4 bottom-4 text-center text-[14px] font-semibold text-[#ACACAC]">
         {label}
       </span>
@@ -41,7 +44,52 @@ const solutionSteps = [
   },
 ];
 
-const listClass = "list-disc space-y-2 pl-6";
+const reportFindings = [
+  {
+    title: "What happened to Duolingo",
+    body: "The stock fell because Duolingo issued weaker-than-expected 2026 bookings and revenue guidance, disappointing investors even after strong recent results.",
+  },
+  {
+    title: "Why this is concerning",
+    body: "The company is shifting its strategy from near-term monetization to prioritizing user growth, which slows expected revenue and bookings compared with its prior high-growth mode. Analysts reacted by downgrading ratings and cutting price targets due to concerns about slower growth and reduced profitability.",
+  },
+  {
+    title: "What this means for his portfolio",
+    body: "Duolingo makes up 15% of his holdings, so the drop impacts his portfolio by about 2.1%.",
+  },
+];
+
+const keyMetrics = [
+  "Revenue and bookings growth",
+  "Forward guidance",
+  "Analyst ratings",
+  "Key operating metrics",
+];
+
+/** One moment in the use case: the screen on the left, the story beside it. */
+function UseCaseStep({
+  title,
+  screen,
+  children,
+}: {
+  title: string;
+  screen: string;
+  children: ReactNode;
+}) {
+  return (
+    <CascadeItem className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
+      <Placeholder label={screen} />
+      <div className="min-w-0 pt-1">
+        <h4 className="text-[22px] font-semibold leading-snug text-ink md:text-[24px]">
+          {title}
+        </h4>
+        <div className="mt-4 space-y-6 text-[17px] leading-[1.7] md:text-[18px]">
+          {children}
+        </div>
+      </div>
+    </CascadeItem>
+  );
+}
 
 export const wealthsimpleCaseStudySections: CaseStudySection[] = [
   {
@@ -113,6 +161,7 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
   {
     id: "solution",
     title: "Solution",
+    hasPlaceholder: false,
     content: (
       <>
         <p>
@@ -130,94 +179,89 @@ export const wealthsimpleCaseStudySections: CaseStudySection[] = [
             </div>
           ))}
         </div>
-        <p>
-          AI is required to pull and aggregate all available information, and to
-          set the scale for actions depending on investor risk.
-        </p>
-        <p>
-          Humans will always be the final decision-makers, deciding when a
-          rebalance is necessary after digesting the information.
-        </p>
+
+        <div className="!mt-20 md:!mt-28">
+          <CascadeItem>
+            <h3 className="text-[28px] font-semibold leading-tight text-ink md:text-[36px]">
+              Meet Keenan
+            </h3>
+            <p className="mt-6">
+              Let&apos;s look at Duolingo&apos;s recent performance after
+              earnings as an example of this solution. Keenan is an avid Duolingo
+              user and even has premium to learn Korean. He works as a software
+              developer and keeps up with daily tech news in his spare time.
+            </p>
+            <CaseStudyCallout className="mt-6">
+              He is a new investor with no financial knowledge, but because of
+              his exposure to tech, he decided to invest in MAG7 companies and
+              Duolingo.
+            </CaseStudyCallout>
+          </CascadeItem>
+        </div>
+
+        <div className="!mt-16 space-y-16 md:!mt-20 md:space-y-20">
+          <UseCaseStep title="Duolingo drops after earnings" screen="Notification">
+            <p>
+              After Duolingo&apos;s stock drops 14% following earnings, Keenan
+              receives a notification of significant market movement in his
+              Duolingo position:
+            </p>
+            <CaseStudyCallout>
+              &ldquo;Duolingo has dropped 14% in the last 24 hours. Read the
+              report here.&rdquo;
+            </CaseStudyCallout>
+          </UseCaseStep>
+
+          <UseCaseStep title="He opens the report" screen="Report">
+            <p>
+              AI pulls and aggregates all available information into a brief
+              report, breaking down:
+            </p>
+            {reportFindings.map(({ title, body }) => (
+              <div key={title}>
+                <h5 className="text-[18px] font-semibold leading-snug text-ink md:text-[20px]">
+                  {title}
+                </h5>
+                <p className="mt-2 text-[16px] leading-[1.7] md:text-[17px]">
+                  {body}
+                </p>
+              </div>
+            ))}
+          </UseCaseStep>
+
+          <CascadeItem>
+            <p>
+              He&apos;s also given a summary of changes in Duolingo&apos;s key
+              metrics:
+            </p>
+            <ul className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
+              {keyMetrics.map((metric) => (
+                <li
+                  key={metric}
+                  className="bg-[#f5f5f5] px-5 py-6 text-[16px] font-semibold leading-snug text-ink md:text-[17px]"
+                >
+                  {metric}
+                </li>
+              ))}
+            </ul>
+          </CascadeItem>
+
+          <UseCaseStep title="He decides what to do" screen="Rebalance portfolio">
+            <p>
+              AI sets the scale for actions depending on his investor risk, and
+              he has the option to either:
+            </p>
+            <ol className="list-decimal space-y-2 pl-6 font-semibold text-ink">
+              <li>Rebalance his portfolio</li>
+              <li>Close the report</li>
+            </ol>
+            <CaseStudyCallout>
+              Humans will always be the final decision-makers, deciding when a
+              rebalance is necessary after digesting the information.
+            </CaseStudyCallout>
+          </UseCaseStep>
+        </div>
       </>
     ),
-    customMedia: <Placeholder label="Solution" />,
-  },
-  {
-    id: "use-case-1",
-    title: "Use Case #1",
-    hasPlaceholder: false,
-    content: (
-      <>
-        <p>
-          Let&apos;s look at Duolingo&apos;s recent performance after earnings
-          as an example of this solution.
-        </p>
-        <p>
-          Meet Keenan. He is an avid Duolingo user and even has premium to learn
-          Korean. He works as a software developer and keeps up with daily tech
-          news in his spare time. He is a new investor with no financial
-          knowledge, but because of his exposure to tech, he decided to invest
-          in MAG7 companies and Duolingo.
-        </p>
-        <p>
-          After Duolingo&apos;s stock drops 14% following earnings, Keenan
-          receives a notification of significant market movement in his Duolingo
-          position:
-        </p>
-        <ul className={listClass}>
-          <li>
-            &ldquo;Duolingo has dropped 14% in the last 24 hours. Read the
-            report here.&rdquo;
-          </li>
-        </ul>
-        <div className="py-5">
-          <Placeholder label="Notification" />
-        </div>
-        <p>He opens Wealthsimple, where a report appears breaking down:</p>
-        <ul className={listClass}>
-          <li>What happened to Duolingo</li>
-          <li>Why this is concerning</li>
-          <li>
-            What this means for{" "}
-            <strong className="font-semibold text-ink">his portfolio</strong>
-          </li>
-        </ul>
-        <p>He reads the brief report and understands:</p>
-        <ul className={listClass}>
-          <li>
-            The stock fell because Duolingo issued weaker-than-expected 2026
-            bookings and revenue guidance, disappointing investors even after
-            strong recent results.
-          </li>
-          <li>
-            The company is shifting its strategy from near-term monetization to
-            prioritizing user growth, which slows expected revenue and bookings
-            compared with its prior high-growth mode.
-          </li>
-          <li>
-            Analysts reacted by downgrading ratings and cutting price targets
-            due to concerns about slower growth and reduced profitability.
-          </li>
-        </ul>
-        <p>
-          He&apos;s given a summary of changes in Duolingo&apos;s key metrics:
-        </p>
-        <ul className={listClass}>
-          <li>Revenue and bookings growth</li>
-          <li>Forward guidance</li>
-          <li>Analyst ratings</li>
-          <li>Key operating metrics</li>
-        </ul>
-        <div className="py-5">
-          <Placeholder label="Report" />
-        </div>
-        <p>And finally, he has the option to either:</p>
-        <ol className="list-decimal space-y-2 pl-6 font-semibold text-ink">
-          <li>Rebalance his portfolio</li>
-          <li>Close the report</li>
-        </ol>
-      </>
-    ),
-    customMedia: <Placeholder label="Rebalance portfolio" />,
   },
 ];
