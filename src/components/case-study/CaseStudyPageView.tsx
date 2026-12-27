@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { Project } from "@/data/projects";
+import DitheredSkyline from "@/components/DitheredSkyline";
 import CaseStudyContent from "@/components/case-study/CaseStudyContent";
 import { useTheme } from "@/lib/theme";
 
@@ -195,6 +196,9 @@ export default function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
       >
         <CaseStudyContent project={project} theme={theme} compact />
       </motion.div>
+
+      <DitheredSkyline className={primaryText} />
+      <div className={`h-1 ${isDark ? "bg-white" : "bg-ink"}`} />
     </div>
   );
 }

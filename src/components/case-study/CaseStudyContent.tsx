@@ -40,7 +40,7 @@ export default function CaseStudyContent({
         theme === "dark" ? "case-study-dark" : ""
       } ${compact ? "pt-4" : ""}`}
     >
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-6 pb-20 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10 md:px-10 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12 lg:px-14">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10 md:px-10 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12 lg:px-14">
         {navSections.length > 0 && (
           <aside className={`hidden md:block ${compact ? "pt-8" : ""}`}>
             <div className={stickyTop}>
@@ -57,7 +57,7 @@ export default function CaseStudyContent({
           <div id="overview" className="relative -top-20 h-0 w-0" aria-hidden="true" />
           <CaseStudyHero project={project} theme={theme} compact={compact} />
 
-          <div className="pb-32">
+          <div className="pb-20">
             {sections.map((section) => (
               <CaseStudySection
                 key={section.id}
